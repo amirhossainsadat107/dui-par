@@ -1,0 +1,1222 @@
+/* =========================================================
+   03-editorial.css — দুই পাড় (Dui Parar)  [PART 1 of 2]
+   Typography, hairline rules, colour application, hover states,
+   pure-CSS ticker (@keyframes, pauses on hover), photo frames.
+   Uses only variables from 01-tokens.css.
+   Part 1 covers: base type, masthead, nav, ticker, front-page
+   lead and opinion column, photo frames, footer.
+   Part 2 (later, with story/desks/newsroom): drop cap, :checked
+   filter states, form :focus-within / :valid / :invalid, modal.
+
+   NEW CLASSES in this part (declared here, reuse only these):
+   .kicker, .headline, .headline--lead, .standfirst, .byline,
+   .dateline, .edition-tag, .ticker__label, .ticker__item,
+   .op-title, .op-note, .photo, .photo--16x10, .photo--4x5,
+   .photo--1x1, .photo img, figcaption (element), .hairline
+   ========================================================= */
+
+
+/* ---------- 1. BASE COLOURS & TYPE ---------- */
+
+body {
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: var(--lh-body);
+}
+
+/* Subtle paper texture via layered gradients (no neon, no white) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    radial-gradient(circle at 20% 10%, var(--clr-paper-deep) 0, transparent 40%),
+    radial-gradient(circle at 80% 90%, var(--clr-paper-edge) 0, transparent 45%);
+  opacity: 0.35;
+}
+
+p {
+  margin: 0 0 var(--sp-4);
+}
+
+a {
+  color: var(--clr-ink);
+  text-decoration-color: var(--clr-rust);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--dur-fast) var(--ease-standard),
+              text-decoration-color var(--dur-fast) var(--ease-standard);
+}
+
+a:hover {
+  color: var(--clr-rust-deep);
+  text-decoration-color: var(--clr-rust-deep);
+}
+
+/* Visible focus for keyboard users (accessibility) */
+a:focus-visible,
+button:focus-visible,
+label:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--clr-focus);
+  outline-offset: 3px;
+}
+
+/* Display headlines: Tiro Bangla regular only, never bold */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;   /* blocks faux bold */
+  line-height: var(--lh-tight);
+  color: var(--clr-ink);
+  margin: 0 0 var(--sp-3);
+}
+
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-h4); }
+
+/* Kicker: small rust label above a headline */
+.kicker {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--clr-rust-deep);
+  margin-block-end: var(--sp-2);
+}
+
+/* Standard headline with a rule-like hover on the link inside */
+.headline {
+  font-size: var(--fs-h3);
+}
+
+.headline a {
+  text-decoration: none;
+  background-image: linear-gradient(var(--clr-rust), var(--clr-rust));
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size var(--dur-base) var(--ease-standard);
+}
+
+.headline a:hover {
+  background-size: 100% 1px;
+}
+
+/* Lead headline: largest size on the front page */
+.headline--lead {
+  font-size: var(--fs-h1);
+}
+
+.standfirst {
+  font-family: var(--font-body);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--clr-ink-soft);
+  margin-block: var(--sp-3) var(--sp-4);
+}
+
+.byline,
+.dateline {
+  font-family: var(--font-label);
+  font-size: var(--fs-small);
+  color: var(--clr-text-muted);
+  letter-spacing: 0.02em;
+}
+
+.dateline {
+  text-transform: none;
+  font-style: italic;
+  font-family: var(--font-display);
+}
+
+/* Edition tag: small rounded tag, tide colour (uses badge radius) */
+.edition-tag {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--clr-paper-light);
+  background-color: var(--clr-tide-deep);
+  padding: 0.15rem var(--sp-2);
+  border-radius: var(--radius-badge);
+}
+
+/* 1px solid hairline rule (brief requirement) */
+.hairline {
+  border: 0;
+  border-top: var(--line-hair) solid var(--clr-rule);
+  margin-block: var(--sp-4);
+}
+
+
+/* ---------- 2. MASTHEAD ---------- */
+
+.masthead {
+  border-top: var(--line-strong) double var(--clr-rule);
+  border-bottom: var(--line-hair) solid var(--clr-rule);
+}
+
+.masthead__meta {
+  font-family: var(--font-label);
+  font-size: var(--fs-small);
+  color: var(--clr-ink-soft);
+  letter-spacing: 0.03em;
+  padding-block: var(--sp-2);
+  border-bottom: var(--line-hair) solid var(--clr-rule-soft);
+}
+
+.tide-strip {
+  font-size: var(--fs-small);
+}
+
+.tide-strip__item {
+  color: var(--clr-ink-soft);
+}
+
+.tide-strip__item strong {
+  font-weight: 600;
+  color: var(--clr-tide-deep);
+}
+
+/* The paper's name: display serif, huge, no bold */
+.masthead__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-masthead);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--clr-tar);
+  letter-spacing: -0.01em;
+  padding-block: var(--sp-4) var(--sp-2);
+}
+
+/* Tagline sits under the name; uses the 'dateline' look */
+.masthead__tagline {
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-lead);
+  color: var(--clr-rust-deep);
+  margin: 0;
+}
+
+
+/* ---------- 3. NAVIGATION ---------- */
+
+.nav-main {
+  border-bottom: var(--line-hair) solid var(--clr-rule);
+  padding-block: var(--sp-3);
+}
+
+.nav-main__list a {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--clr-ink);
+  text-decoration: none;
+  padding-block: var(--sp-1);
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--dur-fast) var(--ease-standard),
+              color var(--dur-fast) var(--ease-standard);
+}
+
+.nav-main__list a:hover,
+.nav-main__list a[aria-current="page"] {
+  color: var(--clr-rust-deep);
+  border-bottom-color: var(--clr-rust);
+}
+
+/* Hamburger label: three hairlines drawn with a single box */
+.nav-toggle-label {
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--clr-ink);
+  border: var(--line-hair) solid var(--clr-rule);
+  padding: var(--sp-1) var(--sp-3);
+  background-color: var(--clr-paper-light);
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+.nav-toggle-label:hover {
+  background-color: var(--clr-paper-deep);
+}
+
+/* Focus ring shows on the label when the hidden checkbox is focused */
+.nav-toggle:focus-visible ~ .nav-toggle-label {
+  outline: 2px solid var(--clr-focus);
+  outline-offset: 3px;
+}
+
+/* Mobile drawer surface */
+@media (max-width: 640px) {
+  .nav-toggle:checked ~ .nav-main__list {
+    background-color: var(--clr-paper-light);
+    border: var(--line-hair) solid var(--clr-rule);
+    padding: var(--sp-3);
+  }
+}
+
+
+/* ---------- 4. BREAKING NEWS TICKER (pure CSS) ---------- */
+
+.ticker {
+  background-color: var(--clr-tar);
+  color: var(--clr-paper-light);
+  font-family: var(--font-label);
+  font-size: var(--fs-small);
+  padding-block: var(--sp-2);
+  margin-block: var(--sp-4);
+}
+
+.ticker__label {
+  flex-shrink: 0;
+  background-color: var(--clr-rust);
+  color: var(--clr-paper-light);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  padding: var(--sp-1) var(--sp-3);
+  margin-inline-start: 0;
+  z-index: 1;
+  position: relative;
+}
+
+.ticker__track {
+  /* Two copies of the items are placed in HTML, so -50% is a seamless loop */
+  animation: ticker-scroll var(--dur-ticker, 38s) linear infinite;
+}
+
+/* Pause on hover: applies to the whole ticker bar */
+.ticker:hover .ticker__track,
+.ticker:focus-within .ticker__track {
+  animation-play-state: paused;
+}
+
+.ticker__item {
+  color: var(--clr-paper-light);
+}
+
+.ticker__item::before {
+  content: "◆";
+  color: var(--clr-rust-soft);
+  margin-inline-end: var(--sp-2);
+}
+
+.ticker__item a {
+  color: var(--clr-paper-light);
+  text-decoration: none;
+}
+
+.ticker__item a:hover {
+  color: var(--clr-rust-soft);
+  text-decoration: underline;
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .ticker__track {
+    animation: none;
+  }
+}
+
+
+/* ---------- 5. PHOTO FRAMES (aspect-ratio + object-fit) ---------- */
+
+.photo {
+  margin: 0;
+  background-color: var(--clr-paper-deep);
+  border: var(--line-hair) solid var(--clr-rule);
+  padding: var(--sp-2);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.25) contrast(1.02);   /* duotone-like warmth, editorial */
+}
+
+/* Every .photo has one of these aspect ratios (brief Lock 3) */
+.photo--16x10 { aspect-ratio: 16 / 10; }
+.photo--4x5   { aspect-ratio: 4 / 5; }
+.photo--1x1   { aspect-ratio: 1 / 1; }
+
+.photo > img {
+  /* The img fills the aspect-ratio box exactly, so nothing stretches */
+  position: relative;
+  height: auto;
+}
+
+.photo figcaption {
+  font-family: var(--font-label);
+  font-size: var(--fs-small);
+  color: var(--clr-text-muted);
+  padding-block-start: var(--sp-2);
+  line-height: 1.5;
+}
+
+.photo figcaption cite {
+  font-style: normal;
+  color: var(--clr-ink-soft);
+}
+
+
+/* ---------- 6. FRONT PAGE: LEAD, SECOND STORY, OPINION ---------- */
+
+.lead-story {
+  border-top: 3px solid var(--clr-rule);
+  padding-top: var(--sp-4);
+}
+
+.lead-story .headline {
+  font-size: var(--fs-h1);
+}
+
+.story-second {
+  border-top: var(--line-hair) solid var(--clr-rule);
+  padding-top: var(--sp-4);
+}
+
+/* Opinion column: framed box with a tar-coloured header strip */
+.op-column {
+  background-color: var(--clr-paper-light);
+  border: var(--line-hair) solid var(--clr-rule);
+  padding: var(--sp-4);
+  transition: box-shadow var(--dur-base) var(--ease-standard);
+}
+
+.op-column:hover {
+  box-shadow: 4px 4px 0 var(--clr-paper-edge);
+}
+
+.op-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  font-style: italic;
+  color: var(--clr-tide-deep);
+  border-bottom: var(--line-hair) solid var(--clr-rule);
+  padding-block-end: var(--sp-2);
+  margin-block-end: var(--sp-3);
+}
+
+.op-note {
+  font-size: var(--fs-small);
+  color: var(--clr-ink-soft);
+  border-left: 2px solid var(--clr-tide);
+  padding-inline-start: var(--sp-3);
+  margin-block: var(--sp-3);
+}
+
+
+/* ---------- 7. FOOTER (broadsheet, tar panel) ---------- */
+
+.footer-broadsheet {
+  background-color: var(--clr-tar);
+  color: var(--clr-paper-light);
+  border-top: var(--line-strong) double var(--clr-tar-soft);
+  font-family: var(--font-label);
+  font-size: var(--fs-small);
+  padding-block: var(--sp-7) var(--sp-5);
+  margin-block-start: var(--sp-8);
+}
+
+.footer-broadsheet a {
+  color: var(--clr-paper-light);
+}
+
+.footer-broadsheet a:hover {
+  color: var(--clr-rust-soft);
+}
+
+.footer-broadsheet h4 {
+  color: var(--clr-paper-edge);
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   03-editorial.css — PART 2: filters (desks.html)
+   Append this block after PART 1. Pure CSS, no JavaScript.
+
+   NEW CLASSES (declared here):
+   .desk-area      — wrapper; position: relative so hidden radios stay anchored
+   .card           — marker class on EVERY desk article (filter target)
+   .cat-ghat, .cat-bondor, .cat-bazar, .cat-manush — category markers
+
+   Element selectors used (not classes): .desk-filter label
+
+   Structure that makes this work (see desks.html):
+   <input id="f-all|f-ghat|f-bondor|f-bazar|f-manush">   (siblings)
+   <div class="desk-filter"> <label for="..."> </div>     (sibling)
+   <div class="desk-grid"> <article class="card cat-..."> (sibling)
+   ========================================================= */
+
+
+/* ---------- 1. ANCHOR FOR HIDDEN RADIOS ---------- */
+
+/* Layout-level rule: if you prefer it in 02-structure.css, move it there. */
+
+
+/* ---------- 2. TAB LABELS (the visible filter buttons) ---------- */
+
+.desk-filter label {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--clr-ink);
+  background-color: var(--clr-paper-light);
+  border: var(--line-hair) solid var(--clr-rule);
+  padding: var(--sp-1) var(--sp-3);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard),
+              color var(--dur-fast) var(--ease-standard);
+}
+
+.desk-filter label:hover {
+  background-color: var(--clr-paper-deep);
+}
+
+/* Active tab: the one whose radio is :checked */
+#f-all:checked ~ .desk-filter label[for="f-all"],
+#f-ghat:checked ~ .desk-filter label[for="f-ghat"],
+#f-bondor:checked ~ .desk-filter label[for="f-bondor"],
+#f-bazar:checked ~ .desk-filter label[for="f-bazar"],
+#f-manush:checked ~ .desk-filter label[for="f-manush"] {
+  background-color: var(--clr-tar);
+  color: var(--clr-paper-light);
+  border-color: var(--clr-tar);
+}
+
+/* Keyboard focus ring on the tab that belongs to the focused radio */
+#f-all:focus-visible ~ .desk-filter label[for="f-all"],
+#f-ghat:focus-visible ~ .desk-filter label[for="f-ghat"],
+#f-bondor:focus-visible ~ .desk-filter label[for="f-bondor"],
+#f-bazar:focus-visible ~ .desk-filter label[for="f-bazar"],
+#f-manush:focus-visible ~ .desk-filter label[for="f-manush"] {
+  outline: 2px solid var(--clr-focus);
+  outline-offset: 3px;
+}
+
+
+/* ---------- 3. FILTERING: hide cards outside the chosen desk ---------- */
+/* "All" needs no rule: every card stays visible. */
+
+#f-ghat:checked ~ .desk-grid .card:not(.cat-ghat),
+#f-bondor:checked ~ .desk-grid .card:not(.cat-bondor),
+#f-bazar:checked ~ .desk-grid .card:not(.cat-bazar),
+#f-manush:checked ~ .desk-grid .card:not(.cat-manush) {
+  display: none;
+}
+
+
+/* ---------- 4. CARD STATE ---------- */
+
+/* Gentle entrance when a card becomes visible again (pure CSS) */
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.desk-grid .card {
+  animation: card-in var(--dur-base) var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk-grid .card { animation: none; }
+}
+
+.desk-grid .card:hover .headline a {
+  background-size: 100% 1px;
+}
+
+.desk-grid .standfirst {
+ font-size: var(--fs-body);
+}
+
+/* Category kicker colour per desk: tide for river and market, rust for port and people */
+.cat-ghat .kicker,
+.cat-bazar .kicker {
+  color: var(--clr-tide-deep);
+}
+
+.cat-bondor .kicker,
+.cat-manush .kicker {
+  color: var(--clr-rust-deep);
+}
+
+/* =========================================================
+   03-editorial.css — PART 3: story (append after PART 2)
+   Used by story.html only.
+
+   NEW CLASSES: none. Uses only classes already registered:
+   .story-layout .rail-meta .rail-aside .article-body .pullquote
+   .table-wrap .data-table .photo .photo--16x10 .headline .kicker
+   .byline .dateline .standfirst .tide-strip .tide-strip__item
+
+   Drop cap: targets the first paragraph AFTER the photo in
+   .article-body (the opening body paragraph, not the standfirst).
+   Its first letter is a simple vowel-free consonant (ভ), not a conjunct.
+   ========================================================= */
+
+
+/* ---------- 1. ARTICLE BODY: reading comfort ---------- */
+
+.article-body {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--clr-ink-soft);
+}
+
+.article-body p {
+  margin-block: 0 var(--sp-4);
+}
+
+/* Subheads: h2 styling comes from the base rules; only spacing here */
+.article-body h2 {
+  margin-block: var(--sp-7) var(--sp-3);
+}
+
+
+/* ---------- 2. DROP CAP (first body paragraph only) ---------- */
+
+.article-body .photo + p::first-letter {
+  font-family: var(--font-display);
+  font-weight: 400;              /* no faux bold */
+  font-synthesis: none;
+  float: left;
+  font-size: calc(var(--fs-h1) * 2);
+  line-height: 0.82;
+  color: var(--clr-rust-deep);
+  padding-inline-end: var(--sp-2);
+  padding-block-start: var(--sp-1);
+}
+
+
+/* ---------- 3. PULL QUOTE (offset from 02-structure.css) ---------- */
+
+.pullquote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-tight);
+  color: var(--clr-tar);
+  border-left: 3px solid var(--clr-rust-deep);
+  padding-inline-start: var(--sp-4);
+}
+
+.pullquote p {
+  margin: 0;
+}
+
+.pullquote footer {
+  font-family: var(--font-label);
+  font-style: normal;
+  font-size: var(--fs-small);
+  color: var(--clr-text-muted);
+  margin-block-start: var(--sp-2);
+}
+
+
+/* ---------- 4. DATA TABLE ---------- */
+
+.data-table {
+  font-size: var(--fs-small);
+  color: var(--clr-ink);
+  background-color: var(--clr-paper-light);
+}
+
+.data-table caption {
+  caption-side: top;
+  text-align: start;
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--clr-rust);
+  padding-block-end: var(--sp-2);
+}
+
+.data-table thead th {
+  background-color: var(--clr-tar);
+  color: var(--clr-paper-light);
+  font-family: var(--font-label);
+  font-weight: 600;
+  text-align: start;
+  padding: var(--sp-2) var(--sp-3);
+}
+
+.data-table th,
+.data-table td {
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: var(--line-hair) solid var(--clr-rule-soft);
+  vertical-align: top;
+}
+
+.data-table tbody th {
+  text-align: start;
+  font-weight: 500;
+}
+
+/* Numeric columns right-aligned */
+.data-table td {
+  text-align: end;
+  white-space: nowrap;
+}
+
+/* Zebra rows */
+.data-table tbody tr:nth-child(even) {
+  background-color: var(--clr-paper-deep);
+}
+
+
+/* ---------- 5. RAILS: sticky metadata and related items ---------- */
+
+.rail-meta,
+.rail-aside {
+  font-size: var(--fs-small);
+  border-top: 3px solid var(--clr-rule);
+  padding-block-start: var(--sp-3);
+}
+
+.rail-meta .byline,
+.rail-aside .byline {
+  margin-block: var(--sp-2);
+}
+
+.rail-aside .headline {
+  font-size: var(--fs-h4);
+  margin-block-end: var(--sp-3);
+}
+
+.rail-aside .headline + .headline {
+  border-top: var(--line-hair) solid var(--clr-rule-soft);
+  padding-block-start: var(--sp-3);
+}
+
+
+/* ---------- 6. SMALL SCREENS ---------- */
+
+@media (max-width: 960px) {
+  /* Rails sit above the article as compact rows; sticky is off (see 02) */
+  .rail-meta,
+  .rail-aside {
+    border-top: var(--line-hair) solid var(--clr-rule);
+  }
+}
+
+@media (max-width: 640px) {
+  .article-body .photo + p::first-letter {
+    font-size: calc(var(--fs-h1) * 1.5);
+  }
+
+  .pullquote {
+    font-size: var(--fs-h4);
+  }
+
+  /* Table scrolls inside .table-wrap; keep text readable */
+  .data-table {
+    font-size: var(--fs-micro);
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: var(--sp-2);
+  }
+}
+
+/* ---------- STORY PAGE: small fixes ---------- */
+.data-table caption {
+  color: var(--clr-rust-deep);
+}
+
+.data-table thead th:not(:first-child) {
+  text-align: end;
+}
+
+.pullquote {
+  margin-inline-end: 0;
+}
+
+/* =========================================================
+   03-editorial.css — PART 4: newsroom (append after PART 3)
+   Used by newsroom.html only. Pure CSS states: :focus-within,
+   :valid / :invalid (shown only after typing, via :not(:placeholder-shown)),
+   and :target modal.
+
+   NEW CLASSES (declared here):
+   .ethics-list                      — unstyled list for the ethics rules
+   .role-badge (base look)           — pill badge; layout lives in 02-structure.css
+   .role-badge--editor               — tar badge (বার্তা সম্পাদক)
+   .role-badge--reporter             — tide badge (প্রতিবেদক)
+   .role-badge--photo                — rust badge (ফটো সাংবাদিক)
+   .role-badge--opinion              — silt badge (মতামত লেখক)
+
+   Element selectors used: .tip-form input, select, textarea, button,
+   .tip-form__field label, #tip-thanks (the :target modal)
+   ========================================================= */
+
+
+/* ---------- 1. ETHICS LIST ---------- */
+
+.ethics-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--line-hair) solid var(--clr-rule);
+}
+
+.ethics-list li {
+  padding-block: var(--sp-3);
+  border-bottom: var(--line-hair) solid var(--clr-rule-soft);
+  color: var(--clr-ink-soft);
+}
+
+.ethics-list strong {
+  font-family: var(--font-label);
+  font-weight: 600;
+  color: var(--clr-rust-deep);
+  margin-inline-end: var(--sp-1);
+}
+
+
+/* ---------- 2. STAFF DIRECTORY + ROLE BADGES ---------- */
+
+.staff-card {
+  border-top: var(--line-hair) solid var(--clr-rule);
+  padding-block-start: var(--sp-3);
+}
+
+.staff-card .headline {
+  font-size: var(--fs-h4);
+  margin-block: var(--sp-2) var(--sp-1);
+}
+
+/* Base badge look (layout is in 02-structure.css) */
+.role-badge {
+  font-family: var(--font-label);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  line-height: 1;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--radius-badge);
+  border: var(--line-hair) solid transparent;
+}
+
+.role-badge--editor {
+  background-color: var(--clr-tar);
+  color: var(--clr-paper-light);
+}
+
+.role-badge--reporter {
+  background-color: var(--clr-tide-deep);
+  color: var(--clr-paper-light);
+}
+
+.role-badge--photo {
+  background-color: var(--clr-rust);
+  color: var(--clr-paper-light);
+}
+
+.role-badge--opinion {
+  background-color: var(--clr-paper-deep);
+  color: var(--clr-ink);
+  border-color: var(--clr-rule-soft);
+}
+
+
+/* ---------- 3. TIP FORM: base fields ---------- */
+
+.tip-form__field label {
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--clr-ink-soft);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+.tip-form input[type="text"],
+.tip-form input[type="email"],
+.tip-form select,
+.tip-form textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--clr-ink);
+  background-color: var(--clr-paper-light);
+  border: var(--line-hair) solid var(--clr-rule-soft);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-2) var(--sp-3);
+  transition: border-color var(--dur-fast) var(--ease-standard),
+              box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.tip-form textarea {
+  resize: vertical;
+  line-height: var(--lh-body);
+}
+
+/* Checkbox row: keep the box small, text beside it */
+.tip-form__field label:has(input[type="checkbox"]) {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: flex-start;
+  font-weight: 400;
+  font-size: var(--fs-small);
+}
+
+.tip-form input[type="checkbox"] {
+  width: auto;
+  margin-block-start: var(--sp-1);
+  accent-color: var(--clr-tide-deep);
+}
+
+
+/* ---------- 4. :focus-within highlight on the whole field ---------- */
+
+.tip-form__field:focus-within {
+  background-color: var(--clr-paper-light);
+  box-shadow: inset 3px 0 0 var(--clr-rust);
+}
+
+.tip-form__field:focus-within label {
+  color: var(--clr-rust-deep);
+}
+
+.tip-form__field:focus-within input,
+.tip-form__field:focus-within select,
+.tip-form__field:focus-within textarea {
+  border-color: var(--clr-rust);
+  box-shadow: 0 0 0 3px var(--clr-paper-deep);
+}
+
+
+/* ---------- 5. :valid / :invalid feedback (after the user types) ---------- */
+/* :not(:placeholder-shown) stops the red state showing on an empty, untouched field */
+
+.tip-form input:not(:placeholder-shown):valid,
+.tip-form textarea:not(:placeholder-shown):valid {
+  border-color: var(--clr-tide);
+}
+
+.tip-form input:not(:placeholder-shown):invalid,
+.tip-form textarea:not(:placeholder-shown):invalid {
+  border-color: var(--clr-rust-deep);
+  border-width: 2px;
+  background-color: var(--clr-paper-deep);
+}
+
+
+/* ---------- 6. SUBMIT BUTTON ---------- */
+
+.tip-form button {
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--clr-paper-light);
+  background-color: var(--clr-rust);
+  border: var(--line-hair) solid var(--clr-rust-deep);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-3) var(--sp-5);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+.tip-form button:hover {
+  background-color: var(--clr-rust-deep);
+}
+
+.tip-form__actions a {
+  color: var(--clr-ink-mute);
+  text-decoration: underline;
+}
+
+
+/* ---------- 7. :target MODAL ---------- */
+
+/* Backdrop: tar at 72% opacity, no white, no pure black */
+.modal {
+  background-color: var(--clr-overlay);
+}
+
+.modal__dialog {
+  background-color: var(--clr-paper-light);
+  border: var(--line-hair) solid var(--clr-rule);
+  box-shadow: 6px 6px 0 var(--clr-tar);
+  padding: var(--sp-6);
+}
+
+.modal__dialog h2 {
+  font-size: var(--fs-h2);
+  margin-block: var(--sp-2) var(--sp-3);
+}
+
+.modal__dialog p {
+  color: var(--clr-ink-soft);
+}
+
+.modal:target .modal__dialog {
+  animation: modal-in var(--dur-base) var(--ease-standard);
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal:target .modal__dialog {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .modal__dialog {
+    padding: var(--sp-5);
+  }
+}
+
+.tip-form__field {
+  padding-inline-start: var(--sp-3);
+  box-shadow: inset 3px 0 0 transparent;
+  transition: box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+/* =========================================================
+   03-editorial.css: PART 5, responsive, touch, print (append)
+   NEW CLASSES: none.
+   ========================================================= */
+
+
+/* ---------- 1. TOUCH TARGETS (min 44px) ---------- */
+
+.nav-main__list a,
+.nav-toggle-label,
+.desk-filter label,
+.tip-form button,
+.tip-form__actions a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tip-form input[type="text"],
+.tip-form input[type="email"],
+.tip-form select,
+.tip-form textarea {
+  min-height: 44px;
+  font-size: max(1rem, var(--fs-body));   /* never below 16px: stops iOS zoom */
+}
+
+
+/* ---------- 2. DRAWER: open/close indicator ---------- */
+
+.nav-toggle-label::after {
+  content: " ☰";
+}
+
+.nav-toggle:checked ~ .nav-toggle-label::after {
+  content: " ✕";
+}
+
+
+/* ---------- 3. SMALL SCREEN: ticker, headlines, spacing ---------- */
+
+@media (max-width: 640px) {
+  .ticker {
+    font-size: var(--fs-label);
+  }
+
+  .ticker__label {
+    font-size: var(--fs-micro);
+    padding-inline: var(--sp-2);
+  }
+
+  .headline--lead,
+  .lead-story .headline {
+    font-size: var(--fs-h2);
+  }
+
+  .headline {
+    font-size: var(--fs-h4);
+  }
+
+  .standfirst {
+    font-size: var(--fs-body);
+  }
+
+  .article-body h2 {
+    margin-block: var(--sp-6) var(--sp-2);
+  }
+
+  .footer-broadsheet {
+    padding-block: var(--sp-6) var(--sp-5);
+  }
+
+  .nav-main__list li {
+    width: 100%;
+    border-bottom: var(--line-hair) solid var(--clr-rule-soft);
+  }
+
+  .nav-main__list a {
+    width: 100%;
+    padding-inline: var(--sp-3);
+  }
+
+  .modal {
+    padding: var(--sp-3);
+  }
+}
+
+
+/* ---------- 4. MODAL: fits a 320px screen ---------- */
+
+.modal {
+  background-color: var(--clr-overlay, rgba(58, 46, 38, 0.72));
+}
+
+.modal__dialog {
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+
+/* ---------- 5. PRINT: ink on plain paper ---------- */
+
+@media print {
+
+  @page {
+    margin: 18mm;
+  }
+
+  body,
+  .page {
+    background-color: transparent;
+    color: var(--clr-ink);
+  }
+
+  body::before,
+  .nav-main,
+  .ticker,
+  .footer-broadsheet,
+  .desk-filter,
+  .tip-form,
+  .modal,
+  .rail-aside {
+    display: none;
+  }
+
+  .story-layout {
+    display: block;
+  }
+
+  .article-body {
+    max-width: none;
+  }
+
+  .rail-meta {
+    display: block;
+    border-top: var(--line-hair) solid var(--clr-ink);
+  }
+
+  a {
+    color: var(--clr-ink);
+    text-decoration: underline;
+  }
+
+  .photo {
+    background: transparent;
+    border: var(--line-hair) solid var(--clr-ink);
+  }
+
+  .photo img {
+    filter: none;
+  }
+
+  .op-column {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .kicker,
+  .role-badge,
+  .edition-tag {
+    color: var(--clr-ink);
+    background: transparent;
+    border: var(--line-hair) solid var(--clr-ink);
+  }
+
+  .data-table thead th {
+    background: transparent;
+    color: var(--clr-ink);
+    border-bottom: var(--line-hair) solid var(--clr-ink);
+  }
+
+  .data-table tbody tr:nth-child(even) {
+    background: transparent;
+  }
+
+  .table-wrap {
+    overflow: visible;
+  }
+
+  figure,
+  .photo,
+  .card,
+  .staff-card,
+  .pullquote,
+  .table-wrap,
+  .data-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .pullquote {
+    left: 0;
+    max-width: 100%;
+  }
+
+  .ticker__track {
+    animation: none;
+  }
+}

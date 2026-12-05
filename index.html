@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>দুই পাড় | কর্ণফুলীর ঘাট থেকে ঘাটে</title>
+  <meta name="description" content="দুই পাড় — চট্টগ্রামের কর্ণফুলী নদীর দুই তীরের ঘাট, বন্দর, বাজার ও মানুষের খবর।">
+
+  <!-- Google Fonts: Tiro Bangla (display) + Hind Siliguri (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+
+  <!-- Three stylesheets, always in this order -->
+  <link rel="stylesheet" href="css/01-tokens.css">
+  <link rel="stylesheet" href="css/02-structure.css">
+  <link rel="stylesheet" href="css/03-editorial.css">
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ============ MASTHEAD ============ -->
+  <header class="masthead band">
+    <div class="masthead__meta">
+      <span class="edition-tag">সংখ্যা ৪১২</span>
+      <span>শনিবার, ৫ ডিসেম্বর ২০২৬</span>
+      <span>চট্টগ্রাম সংস্করণ · ১২ পৃষ্ঠা</span>
+    </div>
+
+    <div class="tide-strip" aria-label="আজকের জোয়ার-ভাটা (নমুনা সময়)">
+      <span class="tide-strip__item"><strong>আজকের জোয়ার-ভাটা</strong></span>
+      <span class="tide-strip__item">জোয়ার <strong>০৬:৪২</strong> (৩.১ মি.)</span>
+      <span class="tide-strip__item">ভাটা <strong>১২:৫৮</strong> (০.৪ মি.)</span>
+      <span class="tide-strip__item">জোয়ার <strong>১৮:২০</strong> (২.৯ মি.)</span>
+      <span class="tide-strip__item">ভাটা <strong>০০:৩১</strong> (০.৬ মি.)</span>
+    </div>
+
+    <h1 class="masthead__name">দুই পাড়</h1>
+    <p class="masthead__tagline">কর্ণফুলীর ঘাট থেকে ঘাটে</p>
+
+    <!-- Mobile drawer: checkbox must sit directly before .nav-main__list -->
+    <nav class="nav-main" aria-label="প্রধান নেভিগেশন">
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label">মেনু</label>
+      <ul class="nav-main__list">
+        <li><a href="index.html" aria-current="page">প্রচ্ছদ</a></li>
+        <li><a href="desks.html">ঘাট ও নদী</a></li>
+        <li><a href="desks.html">বন্দর ও শ্রম</a></li>
+        <li><a href="desks.html">বাজার ও খাবার</a></li>
+        <li><a href="desks.html">মানুষ ও পাড়া</a></li>
+        <li><a href="newsroom.html">সম্পাদকীয় ও চিঠি</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ============ BREAKING TICKER (pure CSS, pauses on hover) ============ -->
+  <section class="ticker" aria-label="সর্বশেষ খবর">
+    <span class="ticker__label">সর্বশেষ</span>
+      <div class="ticker__track">
+        <span class="ticker__item">সদরঘাটে খেয়া নৌকার ভাড়া নিয়ে সমঝোতা বৈঠক আজ বিকেলে</span>
+        <span class="ticker__item"><a href="desks.html">বন্দরের ক্রেন অপারেটররা দুই দিনের কর্মবিরতির ঘোষণা দিয়েছেন</a></span>
+        <span class="ticker__item">আগ্রাবাদ ফেরিঘাটে নতুন বাতির খুঁটি বসেছে, রাতের যাত্রা নিরাপদ হওয়ার আশা</span>
+        <span class="ticker__item">পাহাড়তলীর হাটে এ সপ্তাহে ইলিশের দাম কেজিতে কমেছে ১০০ টাকা</span>
+        <!-- duplicate set so the -50% loop is seamless -->
+        <span class="ticker__item">সদরঘাটে খেয়া নৌকার ভাড়া নিয়ে সমঝোতা বৈঠক আজ বিকেলে</span>
+        <span class="ticker__item"><a href="desks.html">বন্দরের ক্রেন অপারেটররা দুই দিনের কর্মবিরতির ঘোষণা দিয়েছেন</a></span>
+        <span class="ticker__item">আগ্রাবাদ ফেরিঘাটে নতুন বাতির খুঁটি বসেছে, রাতের যাত্রা নিরাপদ হওয়ার আশা</span>
+        <span class="ticker__item">পাহাড়তলীর হাটে এ সপ্তাহে ইলিশের দাম কেজিতে কমেছে ১০০ টাকা</span>
+    </div>
+  </section>
+
+  <main>
+    <!-- ============ FRONT PAGE: ASYMMETRIC LEAD GRID (ratio in --grid-front) ============ -->
+    <section class="band lead-grid" aria-label="প্রধান খবর">
+
+      <article class="lead-story">
+        <span class="kicker">ঘাট ও নদী</span>
+        <h2 class="headline headline--lead">
+          <a href="story.html">সদরঘাটে ভোরের খেয়া: নৌকা বাড়ছে, মাঝির ঘাম কমেনি</a>
+        </h2>
+        <p class="standfirst">কর্ণফুলীর পশ্চিম পাড় থেকে পূর্ব পাড়ে যাওয়ার সবচেয়ে সস্তা পথ এখনো ছোট কাঠের খেয়া। তবু প্রতি বছর নৌকার ভাড়া, লাইসেন্স আর ঘাটের ইজারা নিয়ে নতুন প্রশ্ন ওঠে।</p>
+        <p class="byline">প্রতিবেদন: রুবিনা আক্তার · সদরঘাট থেকে</p>
+        <p class="dateline">চট্টগ্রাম, ৪ ডিসেম্বর</p>
+
+        <figure class="photo photo--16x10">
+          <img src="assets/photo-01.jpg" alt="সদরঘাটে বাঁধা কাঠের খেয়া নৌকা, পেছনে কর্ণফুলীর পানি">
+          <figcaption>সদরঘাটে ভোরের খেয়া। ছবি: <cite>শাহীন মজুমদার</cite></figcaption>
+        </figure>
+      </article>
+
+      <article class="story-second">
+        <span class="kicker">বন্দর ও শ্রম</span>
+        <h3 class="headline">
+          <a href="story.html">কুলি-শ্রমিকের মজুরি বদলায়নি, বদলেছে কাজের সময়</a>
+        </h3>
+        <p class="byline">প্রতিবেদন: তানভীর হোসেন · আগ্রাবাদ</p>
+
+        <figure class="photo photo--4x5">
+          <img src="assets/photo-02.jpg" alt="বন্দরের গুদামের সামনে বস্তা কাঁধে শ্রমিকেরা">
+          <figcaption>আগ্রাবাদ বন্দরের গুদাম এলাকা। ছবি: <cite>নাসরিন সুলতানা</cite></figcaption>
+        </figure>
+      </article>
+
+      <!-- Opinion / editorial digest column -->
+      <aside class="op-column" aria-label="মতামত">
+        <h2 class="op-title">মাঝির খেয়াল</h2>
+        <article>
+          <h3 class="headline">নদীর পারে বইসা আঁরা একটা জিনিস বুঝি</h3>
+          <p class="byline">লিখেছেন: মো. জাহাঙ্গীর আলম · ফিশারমেন্স কলোনি</p>
+          <p class="op-note">ঘাটের বাঁশের মাচায় বইসা যে মাঝি রোজ দশটা ট্রিপ দেয়, তার আয় বাড়ে না। বাড়ে শুধু লাইসেন্সের ফি। ঘাট ইজারার নিলাম আর খেয়ার ভাড়ার হিসাব একই টেবিলে বসানো দরকার।</p>
+        </article>
+        <hr class="hairline">
+        <p class="byline">মতামত লেখকের নিজস্ব। সম্পাদকীয় অবস্থান ভিন্ন হতে পারে।</p>
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- ============ FOOTER (broadsheet) ============ -->
+  </div> <!-- .page শেষ -->
+  <footer class="footer-broadsheet">
+     <div class="page">
+     <div class="footer-broadsheet__grid">
+      <section>
+        <h4>দুই পাড় সম্পর্কে</h4>
+        <p>চট্টগ্রামের কর্ণফুলী নদীর দুই তীরের ঘাট, বন্দর ও বাজারের খবর নিয়ে একটি স্বাধীন ডিজিটাল পত্রিকা।</p>
+        <p>এটি একটি শিক্ষামূলক প্রকল্প। এখানকার গল্প, নাম ও পরিসংখ্যান কাল্পনিক।</p>
+      </section>
+      <nav aria-label="ফুটার নেভিগেশন">
+        <h4>বিভাগসমূহ</h4>
+        <ul>
+          <li><a href="desks.html">ঘাট ও নদী</a></li>
+          <li><a href="desks.html">বন্দর ও শ্রম</a></li>
+          <li><a href="desks.html">বাজার ও খাবার</a></li>
+          <li><a href="desks.html">মানুষ ও পাড়া</a></li>
+        </ul>
+      </nav>
+      <section>
+        <h4>যোগাযোগ</h4>
+        <p>সম্পাদক দপ্তর, আগ্রাবাদ, চট্টগ্রাম<br>
+        <a href="newsroom.html">পাঠকের চিঠি ও তথ্য পাঠান</a></p>
+      </section>
+    </div> 
+   </div>
+  </footer>
+</body>
+</html>

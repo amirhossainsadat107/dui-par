@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>সম্পাদকীয় ও পাঠকের চিঠি | দুই পাড়</title>
+  <meta name="description" content="দুই পাড়ের সম্পাদকীয় নীতি, সংবাদকর্মী পরিচিতি এবং পাঠকের তথ্য ও চিঠি পাঠানোর ফর্ম।">
+
+  <!-- Google Fonts: Tiro Bangla (display) + Hind Siliguri (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+
+  <!-- Three stylesheets, always in this order -->
+  <link rel="stylesheet" href="css/01-tokens.css">
+  <link rel="stylesheet" href="css/02-structure.css">
+  <link rel="stylesheet" href="css/03-editorial.css">
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ============ MASTHEAD (same as desks.html and story.html, no ticker) ============ -->
+  <header class="masthead band">
+    <div class="masthead__meta">
+      <span class="edition-tag">সংখ্যা ৪১২</span>
+      <span>শনিবার, ৫ ডিসেম্বর ২০২৬</span>
+      <span>চট্টগ্রাম সংস্করণ · ১২ পৃষ্ঠা</span>
+    </div>
+
+    <div class="tide-strip" aria-label="আজকের জোয়ার-ভাটা (নমুনা সময়)">
+      <span class="tide-strip__item"><strong>আজকের জোয়ার-ভাটা</strong></span>
+      <span class="tide-strip__item">জোয়ার <strong>০৬:৪২</strong> (৩.১ মি.)</span>
+      <span class="tide-strip__item">ভাটা <strong>১২:৫৮</strong> (০.৪ মি.)</span>
+      <span class="tide-strip__item">জোয়ার <strong>১৮:২০</strong> (২.৯ মি.)</span>
+      <span class="tide-strip__item">ভাটা <strong>০০:৩১</strong> (০.৬ মি.)</span>
+    </div>
+
+    <p class="masthead__name">দুই পাড়</p>
+    <p class="masthead__tagline">কর্ণফুলীর ঘাট থেকে ঘাটে</p>
+
+    <!-- Mobile drawer: checkbox must sit directly before .nav-main__list -->
+    <nav class="nav-main" aria-label="প্রধান নেভিগেশন">
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label">মেনু</label>
+      <ul class="nav-main__list">
+        <li><a href="index.html">প্রচ্ছদ</a></li>
+        <li><a href="desks.html">ঘাট ও নদী</a></li>
+        <li><a href="desks.html">বন্দর ও শ্রম</a></li>
+        <li><a href="desks.html">বাজার ও খাবার</a></li>
+        <li><a href="desks.html">মানুষ ও পাড়া</a></li>
+        <li><a href="newsroom.html" aria-current="page">সম্পাদকীয় ও চিঠি</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- (a) Page intro -->
+    <header class="band">
+      <span class="kicker">সম্পাদকীয় ও চিঠি</span>
+      <h1 class="headline headline--lead">যাঁরা খবর লেখেন, আর যাঁরা খবর পড়েন</h1>
+      <p class="standfirst">এই পাতায় আমাদের নিয়ম, আমাদের মানুষ, আর আপনার কাছ থেকে তথ্য নেওয়ার উপায়। নদীর দুই পাড়ের মতো, আমাদের কাজও দুই দিক থেকে চলে।</p>
+    </header>
+
+    <!-- (b) Ethics and corrections -->
+    <section class="band" aria-labelledby="ethics-title">
+      <h2 id="ethics-title">আমাদের নীতি ও নৈতিকতা</h2>
+      <ul class="ethics-list">
+        <li><strong>সূত্র:</strong> প্রতিটি তথ্যের অন্তত একটি প্রাথমিক সূত্র থাকতে হবে। সূত্র না মিললে খবর ছাপা হবে না।</li>
+        <li><strong>পরিচয় গোপন:</strong> জীবিকার ঝুঁকি থাকলে সূত্রের নাম গোপন রাখা হয়। সম্পাদকীয় দপ্তর তার পরিচয় জানে।</li>
+        <li><strong>সংশোধন:</strong> ভুল ধরা পড়লে ২৪ ঘণ্টার মধ্যে সংশোধন করা হয়। সংশোধনটি একই পাতায় স্পষ্ট করে লেখা থাকে।</li>
+        <li><strong>বিজ্ঞাপন ও প্রচার:</strong> কোনো খবর টাকার বিনিময়ে লেখা হয় না। বিজ্ঞাপন আলাদা করে চিহ্নিত থাকে।</li>
+        <li><strong>মতামত:</strong> "মাঝির খেয়াল" ও অন্য মতামত লেখকের নিজস্ব। তাতে সম্পাদকীয় অবস্থান থাকে না।</li>
+      </ul>
+    </section>
+
+    <!-- (c) Staff directory -->
+    <section class="band" aria-labelledby="staff-title">
+      <h2 id="staff-title">সম্পাদকীয় দপ্তর</h2>
+      <div class="staff-grid">
+
+        <article class="staff-card">
+          <span class="role-badge role-badge--editor">বার্তা সম্পাদক</span>
+          <h3 class="headline">রুবিনা আক্তার</h3>
+          <p class="byline">ডেস্ক: ঘাট ও নদী · সদরঘাট থেকে কাজ করেন</p>
+          <p>কর্ণফুলীর দুই তীরের খেয়া, ঘাট ও নদীর খবর একসঙ্গে দেখেন। প্রতিটি খবরের সূত্র মিলিয়ে তবে ছাপা হয়।</p>
+        </article>
+
+        <article class="staff-card">
+          <span class="role-badge role-badge--reporter">প্রতিবেদক</span>
+          <h3 class="headline">তানভীর হোসেন</h3>
+          <p class="byline">ডেস্ক: বন্দর ও শ্রম · আগ্রাবাদ</p>
+          <p>বন্দরের কর্মী, ক্রেন অপারেটর ও গুদামের শ্রমিকদের সঙ্গে দীর্ঘ সময় কাটিয়ে খবর লেখেন।</p>
+        </article>
+
+        <article class="staff-card">
+          <span class="role-badge role-badge--reporter">প্রতিবেদক</span>
+          <h3 class="headline">সাদিয়া রহমান</h3>
+          <p class="byline">ডেস্ক: ঘাট ও নদী · কালুরঘাট</p>
+          <p>নদীর তলা খোঁড়া, ড্রেজিং ও খেয়ার পথের পরিবর্তন নিয়ে কাজ করেন।</p>
+        </article>
+
+        <article class="staff-card">
+          <span class="role-badge role-badge--reporter">প্রতিবেদক</span>
+          <h3 class="headline">রিমা বড়ুয়া</h3>
+          <p class="byline">ডেস্ক: বাজার ও খাবার · পাহাড়তলী</p>
+          <p>হাটের দর, মাছের বাজার ও ছোট ব্যবসায়ীদের খাতা নিয়ে লেখেন। দাম নিজে যাচাই করেন।</p>
+        </article>
+
+        <article class="staff-card">
+          <span class="role-badge role-badge--reporter">প্রতিবেদক</span>
+          <h3 class="headline">জুবায়ের আহমেদ</h3>
+          <p class="byline">ডেস্ক: মানুষ ও পাড়া · আন্দরকিল্লা</p>
+          <p>পুরোনো পাড়ার বাসিন্দা, গলির মোড়ের চায়ের দোকান আর বারান্দার আড্ডার খবর তাঁর বিট।</p>
+        </article>
+
+        <article class="staff-card">
+          <span class="role-badge role-badge--photo">ফটো সাংবাদিক</span>
+          <h3 class="headline">শাহীন মজুমদার</h3>
+          <p class="byline">ফটো ডেস্ক প্রধান · সদরঘাট ও কালুরঘাট</p>
+          <p>ভোরের আলোয় ঘাট ও নৌকার ছবি তোলেন। ছবিতে কোনো কৃত্রিম রং বা কম্পোজিশন যোগ করা হয় না।</p>
+        </article>
+
+        <article class="staff-card">
+          <span class="role-badge role-badge--photo">ফটো সাংবাদিক</span>
+          <h3 class="headline">নাসরিন সুলতানা</h3>
+          <p class="byline">ডেস্ক: বন্দর ও শ্রম · আগ্রাবাদ</p>
+          <p>বন্দরের গুদাম ও শ্রমিকের কাজের দৃশ্য তোলেন। ছবির আগে শ্রমিকের অনুমতি নেওয়া হয়।</p>
+        </article>
+
+        <article class="staff-card">
+          <span class="role-badge role-badge--opinion">মতামত লেখক</span>
+          <h3 class="headline">মো. জাহাঙ্গীর আলম</h3>
+          <p class="byline">কলাম: মাঝির খেয়াল · ফিশারম্যানস কলোনি</p>
+          <p>জেলে পরিবারের সন্তান। ঘাট ইজারা ও মাছের বাজার নিয়ে নিজের অভিজ্ঞতা থেকে লেখেন।</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- (d) Reader tip / letter form: pure CSS states, no JavaScript -->
+    <section class="band" aria-labelledby="tip-title">
+      <h2 id="tip-title">পাঠকের চিঠি ও তথ্য</h2>
+      <p class="byline">খবরের তথ্য, ভুল বা মতামত পাঠাতে নিচের ফর্মটি ব্যবহার করুন। সব তথ্য গোপন রাখা হয়।</p>
+
+      <form class="tip-form" action="#tip-thanks" method="get">
+
+        <div class="tip-form__field">
+          <label for="tip-name">আপনার নাম</label>
+          <input type="text" id="tip-name" name="name" placeholder="নাম লিখুন" required autocomplete="name">
+        </div>
+
+        <div class="tip-form__field">
+          <label for="tip-email">ইমেইল</label>
+          <input type="email" id="tip-email" name="email" placeholder="name@example.com" required autocomplete="email" aria-describedby="tip-email-hint">
+          <small id="tip-email-hint" class="byline">উত্তরের জন্য ব্যবহৃত হবে, প্রকাশ হবে না।</small>
+        </div>
+
+        <div class="tip-form__field">
+          <label for="tip-desk">বিভাগ</label>
+          <select id="tip-desk" name="desk">
+            <option value="ghat">ঘাট ও নদী</option>
+            <option value="bondor">বন্দর ও শ্রম</option>
+            <option value="bazar">বাজার ও খাবার</option>
+            <option value="manush">মানুষ ও পাড়া</option>
+            <option value="other">অন্য কিছু</option>
+          </select>
+        </div>
+
+        <div class="tip-form__field">
+          <label for="tip-message">তথ্য বা চিঠি</label>
+          <textarea id="tip-message" name="message" rows="6" placeholder="কী ঘটছে, কোথায়, কবে" required minlength="20"></textarea>
+        </div>
+
+        <div class="tip-form__field">
+          <label for="tip-consent">
+            <input type="checkbox" id="tip-consent" name="consent" required>
+            আমি বুঝি আমার নাম প্রকাশ করা হবে না, তবে অনুরোধে সম্পাদকীয় দপ্তর যোগাযোগ করতে পারে।
+          </label>
+        </div>
+
+        <div class="tip-form__actions">
+          <button type="submit">পাঠিয়ে দিন</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- (e) :target confirmation modal -->
+  <section id="tip-thanks" class="modal" role="dialog" aria-modal="true" aria-labelledby="thanks-title">
+    <div class="modal__dialog">
+      <span class="kicker">ধন্যবাদ</span>
+      <h2 id="thanks-title">আপনার তথ্য পেয়েছি</h2>
+      <p>সম্পাদকীয় দপ্তর তথ্যটি যাচাই করবে। প্রয়োজনে আমরা আপনার ইমেইলে যোগাযোগ করব।</p>
+      <p class="byline">এটি একটি শিক্ষামূলক ডেমো। কোনো তথ্য কোথাও পাঠানো হয়নি।</p>
+      <div class="tip-form__actions">
+        <a href="#tip-title" class="byline">বন্ধ করুন</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER (broadsheet) ============ -->
+  <footer class="footer-broadsheet">
+    <div class="page">
+      <div class="footer-broadsheet__grid">
+        <section>
+          <h4>দুই পাড় সম্পর্কে</h4>
+          <p>চট্টগ্রামের কর্ণফুলী নদীর দুই তীরের ঘাট, বন্দর ও বাজারের খবর নিয়ে একটি স্বাধীন ডিজিটাল পত্রিকা।</p>
+          <p>এটি একটি শিক্ষামূলক প্রকল্প। এখানকার গল্প, নাম ও পরিসংখ্যান কাল্পনিক।</p>
+        </section>
+        <nav aria-label="ফুটার নেভিগেশন">
+          <h4>বিভাগসমূহ</h4>
+          <ul>
+            <li><a href="desks.html">ঘাট ও নদী</a></li>
+            <li><a href="desks.html">বন্দর ও শ্রম</a></li>
+            <li><a href="desks.html">বাজার ও খাবার</a></li>
+            <li><a href="desks.html">মানুষ ও পাড়া</a></li>
+          </ul>
+        </nav>
+        <section>
+          <h4>যোগাযোগ</h4>
+          <p>সম্পাদক দপ্তর, আগ্রাবাদ, চট্টগ্রাম<br>
+          <a href="newsroom.html#tip-title">পাঠকের চিঠি ও তথ্য পাঠান</a></p>
+        </section>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
