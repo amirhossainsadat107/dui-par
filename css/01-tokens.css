@@ -1,124 +1,119 @@
-/* =========================================================
-   01-tokens.css — দুই পাড় (Dui Parar)
-   Design direction: C — Warm Independent Zine / Cultural Journal
-   Rule: :root variables ONLY. No selectors, no layout here.
+/* =====================================================================
+   01-tokens.css
+   Publication: Warm Independent Zine / Cultural Journal
+   শুধু :root ভেরিয়েবল। কোনো selector বা style rule এখানে নেই।
+   ===================================================================== */
 
-   Google Fonts link goes in the <head> of every HTML page:
+/*
+   ফন্ট লোড (HTML-এ <head>-এর ভেতর, এই ফাইলের আগে বসাবে):
+
    <link rel="preconnect" href="https://fonts.googleapis.com">
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-   ========================================================= */
+   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&family=Noto+Serif+Bengali:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="css/01-tokens.css">
+   <link rel="stylesheet" href="css/02-structure.css">
+   <link rel="stylesheet" href="css/03-editorial.css">
+
+   Breakpoint নোট: CSS variable দিয়ে @media কাজ করে না, তাই এখানে শুধু নোট রাখা হলো।
+   02-structure.css-এ এই মানগুলো ব্যবহার হবে:
+     - mobile      : max-width 600px
+     - tablet      : 601px – 900px
+     - desktop     : min-width 901px
+     - wide        : min-width 1200px (container-max-এর সমান)
+*/
 
 :root {
 
-  /* ---------- 1. COLOR TOKENS ---------- */
+  /* ---------- 1. রং (Colour) ----------
+     কাগজ ও কালি: ডিফল্ট সাদার বদলে উষ্ণ নিউজপ্রিন্ট রং। */
+  --bg-paper: #F6F2EA;          /* মূল পাতার রং, #FFFFFF নিষিদ্ধ */
+  --bg-surface: #EDE6D8;        /* কার্ড, সাইডবার, ব্লকোট */
+  --bg-deep: #E2D8C4;           /* ফুটার ও গাঢ় ব্যাকগ্রাউন্ড */
 
-  /* Locked base palette */
-  --clr-paper: #E3D5B8;        /* river silt — page background */
-  --clr-ink: #1F1A17;          /* main text */
-  --clr-tide: #5C7468;         /* tide grey-green — secondary accent */
-  --clr-rust: #A0472B;         /* rust red — section labels, alerts */
-  --clr-tar: #3A2E26;          /* sampan tar — footer, dark panels */
+  --ink-primary: #1D2422;       /* মূল লেখার কালি, সবুজ-কালো */
+  --ink-muted: #5B625E;         /* মেটাডেটা, ক্যাপশন */
+  --ink-faint: #8A908B;         /* প্লেসহোল্ডার বা খুব হালকা লেখা */
 
-  /* Derived tints and shades (no pure white anywhere) */
-  --clr-paper-light: #EDE4CF;  /* lighter silt — cards, form fields */
-  --clr-paper-deep: #CDBB94;   /* deeper silt — hairline fills, table zebra */
-  --clr-paper-edge: #B9A77F;   /* hairline rules on paper */
-  --clr-ink-soft: #3B332D;     /* body text on light paper */
-  --clr-ink-mute: #5B5048;     /* captions, metadata */
-  --clr-tide-light: #93A89C;   /* tags, muted badges */
-  --clr-tide-deep: #44574D;    /* hover state for tide elements */
-  --clr-rust-soft: #C97A5C;    /* rust on dark tar backgrounds */
-  --clr-rust-deep: #7E3420;    /* rust hover / pressed */
-  --clr-tar-soft: #4E4036;     /* dark panel borders */
+  --accent-terracotta: #B84A27; /* প্রধান উচ্চারণ: শিরোনামের চিহ্ন, badge */
+  --accent-terracotta-dark: #8F3619; /* hover বা active অবস্থা */
+  --accent-karnaphuli: #185A5E; /* দ্বিতীয় উচ্চারণ: লিংক, focus, তথ্য */
+  --accent-karnaphuli-soft: #D7E3E0; /* karnaphuli-এর হালকা ব্যাকগ্রাউন্ড */
 
-  /* Functional colors */
-  --clr-bg: var(--clr-paper);
-  --clr-surface: var(--clr-paper-light);
-  --clr-text: var(--clr-ink);
-  --clr-text-muted: var(--clr-ink-mute);
-  --clr-accent: var(--clr-rust);
-  --clr-accent-alt: var(--clr-tide);
-  --clr-rule: var(--clr-ink);  /* hairline colour for strong rules */
-  --clr-rule-soft: var(--clr-paper-edge);
-  --clr-focus: var(--clr-rust-deep); /* visible focus ring for accessibility */
+  /* রেখা ও স্তর: সাদার ওপর overlay নয়, কালো-সবুজ আলফা ব্যবহার। */
+  --rule-color: rgba(29, 36, 34, 0.28);   /* hairline রেখার রং */
+  --rule-soft: rgba(29, 36, 34, 0.14);    /* হালকা বিভাজক */
+  --overlay-ink: rgba(29, 36, 34, 0.55);  /* মডাল ও ছবির উপর পর্দা */
+  --overlay-paper: rgba(246, 242, 234, 0.92); /* ভাসমান প্যানেলের কাগজ রং */
 
-  /* ---------- 2. FONT FAMILIES ---------- */
+  --focus-ring: var(--accent-karnaphuli); /* :focus-visible রং */
 
-  /* Display: Tiro Bangla (regular + italic only — never bold headlines) */
-  --font-display: "Tiro Bangla", "Noto Serif Bengali", "Kalpurush", Georgia, "Times New Roman", serif;
+  /* ---------- 2. ফন্ট পরিবার (Typography) ----------
+     প্রতিটির পরে fallback stack, যাতে ফন্ট না এলেও লেআউট না ভাঙে। */
+  --font-display: 'Noto Serif Bengali', 'Noto Serif', Georgia, serif;
+  --font-body: 'Hind Siliguri', 'Noto Sans Bengali', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, Menlo, monospace;
 
-  /* Body: Hind Siliguri (400–700 available) */
-  --font-body: "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", "Segoe UI", Arial, sans-serif;
+  /* ---------- 3. ফন্ট স্কেল (Font size) ----------
+     বাংলা অক্ষর ইংরেজির চেয়ে বড় দেখায়, তাই base সামান্য বড় রাখা হয়েছে। */
+  --fs-xs: 0.75rem;     /* 12px, ক্যাপশন ও ক্রেডিট */
+  --fs-sm: 0.875rem;    /* 14px, মেটাডেটা */
+  --fs-base: 1.0625rem; /* 17px, মূল লেখা */
+  --fs-md: 1.25rem;     /* 20px, ডেক বা ইন্ট্রো */
+  --fs-lg: 1.5rem;      /* 24px, ছোট শিরোনাম */
+  --fs-xl: 2rem;        /* 32px, গল্পের শিরোনাম */
+  --fs-2xl: 2.75rem;    /* 44px, লিড শিরোনাম */
+  --fs-3xl: 3.75rem;    /* 60px, মাস্টহেড */
 
-  /* Labels / masthead metadata in English */
-  --font-label: "Hind Siliguri", "Segoe UI", Arial, sans-serif;
+  /* ---------- 4. লাইন হাইট (Line-height) ----------
+     বাংলার মাত্রা (মাত্রা রেখা) ও যুক্তাক্ষরের জন্য শিথিল রাখা হয়েছে। */
+  --lh-tight: 1.3;      /* শিরোনাম, মাস্টহেড */
+  --lh-body: 1.8;       /* মূল লেখা, বাংলার জন্য উপযোগী */
+  --lh-loose: 1.9;        /* দীর্ঘ পাঠ, কোটেশন */
 
-  /* ---------- 3. FONT SCALE ---------- */
-  /* Modular scale, roughly 1.25 ratio, base 17px for Bengali readability */
-  --fs-micro: 0.8rem;   /* 11.5px — tiny tags, edition ticks */
-  --fs-label: 0.8rem;    /* 12.8px — section labels, kickers */
-  --fs-small: 0.9rem;    /* 14.4px — captions, credits */
-  --fs-body: 1.06rem;    /* 17px — article body (Bengali) */
-  --fs-lead: 1.22rem;    /* 19.5px — standfirst / deck */
-  --fs-h4: 1.25rem;      /* 20px */
-  --fs-h3: 1.6rem;       /* 25.6px — card headlines */
-  --fs-h2: 2.1rem;       /* 33.6px — section headlines */
-  --fs-h1: 2.8rem;       /* 44.8px — front lead headline */
-  --fs-masthead: clamp(3rem, 9vw, 6.5rem); /* masthead name, fluid */
+  /* ---------- 5. স্পেসিং স্কেল (Spacing) ----------
+     ০.২৫rem থেকে শুরু, প্রতি ধাপ আগের চেয়ে বড়। */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.5rem;    /* 24px */
+  --space-6: 2rem;      /* 32px */
+  --space-7: 3rem;      /* 48px */
+  --space-8: 4rem;      /* 64px */
+  --space-9: 6rem;      /* 96px, section-এর বড় ফাঁক */
 
-  /* Line heights */
-  --lh-tight: 1.15;      /* display headlines */
-  --lh-body: 1.75;       /* Bengali needs generous leading */
-
-  /* Letter spacing for labels */
-  --ls-label: 0.14em;
-
-  /* ---------- 4. SPACING UNITS ---------- */
-  --sp-1: 0.25rem;   /* 4px */
-  --sp-2: 0.5rem;    /* 8px */
-  --sp-3: 0.75rem;   /* 12px */
-  --sp-4: 1rem;      /* 16px */
-  --sp-5: 1.5rem;    /* 24px */
-  --sp-6: 2rem;      /* 32px */
-  --sp-7: 3rem;      /* 48px */
-  --sp-8: 4.5rem;    /* 72px — generous whitespace between bands */
-
-  /* Page gutter, responsive via structure.css */
-  --sp-gutter: clamp(1rem, 4vw, 3rem);
-
-  /* ---------- 5. BORDER RADII ---------- */
-  /* Zine style: mostly square, one soft option for badges */
-  --radius-none: 0;
+  /* ---------- 6. Border radius ----------
+     Zine লুকে কোণ বেশি গোল হয় না, তাই ছোট মান। */
   --radius-sm: 2px;
-  --radius-badge: 999px;   /* role badges and tide tags only */
+  --radius-md: 4px;
 
-  /* ---------- 6. HAIRLINE WIDTHS ---------- */
-  --line-hair: 1px;        /* brief requires 1px solid rules */
-  --line-strong: 3px;      /* masthead double-rule top band */
+  /* ---------- 7. রেখা (Hairline border) ----------
+     ১px solid, ব্রিফের নির্দেশ অনুযায়ী। */
+  --rule-thin: 1px solid var(--rule-color);
+  --rule-soft-line: 1px solid var(--rule-soft);
+  --rule-strong: 2px solid var(--ink-primary); /* মাস্টহেড ও ফুটারের ওপরের রেখা */
 
-  /* ---------- 7. GRID RATIO TOKENS (edit live in defense) ---------- */
-  /* Front page: lead story / second story / opinion column */
-  --grid-front: 5fr 3fr 2fr;
-  /* Story page: left metadata rail / article / right rail */
-  --grid-story: 1fr minmax(0, 66ch) 1fr;
-  /* Desks archive: how many cards per row on wide screens */
-  --grid-desks-cols: 3;
+  /* ---------- 8. ছায়া (Shadow) ----------
+     খুব হালকা, কাগজের ওপর সামান্য উঁচু ভাব। */
+  --shadow-soft: 0 1px 2px rgba(29, 36, 34, 0.08), 0 2px 6px rgba(29, 36, 34, 0.05);
+  --shadow-lift: 0 4px 12px rgba(29, 36, 34, 0.10);
 
-  /* ---------- 8. MOTION ---------- */
-  --dur-fast: 180ms;
-  --dur-base: 320ms;
-  --ease-standard: cubic-bezier(0.2, 0.6, 0.2, 1);
+  /* ---------- 9. লেআউট (Layout) ---------- */
+  --container-max: 1200px;      /* পুরো পাতার সর্বোচ্চ প্রস্থ */
+  --measure: 65ch;              /* পড়ার আদর্শ লাইন দৈর্ঘ্য */
+  --sidebar-width: 14rem;       /* sticky মেটাডেটা রেলের প্রস্থ */
 
-  /* ---------- 9. LAYOUT WIDTHS ---------- */
-  --w-page: 1200px;
-  --w-reading: 66ch;       /* within the 60ch–70ch brief */
-  --z-drawer: 50;
-  --z-modal: 100;
-}
+  /* হিরো গ্রিড: বড় লিড, মাঝের কলাম, ডানে opinion digest।
+     অসম অনুপাত ইচ্ছাকৃত, প্রতিসম SaaS কার্ড নয়। */
+  --grid-hero: 2fr 5fr 3fr;
 
-/* ---------- 11. APPROVED TOKENS (added at Step 7 review) ---------- */
-:root {
-  --clr-overlay: color-mix(in srgb, var(--clr-tar) 72%, transparent); /* modal backdrop */
-  --dur-ticker: 38s;                                                  /* ticker loop duration */
+  --gap-col: var(--space-5);    /* কলামের মাঝের ফাঁক */
+  --gap-row: var(--space-6);    /* সারির মাঝের ফাঁক */
+
+  /* ---------- 10. ছবির অনুপাত (Aspect ratio) ----------
+     aspect-ratio: var(--ratio-wide); এভাবে ব্যবহার হবে।
+     image-এ object-fit: cover সবসময় দিতে হবে। */
+  --ratio-wide: 16 / 10;        /* লিড ছবি, ব্যানার */
+  --ratio-square: 1 / 1;        /* কার্ডের ছবি */
+  --ratio-tall: 4 / 5;          /* পোর্ট্রেট, রিপোর্টারের ছবি */
 }

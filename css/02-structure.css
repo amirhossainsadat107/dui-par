@@ -1,493 +1,876 @@
-/* =========================================================
-   02-structure.css — দুই পাড় (Dui Parar)
-   Grid & Flexbox skeletons, @media breakpoints, position: sticky.
-   Rule: layout only. No colours, no font families, no decorative
-   borders (those belong in 03-editorial.css).
-   Uses only variables from 01-tokens.css.
-   ========================================================= */
+/* =====================================================================
+   02-structure.css
+   হতা-বার্তা: পেজের কঙ্কাল (Grid, Flexbox, sticky, @media)
+   - শুধু 01-tokens.css-এর ভেরিয়েবল ব্যবহার হয়েছে, নতুন ভেরিয়েবল নেই
+   - Mobile-first: base = মোবাইল, তারপর min-width: 601px / 901px / 1200px
+   - রং, hover, ড্রপ ক্যাপ, ট্রানজিশন এখানে নেই (সেগুলো 03-editorial.css-এ)
+   ===================================================================== */
 
 
-/* ---------- 0. BASE RESET (structural only) ---------- */
-
+/* ---------- ১. রিসেট ----------
+   ব্রাউজারের ডিফল্ট মার্জিন সরানো, যাতে সব স্পেস টোকেন থেকে আসে। */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
-}
-
 body {
   margin: 0;
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-}
-
-img,
-picture,
-svg {
-  display: block;
-  max-width: 100%;
 }
 
 img {
-  height: auto;
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+.site-nav__list,
+.toc__list,
+.fact-list,
+.related-list,
+.site-footer__list,
+.ticker__list,
+.desk-index__list,
+.staff__list,
+.ethics__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 
-/* ---------- 1. PAGE SKELETON ---------- */
-
-/* Outer page wrapper: centres content at --w-page with gutter */
-.page {
-  width: 100%;
-  max-width: var(--w-page);
-  margin-inline: auto;
-  padding-inline: var(--sp-gutter);
-  flex: 1 0 auto;
+/* ---------- ২. Skip link ----------
+   ফোকাস না পেলে পাতার ওপরে লুকানো, কিবোর্ডে Tab চাপলে নেমে আসে। */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: var(--space-4);
+  z-index: 1;
+  padding: var(--space-2) var(--space-4);
+  transform: translateY(-100%);
 }
 
-/* A horizontal band of the page (masthead, lead, desk, footer etc.) */
-.band {
-  padding-block: var(--sp-5);
-}
-
-.band--spacious {
-  padding-block: var(--sp-8);
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 
-/* ---------- 2. MASTHEAD & EDITION STRIP ---------- */
-
+/* ---------- ৩. কমন মাস্টহেড (সব পেজের জন্য) ---------- */
 .masthead {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--sp-3);
-  padding-block: var(--sp-5) var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  padding-inline: var(--space-4);
 }
 
-/* Row 1: edition metadata (date, edition no., tide strip) */
-.masthead__meta {
+.masthead__edition {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
-  gap: var(--sp-2) var(--sp-5);
+  gap: var(--space-1) var(--space-4);
+  padding-block: var(--space-2);
 }
 
-/* Tide strip: "আজকের জোয়ার-ভাটা" sits here as a flex row */
-.tide-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-4);
-  align-items: baseline;
-}
-
-.tide-strip__item {
-  display: inline-flex;
-  gap: var(--sp-1);
-  align-items: baseline;
-}
-
-/* Row 2: the name of the paper */
-.masthead__name {
-  margin: 0;
+.masthead__title-block {
+  padding-block: var(--space-4);
   text-align: center;
+}
+
+.masthead__logo {
+  display: inline-block;
+  font-size: var(--fs-xl);
   line-height: var(--lh-tight);
 }
 
-
-/* ---------- 3. NAVIGATION (desktop row + mobile drawer) ---------- */
-
-.nav-main {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: var(--sp-2) var(--sp-5);
-  position: relative;
-  z-index: var(--z-drawer);
+.masthead__tagline {
+  margin-top: var(--space-1);
 }
 
-.nav-main__list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--sp-2) var(--sp-5);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
 
-/* Hamburger label: hidden on desktop, shown on mobile */
-.nav-toggle-label {
-  display: none;
-  cursor: pointer;
-}
-
-/* Hidden checkbox that drives the drawer.
-   Visually hidden but still focusable and still able to be :checked. */
+/* ---------- ৪. মোবাইল নেভিগেশন ড্রয়ার (Pure CSS) ---------- */
 .nav-toggle {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-  padding: 0;
+  opacity: 0;
 }
 
-
-/* ---------- 4. FRONT PAGE: ASYMMETRIC LEAD GRID ---------- */
-
-/* Ratio lives in --grid-front (01-tokens.css). Change it there live. */
-.lead-grid {
+.nav-toggle__label {
   display: grid;
-  grid-template-columns: var(--grid-front);
-  gap: var(--sp-6) var(--sp-5);
-  align-items: start;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: center;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
 }
 
-.lead-story {
+.nav-toggle__bar {
+  display: block;
   grid-column: 1;
+  width: var(--space-5);
+  border-top: var(--rule-strong);
 }
 
-.story-second {
+.nav-toggle__text {
   grid-column: 2;
+  grid-row: 1 / span 3;
 }
 
-.op-column {
-  grid-column: 3;
-  position: sticky;
-  top: var(--sp-5);
-  align-self: start;
+.site-nav {
+  display: none;
 }
 
-/* Breaking-news ticker container: structure only (animation in 03) */
+.nav-toggle:checked ~ .site-nav {
+  display: block;
+}
+
+.site-nav__link {
+  display: block;
+  padding: var(--space-3) var(--space-4);
+}
+
+
+/* ---------- ৫. ছবি ও ফিগারের কাঠামো (Aspect Ratio Lock) ---------- */
+.figure {
+  margin-top: var(--space-5);
+}
+
+.figure__frame {
+  aspect-ratio: var(--ratio-wide);
+  overflow: hidden;
+}
+
+.figure__frame--square {
+  aspect-ratio: var(--ratio-square);
+}
+
+.figure__frame--tall {
+  aspect-ratio: var(--ratio-tall);
+}
+
+.figure__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.figure__caption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+}
+
+
+/* =====================================================================
+   ৬. index.html-এর লেআউট (Hero Grid + Ticker + Digest)
+   ===================================================================== */
+.home {
+  padding: var(--space-5) var(--space-4) var(--space-7);
+}
+
+/* ব্রেকিং নিউজ টিকার কাঠামো */
 .ticker {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   overflow: hidden;
-  white-space: nowrap;
+}
+
+.ticker__label {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding: var(--space-2) var(--space-4);
+}
+
+.ticker__viewport {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .ticker__track {
-  display: inline-flex;
-  flex-shrink: 0;
-  gap: var(--sp-7);
-  padding-inline-start: 0;
-  padding-inline-end: var(--sp-7);
-  margin-inline-start: var(--sp-4);
+  display: flex;
+  width: max-content;
+}
+
+.ticker__list {
+  display: flex;
+  flex: none;
+  gap: var(--space-6);
+  min-width: 100vw;
+  padding: 0 var(--space-6) 0 0;
+}
+
+.ticker__item {
+  white-space: nowrap;
+}
+
+/* হিরো গ্রিড (মোবাইল: এক কলাম) */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-row) var(--gap-col);
+}
+
+.lead {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.latest {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.opinion {
+  order: 3;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.lead__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.lead__more {
+  align-self: flex-start;
+}
+
+.brief {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.brief + .brief {
+  border-top: var(--rule-soft-line);
+  padding-top: var(--space-4);
+}
+
+.lead__figure,
+.brief__figure {
+  margin-top: 0;
+}
+
+.opinion__editorial {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+/* ফ্রন্টপেজের বিভাগ-সূচি */
+.desk-index {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.desk-index__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5) var(--gap-col);
+}
+
+.desk-index__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  border-top: var(--rule-soft-line);
+  padding-top: var(--space-3);
 }
 
 
-/* ---------- 5. DESKS ARCHIVE: FILTER + CARD GRID ---------- */
-.desk-area {
-  position: relative;
+/* =====================================================================
+   ৭. desks.html-এর লেআউট (CSS-only Filter + Cards)
+   ===================================================================== */
+.desks {
+  padding: var(--space-5) var(--space-4) var(--space-7);
 }
-/* Filter tabs: a row of labels driven by radio inputs */
-.desk-filter {
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-5);
+}
+
+.desk-filter__radio {
+  position: absolute;
+  opacity: 0;
+}
+
+.desk-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-2);
-  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
 }
 
-/* Radio inputs must stay in the DOM and be focusable, but not shown.
-   Keep them BEFORE .desk-grid so the ~ sibling combinator works. */
-.desk-filter__input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-  padding: 0;
+.desk-tabs__label {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+}
+
+/* CSS-only রেডিও ফিল্টারিং */
+#filter-people:checked ~ .desk-grid .card:not(.card--people),
+#filter-market:checked ~ .desk-grid .card:not(.card--market),
+#filter-sports:checked ~ .desk-grid .card:not(.card--sports),
+#filter-culture:checked ~ .desk-grid .card:not(.card--culture) {
+  display: none;
 }
 
 .desk-grid {
   display: grid;
-  grid-template-columns: repeat(var(--grid-desks-cols), minmax(0, 1fr));
-  gap: var(--sp-6) var(--sp-5);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: dense;
+  gap: var(--gap-row) var(--gap-col);
 }
 
-/* Horizontal card: image left, text right */
-.card-h {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: var(--sp-4);
-  align-items: start;
-}
-
-/* Vertical card: image on top, text below */
-.card-v {
+.card {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-3);
+  gap: var(--space-4);
+  padding: var(--space-4);
 }
 
-/* Horizontal cards span the full desk row so they break the grid rhythm */
-.desk-grid > .card-h {
-  grid-column: span 2;
+.card__figure {
+  margin-top: 0;
+}
+
+.card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.card__meta {
+  margin-top: auto;
+  padding-top: var(--space-3);
 }
 
 
-/* ---------- 6. STORY PAGE: METADATA RAILS + READING COLUMN ---------- */
-
-/* Ratio lives in --grid-story (01-tokens.css) */
+/* =====================================================================
+   ৮. story.html-এর লেআউট (Long-Form Feature Read)
+   ===================================================================== */
 .story-layout {
   display: grid;
-  grid-template-columns: var(--grid-story);
-  gap: var(--sp-6);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-row) var(--gap-col);
+  padding: var(--space-5) var(--space-4) var(--space-7);
 }
 
-/* Left rail: sticky metadata (reporter, dateline, tide at publication) */
-.rail-meta {
-  position: sticky;
-  top: var(--sp-5);
-  align-self: start;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-}
-
-/* Right rail: sticky related items and figure notes */
-.rail-aside {
-  position: sticky;
-  top: var(--sp-5);
-  align-self: start;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-}
-
-/* Reading column: 60ch–70ch measure */
-.rail-meta {
-  grid-column: 1;
-}
-
-.rail-aside {
-  grid-column: 3;
-}
-
-.article-body {
+.story {
+  order: 1;
   width: 100%;
-  max-width: var(--w-reading);
+  max-width: var(--measure);
   margin-inline: auto;
-  grid-column: 2;
 }
 
-/* Offset pullquote: pushes out of the reading column to the right */
-.pullquote {
-  margin-inline-start: auto;
-  max-width: 80%;
-  margin-block: var(--sp-6);
-  position: relative;
-  left: var(--sp-6);
+.rail {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
 }
 
-/* Data table wrapper: allows horizontal scroll on small screens */
-.table-wrap {
+.story__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.story__note {
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+}
+
+.story__body {
+  margin-top: var(--space-6);
+}
+
+.story__body > * + * {
+  margin-top: var(--space-4);
+}
+
+.story__body > .story__subhead {
+  margin-top: var(--space-7);
+}
+
+.story__body > .pullquote,
+.story__body > .data-figure {
+  margin-block: var(--space-6);
+}
+
+.story__footer {
+  margin-top: var(--space-7);
+  padding-top: var(--space-4);
+}
+
+/* ডাটা সারণি রেসপনসিভ কনটেইনার */
+.data-figure {
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
 .data-table {
   width: 100%;
+  min-width: var(--measure);
   border-collapse: collapse;
 }
 
-
-/* ---------- 7. NEWSROOM: STAFF DIRECTORY + TIP FORM ---------- */
-
-.staff-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: var(--sp-5);
+.data-table__th--num,
+.data-table__td--num {
+  text-align: right;
 }
 
-.staff-card {
+.data-table__th,
+.data-table__td {
+  padding: var(--space-2) var(--space-3);
+}
+
+.data-figure__caption {
+  padding-top: var(--space-2);
+}
+
+/* মেটাডেটা ও সূচি রেল */
+.meta-list__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+}
+
+.toc__item,
+.related-list__item {
+  padding-block: var(--space-2);
+}
+
+.fact-list {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-2);
+  gap: var(--space-4);
 }
 
-.role-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-1);
-  width: fit-content;
+.fact-list__item {
+  display: flex;
+  flex-direction: column;
 }
 
-/* Tip form layout: label/field stacked, submit row at end */
-.tip-form {
+
+/* =====================================================================
+   ৯. newsroom.html-এর লেআউট (Directory + Form + Modal)
+   ===================================================================== */
+.newsroom {
+  padding: var(--space-5) var(--space-4) var(--space-7);
+}
+
+.newsroom__layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--sp-4);
+  gap: var(--space-7) var(--gap-col);
 }
 
-.tip-form__field {
+.newsroom__main {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-1);
+  gap: var(--space-7);
 }
 
-.tip-form__actions {
+.staff,
+.ethics {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: var(--sp-3);
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
-/* Confirmation modal: fixed overlay, hidden until :target matches */
+.staff__member {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-4);
+  border-top: var(--rule-soft-line);
+}
+
+.staff__member:last-child {
+  border-bottom: var(--rule-soft-line);
+}
+
+.staff__initial {
+  display: grid;
+  grid-row: 1 / span 2;
+  place-items: center;
+  width: var(--space-8);
+  aspect-ratio: var(--ratio-square);
+}
+
+.staff__info {
+  display: flex;
+  flex-direction: column;
+  grid-column: 2;
+  grid-row: 1;
+  gap: var(--space-1);
+}
+
+.staff__member .role-badge {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+}
+
+.ethics__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-block: var(--space-3);
+  border-top: var(--rule-soft-line);
+}
+
+/* ফর্ম কনটেইনার */
+.tip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+.tip-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field__input {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+}
+
+.field__input:is(textarea) {
+  resize: vertical;
+}
+
+.field--check {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--space-3);
+}
+
+.field__check {
+  width: var(--space-4);
+  height: var(--space-4);
+  margin: var(--space-1) 0 0;
+}
+
+.field--check .field__label,
+.field--check .field__error {
+  grid-column: 2;
+}
+
+/* Pure-CSS :target মডাল */
 .modal {
   position: fixed;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--sp-5);
-  z-index: var(--z-modal);
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
+  z-index: 10;
+  display: none;
 }
 
 .modal:target {
-  visibility: visible;
-  opacity: 1;
-  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
 }
 
-.modal__dialog {
-  width: min(32rem, 100%);
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+.modal__box {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--sp-4);
+  gap: var(--space-4);
+  width: 100%;
+  max-width: calc(var(--sidebar-width) * 2);
+  padding: var(--space-6) var(--space-5);
+}
+
+.modal__close {
+  align-self: flex-start;
+  padding: var(--space-2) var(--space-4);
+}
+
+body:has(.modal:target) {
+  overflow: hidden;
 }
 
 
-/* ---------- 8. FOOTER (broadsheet layout) ---------- */
-
-.footer-broadsheet {
-  flex-shrink: 0;
-  margin-top: auto;
+/* =====================================================================
+   ১০. কমন ফুটার (সব পেজের জন্য)
+   ===================================================================== */
+.site-footer {
+  padding: var(--space-7) var(--space-4) var(--space-5);
 }
 
-.footer-broadsheet__grid {
+.site-footer__inner {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sp-6);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
 }
 
-/* ---------- 9. RESPONSIVE BREAKPOINTS ---------- */
-
-/* ≤1100px: story rails fold above and below the article */
-@media (max-width: 1100px) {
-  .story-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .article-body {
-    grid-column: 1;
-  }
-
-  .rail-meta,
-  .rail-aside {
-    grid-column: 1;
-    position: static;
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
+.site-footer__legal {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
 }
 
-/* ≤960px: tablet, two-column front page and desk grid */
-@media (max-width: 960px) {
-  .lead-grid {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+
+/* =====================================================================
+   ১১. রেসপনসিভ ব্রেকপয়েন্ট: ট্যাবলেট (min-width: 601px)
+   ===================================================================== */
+@media (min-width: 601px) {
+  .masthead__logo {
+    font-size: var(--fs-2xl);
   }
 
-  .lead-story {
+  .site-footer__inner {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* index.html */
+  .hero-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lead {
     grid-column: 1 / -1;
   }
 
-  .story-second {
-    grid-column: 1;
+  .desk-index__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .op-column {
-    grid-column: 2;
-    position: static;
-  }
-
+  /* desks.html */
   .desk-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-flow: dense;
   }
 
-  .desk-grid > .card-h {
-    grid-column: span 2;
+  .card--horizontal {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-5);
   }
 
-  .footer-broadsheet__grid {
+  .card--horizontal .card__figure {
+    flex: 2 1 0;
+    min-width: 0;
+  }
+
+  .card--horizontal .card__body {
+    flex: 3 1 0;
+    min-width: 0;
+  }
+
+  /* story.html */
+  .story-layout {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .story {
+    grid-column: 1 / -1;
+  }
+
+  /* newsroom.html */
+  .staff__member {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .staff__initial {
+    grid-row: 1;
+  }
+
+  .staff__member .role-badge {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: start;
+    justify-self: end;
   }
 }
 
-/* ≤640px: mobile, single column, drawer navigation */
-@media (max-width: 640px) {
-  .lead-grid {
-    grid-template-columns: minmax(0, 1fr);
+
+/* =====================================================================
+   ১২. রেসপনসিভ ব্রেকপয়েন্ট: ডেস্কটপ (min-width: 901px)
+   ===================================================================== */
+@media (min-width: 901px) {
+  .masthead__logo {
+    font-size: var(--fs-3xl);
   }
 
-  .lead-story,
-  .story-second,
-  .op-column {
-    grid-column: 1;
-  }
-
-  .desk-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .desk-grid > .card-h {
-    grid-column: 1;
-  }
-
-  .card-h {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .nav-toggle-label {
-    display: inline-flex;
-  }
-
-  .nav-main__list {
+  .nav-toggle__label {
     display: none;
-    flex-direction: column;
-    width: 100%;
   }
 
-  .nav-toggle:checked ~ .nav-main__list {
+  .site-nav {
+    display: block;
+  }
+
+  .site-nav__list {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2) var(--space-6);
   }
 
-  .pullquote {
-    left: 0;
-    max-width: 100%;
+  /* index.html: ২fr ৫fr ৩fr হিরো গ্রিড */
+  .hero-grid {
+    grid-template-columns: var(--grid-hero);
   }
 
-  .footer-broadsheet__grid {
-    grid-template-columns: minmax(0, 1fr);
+  .latest {
+    order: 0;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .lead {
+    order: 0;
+    grid-column: 2;
+    grid-row: 1;
+    border-inline: var(--rule-thin);
+    padding-inline: var(--gap-col);
+  }
+
+  .opinion {
+    order: 0;
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .desk-index__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .desk-index__item {
+    border-top: 0;
+    border-left: var(--rule-soft-line);
+    padding: 0 var(--space-4);
+  }
+
+  .desk-index__item:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  /* desks.html */
+  .desk-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .card--horizontal {
+    grid-column: span 2;
+  }
+
+  .card--vertical {
+    grid-column: span 1;
+  }
+
+  /* story.html: ৩ কলাম ও স্টিকি সাইডবার */
+  .story-layout {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--sidebar-width);
+  }
+
+  .rail--left {
+    order: 0;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .story {
+    order: 0;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .rail--right {
+    order: 0;
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .rail {
+    position: sticky;
+    top: var(--space-4);
+    align-self: start;
+    max-height: calc(100vh - 2 * var(--space-4));
+    overflow-y: auto;
+  }
+
+  .story__body > .pullquote {
+    margin-inline-start: calc(-1 * var(--gap-col));
+    margin-inline-end: var(--space-7);
+  }
+
+  .site-footer__inner {
+    column-gap: var(--gap-col);
+  }
+
+  /* newsroom.html */
+  .newsroom__layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .tip {
+    position: sticky;
+    top: var(--space-4);
+    align-self: start;
+    max-height: calc(100vh - 2 * var(--space-4));
+    overflow-y: auto;
+  }
+}
+
+
+/* =====================================================================
+   ১৩. রেসপনসিভ ব্রেকপয়েন্ট: ওয়াইড স্ক্রিন (min-width: 1200px)
+   ===================================================================== */
+@media (min-width: 1200px) {
+  .masthead,
+  .home,
+  .desks,
+  .story-layout,
+  .newsroom,
+  .site-footer__inner,
+  .site-footer__legal {
+    max-width: var(--container-max);
+    margin-inline: auto;
   }
 }

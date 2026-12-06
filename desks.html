@@ -2,218 +2,257 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>বিভাগ ও আর্কাইভ | দুই পাড়</title>
-  <meta name="description" content="দুই পাড়ের চার বিভাগ: ঘাট ও নদী, বন্দর ও শ্রম, বাজার ও খাবার, মানুষ ও পাড়া।">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>বিভাগসমূহ | হতা-বার্তা</title>
+  <meta name="description" content="হতা-বার্তার চারটি বিভাগের আটটি প্রতিবেদন: মাডি ও মানুষ, ঘাডুত্তুন বাজার, হেলার মাড এবং কৃষ্টি ও ঐতিহ্য।">
 
-  <!-- Google Fonts: Tiro Bangla (display) + Hind Siliguri (body) -->
+  <!-- ফন্ট ও CSS (লোডের ক্রম গুরুত্বপূর্ণ) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-
-  <!-- Three stylesheets, always in this order -->
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&family=Noto+Serif+Bengali:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/01-tokens.css">
   <link rel="stylesheet" href="css/02-structure.css">
   <link rel="stylesheet" href="css/03-editorial.css">
 </head>
-<body>
+<body class="page page--desks">
 
-<div class="page">
+  <a class="skip-link" href="#main">মূল লেখায় যান</a>
 
-  <!-- ============ MASTHEAD (same as index.html, no ticker) ============ -->
-  <header class="masthead band">
-    <div class="masthead__meta">
-      <span class="edition-tag">সংখ্যা ৪১২</span>
-      <span>শনিবার, ৫ ডিসেম্বর ২০২৬</span>
-      <span>চট্টগ্রাম সংস্করণ · ১২ পৃষ্ঠা</span>
+  <!-- =========================================================
+       মাস্টহেড + নেভিগেশন (story.html থেকে হুবহু কপি, শুধু current সরেছে)
+       ========================================================= -->
+  <header class="masthead">
+    <div class="masthead__edition">
+      <p class="masthead__edition-item">বর্ষ ১, সংখ্যা ১</p>
+      <p class="masthead__edition-item">
+        <time datetime="2026-12-06">রবিবার, ৬ ডিসেম্বর ২০২৬</time>
+      </p>
+      <p class="masthead__edition-item">চট্টগ্রাম সংস্করণ</p>
     </div>
 
-    <div class="tide-strip" aria-label="আজকের জোয়ার-ভাটা (নমুনা সময়)">
-      <span class="tide-strip__item"><strong>আজকের জোয়ার-ভাটা</strong></span>
-      <span class="tide-strip__item">জোয়ার <strong>০৬:৪২</strong> (৩.১ মি.)</span>
-      <span class="tide-strip__item">ভাটা <strong>১২:৫৮</strong> (০.৪ মি.)</span>
-      <span class="tide-strip__item">জোয়ার <strong>১৮:২০</strong> (২.৯ মি.)</span>
-      <span class="tide-strip__item">ভাটা <strong>০০:৩১</strong> (০.৬ মি.)</span>
+    <div class="masthead__title-block">
+      <a class="masthead__logo" href="index.html">হতা-বার্তা</a>
+      <p class="masthead__tagline">তথ্যে-সত্যে বাংলার খবর</p>
     </div>
 
-    <p class="masthead__name">দুই পাড়</p>
-    <p class="masthead__tagline">কর্ণফুলীর ঘাট থেকে ঘাটে</p>
+    <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="মেনু খুলুন বা বন্ধ করুন">
+    <label class="nav-toggle__label" for="nav-toggle">
+      <span class="nav-toggle__bar"></span>
+      <span class="nav-toggle__bar"></span>
+      <span class="nav-toggle__bar"></span>
+      <span class="nav-toggle__text">বিভাগ</span>
+    </label>
 
-    <!-- Mobile drawer: checkbox must sit directly before .nav-main__list -->
-    <nav class="nav-main" aria-label="প্রধান নেভিগেশন">
-      <input type="checkbox" id="nav-toggle" class="nav-toggle">
-      <label for="nav-toggle" class="nav-toggle-label">মেনু</label>
-      <ul class="nav-main__list">
-        <li><a href="index.html">প্রচ্ছদ</a></li>
-        <li><a href="desks.html" aria-current="page">ঘাট ও নদী</a></li>
-        <li><a href="desks.html">বন্দর ও শ্রম</a></li>
-        <li><a href="desks.html">বাজার ও খাবার</a></li>
-        <li><a href="desks.html">মানুষ ও পাড়া</a></li>
-        <li><a href="newsroom.html">সম্পাদকীয় ও চিঠি</a></li>
+    <nav class="site-nav" aria-label="প্রধান নেভিগেশন">
+      <ul class="site-nav__list">
+        <li class="site-nav__item"><a class="site-nav__link" href="index.html">প্রথম পাতা</a></li>
+        <li class="site-nav__item"><a class="site-nav__link site-nav__link--current" href="desks.html" aria-current="page">বিভাগসমূহ</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="story.html">প্রধান প্রতিবেদন</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="newsroom.html">নিউজরুম ও পাঠকের চিঠি</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
-    <header class="band">
-      <span class="kicker">বিভাগ ও আর্কাইভ</span>
-      <h1 class="headline headline--lead">নদীর দুই পাড়ের সব খবর, এক জায়গায়</h1>
-      <p class="standfirst">চার বিভাগে সাজানো খবর। ওপরের ট্যাবে একটি বিভাগ বেছে নিলে বাকিগুলো সরে যায়।</p>
+  <!-- =========================================================
+       মূল অংশ: পেজ শিরোনাম + CSS-only ফিল্টার + আটটি কার্ড
+       ========================================================= -->
+  <main id="main" class="desks">
+
+    <header class="page-header">
+      <h1 class="page-header__title">বিভাগসমূহ</h1>
+      <p class="page-header__intro">চারটি বিভাগের আটটি প্রতিবেদন এক জায়গায়। ট্যাব বেছে নিলে শুধু সেই বিভাগের খবর থাকবে।</p>
     </header>
 
-    <!-- ============ DESK AREA: filter anchor ============
-         ORDER IS CRITICAL: inputs -> .desk-filter -> .desk-grid, all direct siblings.
-         The inputs must NOT sit inside .desk-filter. -->
-    <section class="desk-area" aria-label="বিভাগ অনুযায়ী খবর">
+    <!-- ফিল্টার: radio, ট্যাব ও grid একই parent-এর ভেতরে ভাইবোন (~ কাজ করার শর্ত) -->
+    <section class="desk-filter" aria-label="বিভাগ অনুযায়ী প্রতিবেদন">
 
-      <input type="radio" name="desk" id="f-all" class="desk-filter__input" checked>
-      <input type="radio" name="desk" id="f-ghat" class="desk-filter__input">
-      <input type="radio" name="desk" id="f-bondor" class="desk-filter__input">
-      <input type="radio" name="desk" id="f-bazar" class="desk-filter__input">
-      <input type="radio" name="desk" id="f-manush" class="desk-filter__input">
+      <input class="desk-filter__radio" type="radio" name="desk" id="filter-all" checked>
+      <input class="desk-filter__radio" type="radio" name="desk" id="filter-people">
+      <input class="desk-filter__radio" type="radio" name="desk" id="filter-market">
+      <input class="desk-filter__radio" type="radio" name="desk" id="filter-sports">
+      <input class="desk-filter__radio" type="radio" name="desk" id="filter-culture">
 
-      <div class="desk-filter" role="group" aria-label="বিভাগ ফিল্টার">
-        <label for="f-all">সব খবর</label>
-        <label for="f-ghat">ঘাট ও নদী</label>
-        <label for="f-bondor">বন্দর ও শ্রম</label>
-        <label for="f-bazar">বাজার ও খাবার</label>
-        <label for="f-manush">মানুষ ও পাড়া</label>
+      <div class="desk-tabs" role="group" aria-label="বিভাগ বাছাই">
+        <label class="desk-tabs__label" for="filter-all">সব</label>
+        <label class="desk-tabs__label" for="filter-people">মাডি ও মানুষ</label>
+        <label class="desk-tabs__label" for="filter-market">ঘাডুত্তুন বাজার</label>
+        <label class="desk-tabs__label" for="filter-sports">হেলার মাড</label>
+        <label class="desk-tabs__label" for="filter-culture">কৃষ্টি ও ঐতিহ্য</label>
       </div>
 
       <div class="desk-grid">
 
-        <!-- ---------- ঘাট ও নদী ---------- -->
-        <article class="card card-v cat-ghat">
-          <figure class="photo photo--4x5">
-            <img src="assets/photo-03.jpg" alt="কালুরঘাটের নদীতীরে বালুবোঝাই ট্রাক ও ড্রেজার পাইপ">
-            <figcaption>কালুরঘাটের তীর। ছবি: <cite>আরিফুল ইসলাম</cite></figcaption>
+        <!-- ১. মাডি ও মানুষ: অনুভূমিক -->
+        <article class="card card--people card--horizontal">
+          <figure class="figure card__figure">
+            <div class="figure__frame">
+              <img class="figure__img" src="assets/chaktai-canal.jpg" alt="চাক্তাই খালের পাড়ে জলাবদ্ধতা নিরসনের কাজের দৃশ্য" width="1600" height="1000" loading="lazy">
+            </div>
+            <figcaption class="figure__caption">
+              চাক্তাই খালের পাড়ের দৃশ্য।
+              <span class="figure__credit">ছবি: তানভীর আহমেদ / হতা-বার্তা</span>
+            </figcaption>
           </figure>
-          <span class="kicker">ঘাট ও নদী</span>
-          <h3 class="headline"><a href="story.html">কালুরঘাটের পাশে ড্রেজিং: বালুর ট্রাক বাড়ল, খেয়ার পথ সরু হলো</a></h3>
-          <p class="standfirst">নদীর তলা খোঁড়ার কাজ চলছে দিনরাত। খেয়ার মাঝিরা বলছেন, গভীরতা বাড়লেও স্রোতের ধারণা বদলায়নি।</p>
-          <p class="byline">প্রতিবেদন: সাদিয়া রহমান · কালুরঘাট থেকে</p>
-        </article>
-
-        <article class="card card-h cat-ghat">
-          <figure class="photo photo--1x1">
-            <img src="assets/photo-04.jpg" alt="বোয়ালখালীর খালের মুখে বাঁশের কাঁকড়ার ঝুড়ি">
-            <figcaption>বোয়ালখালীর খাল। ছবি: <cite>মিতু চৌধুরী</cite></figcaption>
-          </figure>
-          <div>
-            <span class="kicker">ঘাট ও নদী</span>
-            <h3 class="headline"><a href="story.html">বোয়ালখালীর খালে নতুন জাল, পুরোনো ঝুড়ি বিদায়ের পালা</a></h3>
-            <p class="standfirst">জেলেরা বলছেন, সরু ফাঁসের জাল ছোট কাঁকড়াও ধরে। দাম ভালো, তবু মাছের বংশ নিয়ে চিন্তা রয়ে গেছে।</p>
-            <p class="byline">প্রতিবেদন: ফারুক ইকবাল · বোয়ালখালী</p>
+          <div class="card__body">
+            <p class="card__desk">মাডি ও মানুষ</p>
+            <h2 class="card__title">জলাবদ্ধতা নিরসনে খাল খনন প্রকল্প: চাক্তাই ও চশমা খালের বর্তমান চিত্র ও নাগরিক প্রত্যাশা</h2>
+            <p class="card__summary">চাক্তাই ও চশমা খালে চলা খননের কাজ নগরের জলাবদ্ধতা কতটা কমাতে পারে, প্রতিবেদনে সেই প্রশ্নের খোঁজ। খালপাড়ের বাসিন্দারা এই কাজ থেকে কী আশা করছেন, তাও এখানে এসেছে।</p>
+            <p class="card__meta">তানভীর আহমেদ • চকবাজার, চট্টগ্রাম</p>
           </div>
         </article>
 
-        <!-- ---------- বন্দর ও শ্রম ---------- -->
-        <article class="card card-v cat-bondor">
-          <figure class="photo photo--4x5">
-            <img src="assets/photo-02.jpg" alt="আগ্রাবাদ বন্দরের গুদামের সামনে বস্তা কাঁধে শ্রমিকেরা">
-            <figcaption>আগ্রাবাদ বন্দরের গুদাম। ছবি: <cite>নাসরিন সুলতানা</cite></figcaption>
+        <!-- ২. মাডি ও মানুষ: উল্লম্ব -->
+        <article class="card card--people card--vertical">
+          <figure class="figure card__figure">
+            <div class="figure__frame">
+              <img class="figure__img" src="assets/kalurghat-bridge.jpg" alt="কর্ণফুলী নদীর ওপর কালুরঘাট সেতুতে যানবাহনের সারি" width="1600" height="1000" loading="lazy">
+            </div>
+            <figcaption class="figure__caption">
+              কালুরঘাট সেতুর ওপর যানবাহন পারাপার।
+              <span class="figure__credit">ছবি: ফারহানা ইসলাম / হতা-বার্তা</span>
+            </figcaption>
           </figure>
-          <span class="kicker">বন্দর ও শ্রম</span>
-          <h3 class="headline"><a href="story.html">ক্রেন অপারেটরদের কর্মবিরতি: দুই দিনের বেতন আটকে, জাহাজে পণ্য থমকে</a></h3>
-          <p class="standfirst">বকেয়া ভাতা নিয়ে অপারেটররা কাজ বন্ধ রেখেছেন। বন্দর কর্তৃপক্ষের সঙ্গে বৈঠকের দিন এখনো ঠিক হয়নি।</p>
-          <p class="byline">প্রতিবেদন: আজিজুল হক · আগ্রাবাদ</p>
-        </article>
-
-        <article class="card card-h cat-bondor">
-          <figure class="photo photo--1x1">
-            <img src="assets/photo-05.jpg" alt="রাতের বন্দরে আলোয় পণ্য ওঠানামা করছেন একজন নারী শ্রমিক">
-            <figcaption>রাতের শিফট। ছবি: <cite>পারভীন আক্তার</cite></figcaption>
-          </figure>
-          <div>
-            <span class="kicker">বন্দর ও শ্রম</span>
-            <h3 class="headline"><a href="story.html">লোডিং-আনলোডিংয়ে নারী শ্রমিক: রাতের শিফটে নিরাপত্তার প্রশ্ন</a></h3>
-            <p class="standfirst">কাজের সুযোগ বাড়লেও বাথরুম, আলো আর বাসে ওঠার ব্যবস্থা এখনো অপর্যাপ্ত, বলছেন শ্রমিকেরা।</p>
-            <p class="byline">প্রতিবেদন: মাহফুজা বেগম · কাঠগড় বন্দর এলাকা</p>
+          <div class="card__body">
+            <p class="card__desk">মাডি ও মানুষ</p>
+            <h2 class="card__title">কর্ণফুলীর দুই পাড়ের সেতুবন্ধন: কালুরঘাট সেতু ঘিরে লাখো মানুষের নিত্যদিনের ভোগান্তি ও অর্থনৈতিক ক্ষতি</h2>
+            <p class="card__summary">কালুরঘাট সেতু দিয়ে কর্ণফুলীর দুই পাড়ের মানুষ প্রতিদিন পারাপার হন। সেই যাত্রা কেন ভোগান্তির, আর তাতে এলাকার ব্যবসা ও আয়ে কী প্রভাব পড়ে, প্রতিবেদনে তার হিসাব।</p>
+            <p class="card__meta">ফারহানা ইসলাম • কালুরঘাট, চট্টগ্রাম</p>
           </div>
         </article>
 
-        <!-- ---------- বাজার ও খাবার ---------- -->
-        <article class="card card-v cat-bazar">
-          <figure class="photo photo--4x5">
-            <img src="assets/photo-06.jpg" alt="পাহাড়তলী হাটে ইলিশের ঝুড়ি সাজিয়ে বসা বিক্রেতা">
-            <figcaption>পাহাড়তলী হাট। ছবি: <cite>জুনায়েদ কাদের</cite></figcaption>
+        <!-- ৪. ঘাডুত্তুন বাজার: অনুভূমিক (story.html-এ লিংক) -->
+        <article class="card card--market card--horizontal">
+          <figure class="figure card__figure">
+            <div class="figure__frame">
+              <img class="figure__img" src="assets/vegetable-market.jpg" alt="পাইকারি সবজির আড়তে কেনাবেচার দৃশ্য" width="1600" height="1000" loading="lazy">
+            </div>
+            <figcaption class="figure__caption">
+              পাইকারি আড়তে সবজি কেনাবেচা।
+              <span class="figure__credit">ছবি: কামরুল হাসান / হতা-বার্তা</span>
+            </figcaption>
           </figure>
-          <span class="kicker">বাজার ও খাবার</span>
-          <h3 class="headline"><a href="story.html">পাহাড়তলী হাটে ইলিশের দাম কমল, ক্রেতার ভিড় বাড়েনি</a></h3>
-          <p class="standfirst">এক সপ্তাহে কেজিতে একশো টাকা কমেছে। তবু হাটের ইজারাদার আর ক্রেতারা একমত নন কেন।</p>
-          <p class="byline">প্রতিবেদন: রিমা বড়ুয়া · পাহাড়তলী</p>
-        </article>
-
-        <article class="card card-h cat-bazar">
-          <figure class="photo photo--1x1">
-            <img src="assets/photo-04.jpg" alt="শুঁটকির মাচায় রোদে শুকানো মাছ">
-            <figcaption>শুঁটকি পাড়া। ছবি: <cite>মিতু চৌধুরী</cite></figcaption>
-          </figure>
-          <div>
-            <span class="kicker">বাজার ও খাবার</span>
-            <h3 class="headline"><a href="story.html">শুঁটকি পাড়ার ঝাঁঝালো গন্ধ আর ছোট উদ্যোক্তাদের প্রশ্ন</a></h3>
-            <p class="standfirst">খোলা রোদে মাছ শুকানোর জায়গা কমছে। ঋণ আর বাজারের দর, দুটোই চাপ বাড়াচ্ছে।</p>
-            <p class="byline">প্রতিবেদন: নূর জাহান · পতেঙ্গা</p>
+          <div class="card__body">
+            <p class="card__desk">ঘাডুত্তুন বাজার</p>
+            <h2 class="card__title"><a class="card__link" href="story.html">বগুড়ার সবজির খেত থেকে ঢাকা-চট্টগ্রামের বাজার: হাতবদল ও পরিবহন ব্যয়ে কৃষকের ন্যায্যমূল্যের হিসাব</a></h2>
+            <p class="card__summary">বগুড়ার খেত থেকে ঢাকা ও চট্টগ্রামের বাজারে সবজি পৌঁছাতে কতবার হাতবদল হয়, আর ট্রাকভাড়া ও আড়তের খরচ কৃষকের দামে কী প্রভাব ফেলে, তার ধাপে ধাপে হিসাব। পূর্ণ প্রতিবেদনে একটি ডাটা সারণিও আছে।</p>
+            <p class="card__meta">রাশেদুল করিম • বগুড়া ও চট্টগ্রাম</p>
           </div>
         </article>
 
-        <!-- ---------- মানুষ ও পাড়া ---------- -->
-        <article class="card card-v cat-manush">
-          <figure class="photo photo--16x10">
-            <img src="assets/photo-05.jpg" alt="আন্দরকিল্লার পুরোনো বাড়ির বারান্দায় সন্ধ্যার আড্ডা">
-            <figcaption>আন্দরকিল্লা। ছবি: <cite>পারভীন আক্তার</cite></figcaption>
+        <!-- ৩. ঘাডুত্তুন বাজার: উল্লম্ব (বর্গাকার ছবি) -->
+        <article class="card card--market card--vertical">
+          <figure class="figure card__figure">
+            <div class="figure__frame figure__frame--square">
+              <img class="figure__img" src="assets/khatunganj-spices.jpg" alt="খাতুনগঞ্জের পাইকারি দোকানে মসলা ও ভোগ্যপণ্যের বস্তা" width="1200" height="1200" loading="lazy">
+            </div>
+            <figcaption class="figure__caption">
+              খাতুনগঞ্জের পাইকারি দোকানে মসলার বস্তা।
+              <span class="figure__credit">ছবি: মাহমুদুল হাসান / হতা-বার্তা</span>
+            </figcaption>
           </figure>
-          <span class="kicker">মানুষ ও পাড়া</span>
-          <h3 class="headline"><a href="story.html">আন্দরকিল্লার বারান্দায় সন্ধ্যার আড্ডা, যাদের পাড়া ছাড়ার সময় হয়নি</a></h3>
-          <p class="standfirst">পুরোনো বাড়ির ভাড়াটিয়ারা বলছেন, উঠোনের গাছ, গলির মোড়ের চা আর চেনা মুখেই তাঁদের ঠিকানা।</p>
-          <p class="byline">প্রতিবেদন: জুবায়ের আহমেদ · আন্দরকিল্লা</p>
+          <div class="card__body">
+            <p class="card__desk">ঘাডুত্তুন বাজার</p>
+            <h2 class="card__title">খাতুনগঞ্জের গদি থেকে শহরের খুচরা বাজার: মাত্র দুই কিলোমিটারের ব্যবধানে পণ্যের দাম বাড়ে কেন?</h2>
+            <p class="card__summary">খাতুনগঞ্জের পাইকারি গদি আর শহরের খুচরা দোকানের মধ্যে দূরত্ব খুব কম। সেই অল্প পথেই দাম কীভাবে বদলায়, প্রতিবেদন গদি থেকে দোকান পর্যন্ত তা অনুসরণ করেছে।</p>
+            <p class="card__meta">মাহমুদুল হাসান • খাতুনগঞ্জ, চট্টগ্রাম</p>
+          </div>
         </article>
 
-        <article class="card card-h cat-manush">
-          <figure class="photo photo--1x1">
-            <img src="assets/photo-03.jpg" alt="পতেঙ্গার জেলেপাড়ায় জাল মেরামতরত এক নারী">
-            <figcaption>পতেঙ্গার জেলেপাড়া। ছবি: <cite>আরিফুল ইসলাম</cite></figcaption>
+        <!-- ৫. হেলার মাড: অনুভূমিক -->
+        <article class="card card--sports card--horizontal">
+          <figure class="figure card__figure">
+            <div class="figure__frame">
+              <img class="figure__img" src="assets/ma-aziz-stadium.jpg" alt="এম এ আজিজ স্টেডিয়ামের মাঠ ও গ্যালারি" width="1600" height="1000" loading="lazy">
+            </div>
+            <figcaption class="figure__caption">
+              এম এ আজিজ স্টেডিয়ামের গ্যালারি ও মাঠ।
+              <span class="figure__credit">ছবি: ইফতেখার আলম / হতা-বার্তা</span>
+            </figcaption>
           </figure>
-          <div>
-            <span class="kicker">মানুষ ও পাড়া</span>
-            <h3 class="headline"><a href="story.html">পতেঙ্গার জেলেপাড়ায় জালের ঘর, এক বছরের হিসাব</a></h3>
-            <p class="standfirst">সমুদ্রের মৌসুম শেষ হলে ঘরে জাল বোনেন নারীরা। আয় কম, তবু হিসাবের খাতা মেলে না কখনো।</p>
-            <p class="byline">প্রতিবেদন: সুমি দাশ · পতেঙ্গা</p>
+          <div class="card__body">
+            <p class="card__desk">হেলার মাড</p>
+            <h2 class="card__title">এম এ আজিজ স্টেডিয়ামের নিস্তব্ধ গ্যালারি: চট্টগ্রামের ঐতিহ্যবাহী ঘরোয়া ফুটবল লিগ ও ক্লাব সংস্কৃতি কি হারিয়ে যাচ্ছে?</h2>
+            <p class="card__summary">ঘরোয়া লিগের দিনে এম এ আজিজ স্টেডিয়ামের গ্যালারি এখন কেমন দেখায়, প্রতিবেদনের শুরু সেখান থেকে। ক্লাবকে ঘিরে গড়ে ওঠা সংস্কৃতি টিকে আছে কি না, সেই প্রশ্ন নিয়ে এগিয়েছে লেখা।</p>
+            <p class="card__meta">ইফতেখার আলম • কাজীর দেউড়ি, চট্টগ্রাম</p>
+          </div>
+        </article>
+
+        <!-- ৬. হেলার মাড: উল্লম্ব, ছবি ছাড়া -->
+        <article class="card card--sports card--vertical card--text">
+          <div class="card__body">
+            <p class="card__desk">হেলার মাড</p>
+            <h2 class="card__title">সীমাবদ্ধতা পেরিয়ে আন্তর্জাতিক মঞ্চে লাল-সবুজের মেয়েরা: বাংলাদেশের নারী ক্রীড়ায় বিনিয়োগ ও কাঠামোগত উন্নয়নের হিসাব</h2>
+            <p class="card__summary">জাতীয় দল থেকে আন্তর্জাতিক মঞ্চে পৌঁছানোর পথে নারী খেলোয়াড়দের সামনে কী কী বাধা রয়ে গেছে, তার খোঁজ। ক্রীড়ায় বিনিয়োগ আর কাঠামো গড়ার দিকটিও এখানে বিশ্লেষণ করা হয়েছে।</p>
+            <p class="card__meta">সুমাইয়া চৌধুরী • মিরপুর, ঢাকা</p>
+          </div>
+        </article>
+
+        <!-- ৭. কৃষ্টি ও ঐতিহ্য: অনুভূমিক, ছবি ছাড়া -->
+        <article class="card card--culture card--horizontal card--text">
+          <div class="card__body">
+            <p class="card__desk">কৃষ্টি ও ঐতিহ্য</p>
+            <h2 class="card__title">মেজবান থেকে পহেলা বৈশাখের পান্তা-ইলিশ: বাঙালির উৎসবের খাবার ও আতিথেয়তার চিরচেনা সংস্কৃতি</h2>
+            <p class="card__summary">মেজবানের বড় ডেকচি থেকে পহেলা বৈশাখের পান্তা-ইলিশ, উৎসবের খাবার কীভাবে মানুষকে এক টেবিলে আনে, লেখাটি সেই কথা বলে। চট্টগ্রামের আতিথেয়তার রীতিও এখানে ধরা আছে।</p>
+            <p class="card__meta">তাসনিম সুলতানা • নন্দনকানন, চট্টগ্রাম</p>
+          </div>
+        </article>
+
+        <!-- ৮. কৃষ্টি ও ঐতিহ্য: উল্লম্ব (লম্বাটে ছবি) -->
+        <article class="card card--culture card--vertical">
+          <figure class="figure card__figure">
+            <div class="figure__frame figure__frame--tall">
+              <img class="figure__img" src="assets/rickshaw-art.jpg" alt="রিকশার পেছনের রঙিন চিত্রকর্ম" width="1200" height="1500" loading="lazy">
+            </div>
+            <figcaption class="figure__caption">
+              রিকশার পেছনের রঙিন ক্যানভাস।
+              <span class="figure__credit">ছবি: নুসরাত জাহান / হতা-বার্তা</span>
+            </figcaption>
+          </figure>
+          <div class="card__body">
+            <p class="card__desk">কৃষ্টি ও ঐতিহ্য</p>
+            <h2 class="card__title">রিকশার পেছনের রঙিন ক্যানভাস থেকে শহরের দেয়ালচিত্র: ইউনেস্কো স্বীকৃত লোকশিল্প ও তরুণদের গ্রাফিতি সংস্কৃতি</h2>
+            <p class="card__summary">রিকশার পেছনের রঙিন ছবি এক ধরনের লোকশিল্প, আর শহরের দেয়ালে এখন তরুণদের গ্রাফিতিও উঠছে। এই দুই ধারার মিল ও ফারাক খুঁজেছে প্রতিবেদন।</p>
+            <p class="card__meta">নুসরাত জাহান • চেরাগী পাহাড়, চট্টগ্রাম</p>
           </div>
         </article>
 
       </div>
     </section>
+
   </main>
 
-  <!-- ============ FOOTER (broadsheet) ============ -->
-  <footer class="footer-broadsheet">
-    <div class="page">
-      <div class="footer-broadsheet__grid">
-        <section>
-          <h4>দুই পাড় সম্পর্কে</h4>
-          <p>চট্টগ্রামের কর্ণফুলী নদীর দুই তীরের ঘাট, বন্দর ও বাজারের খবর নিয়ে একটি স্বাধীন ডিজিটাল পত্রিকা।</p>
-          <p>এটি একটি শিক্ষামূলক প্রকল্প। এখানকার গল্প, নাম ও পরিসংখ্যান কাল্পনিক।</p>
-        </section>
-        <nav aria-label="ফুটার নেভিগেশন">
-          <h4>বিভাগসমূহ</h4>
-          <ul>
-            <li><a href="desks.html">ঘাট ও নদী</a></li>
-            <li><a href="desks.html">বন্দর ও শ্রম</a></li>
-            <li><a href="desks.html">বাজার ও খাবার</a></li>
-            <li><a href="desks.html">মানুষ ও পাড়া</a></li>
-          </ul>
-        </nav>
-        <section>
-          <h4>যোগাযোগ</h4>
-          <p>সম্পাদক দপ্তর, আগ্রাবাদ, চট্টগ্রাম<br>
-          <a href="newsroom.html">পাঠকের চিঠি ও তথ্য পাঠান</a></p>
-        </section>
-      </div>
-    </div>
-  </footer>
+  <!-- =========================================================
+       ফুটার (story.html থেকে হুবহু কপি)
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <section class="site-footer__col">
+        <p class="site-footer__logo">হতা-বার্তা</p>
+        <p class="site-footer__text">চট্টগ্রামসহ সমগ্র বাংলাদেশের স্বাধীন অনলাইন সংবাদ ও সংস্কৃতি পত্রিকা।</p>
+      </section>
 
-</div>
+      <nav class="site-footer__col" aria-label="ফুটার নেভিগেশন">
+        <h2 class="site-footer__heading">পাতাসমূহ</h2>
+        <ul class="site-footer__list">
+          <li><a class="site-footer__link" href="index.html">প্রথম পাতা</a></li>
+          <li><a class="site-footer__link" href="desks.html">বিভাগসমূহ</a></li>
+          <li><a class="site-footer__link" href="story.html">প্রধান প্রতিবেদন</a></li>
+          <li><a class="site-footer__link" href="newsroom.html">নিউজরুম ও পাঠকের চিঠি</a></li>
+        </ul>
+      </nav>
+
+      <section class="site-footer__col">
+        <h2 class="site-footer__heading">চারটি বিভাগ</h2>
+        <ul class="site-footer__list">
+          <li>মাডি ও মানুষ</li>
+          <li>ঘাডুত্তুন বাজার</li>
+          <li>হেলার মাড</li>
+          <li>কৃষ্টি ও ঐতিহ্য</li>
+        </ul>
+      </section>
+    </div>
+    <p class="site-footer__legal">© ২০২৬ হতা-বার্তা। সম্পাদনা: জয়নাল আবেদীন। চট্টগ্রাম, বাংলাদেশ।</p>
+  </footer>
 
 </body>
 </html>

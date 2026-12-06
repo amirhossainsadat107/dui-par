@@ -1,1222 +1,926 @@
-/* =========================================================
-   03-editorial.css — দুই পাড় (Dui Parar)  [PART 1 of 2]
-   Typography, hairline rules, colour application, hover states,
-   pure-CSS ticker (@keyframes, pauses on hover), photo frames.
-   Uses only variables from 01-tokens.css.
-   Part 1 covers: base type, masthead, nav, ticker, front-page
-   lead and opinion column, photo frames, footer.
-   Part 2 (later, with story/desks/newsroom): drop cap, :checked
-   filter states, form :focus-within / :valid / :invalid, modal.
-
-   NEW CLASSES in this part (declared here, reuse only these):
-   .kicker, .headline, .headline--lead, .standfirst, .byline,
-   .dateline, .edition-tag, .ticker__label, .ticker__item,
-   .op-title, .op-note, .photo, .photo--16x10, .photo--4x5,
-   .photo--1x1, .photo img, figcaption (element), .hairline
-   ========================================================= */
+/* =====================================================================
+   03-editorial.css
+   হতা-বার্তা: টাইপোগ্রাফি, রং, রেখা, hover ও CSS-only অবস্থা
+   - লেআউট (grid, flex, position, @media কাঠামো) 02-structure.css-এ
+   - শুধু 01-tokens.css-এর ভেরিয়েবল; কোনো hex বা rgb রং নেই
+   - এখানে @media শুধু দুটি: শিরোনামের typography আকার এবং reduced-motion
+   ===================================================================== */
 
 
-/* ---------- 1. BASE COLOURS & TYPE ---------- */
-
+/* ---------- ১. মূল বেসিক এলিমেন্ট (Body, Link, Selection) ---------- */
 body {
-  background-color: var(--clr-bg);
-  color: var(--clr-text);
+  background: var(--bg-paper);
+  color: var(--ink-primary);
   font-family: var(--font-body);
-  font-size: var(--fs-body);
-  font-weight: 400;
+  font-size: var(--fs-base);
   line-height: var(--lh-body);
 }
 
-/* Subtle paper texture via layered gradients (no neon, no white) */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background-image:
-    radial-gradient(circle at 20% 10%, var(--clr-paper-deep) 0, transparent 40%),
-    radial-gradient(circle at 80% 90%, var(--clr-paper-edge) 0, transparent 45%);
-  opacity: 0.35;
-}
-
-p {
-  margin: 0 0 var(--sp-4);
+::selection {
+  background: var(--accent-karnaphuli-soft);
+  color: var(--ink-primary);
 }
 
 a {
-  color: var(--clr-ink);
-  text-decoration-color: var(--clr-rust);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  transition: color var(--dur-fast) var(--ease-standard),
-              text-decoration-color var(--dur-fast) var(--ease-standard);
+  color: var(--accent-karnaphuli);
+  transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
 }
 
 a:hover {
-  color: var(--clr-rust-deep);
-  text-decoration-color: var(--clr-rust-deep);
+  color: var(--accent-terracotta-dark);
+  text-decoration: underline;
 }
 
-/* Visible focus for keyboard users (accessibility) */
-a:focus-visible,
-button:focus-visible,
-label:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--clr-focus);
-  outline-offset: 3px;
+
+/* ---------- ২. মনোস্পেস টাইপোগ্রাফি গ্রুপ ----------
+   JetBrains Mono-র সাথে Hind Siliguri ফলব্যাক রাখা হয়েছে */
+.masthead__edition-item,
+.nav-toggle__label,
+.story__kicker,
+.story__byline,
+.figure__credit,
+.data-table__flag,
+.data-table__th--num,
+.data-table__td--num,
+.rail__heading,
+.meta-list__term,
+.site-footer__heading,
+.site-footer__legal,
+.card__desk,
+.card__meta,
+.ticker__label,
+.desk-tabs__label,
+.role-badge,
+.field__req {
+  font-family: var(--font-mono), var(--font-body);
 }
 
-/* Display headlines: Tiro Bangla regular only, never bold */
-h1, h2, h3, h4 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-synthesis: none;   /* blocks faux bold */
-  line-height: var(--lh-tight);
-  color: var(--clr-ink);
-  margin: 0 0 var(--sp-3);
-}
 
-h1 { font-size: var(--fs-h1); }
-h2 { font-size: var(--fs-h2); }
-h3 { font-size: var(--fs-h3); }
-h4 { font-size: var(--fs-h4); }
-
-/* Kicker: small rust label above a headline */
-.kicker {
-  display: inline-block;
-  font-family: var(--font-label);
-  font-size: var(--fs-label);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--clr-rust-deep);
-  margin-block-end: var(--sp-2);
-}
-
-/* Standard headline with a rule-like hover on the link inside */
-.headline {
-  font-size: var(--fs-h3);
-}
-
-.headline a {
+/* ---------- ৩. Skip link ---------- */
+.skip-link {
+  background: var(--ink-primary);
+  color: var(--bg-paper);
   text-decoration: none;
-  background-image: linear-gradient(var(--clr-rust), var(--clr-rust));
-  background-size: 0% 1px;
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  transition: background-size var(--dur-base) var(--ease-standard);
 }
 
-.headline a:hover {
-  background-size: 100% 1px;
-}
-
-/* Lead headline: largest size on the front page */
-.headline--lead {
-  font-size: var(--fs-h1);
-}
-
-.standfirst {
-  font-family: var(--font-body);
-  font-size: var(--fs-lead);
-  line-height: var(--lh-body);
-  color: var(--clr-ink-soft);
-  margin-block: var(--sp-3) var(--sp-4);
-}
-
-.byline,
-.dateline {
-  font-family: var(--font-label);
-  font-size: var(--fs-small);
-  color: var(--clr-text-muted);
-  letter-spacing: 0.02em;
-}
-
-.dateline {
-  text-transform: none;
-  font-style: italic;
-  font-family: var(--font-display);
-}
-
-/* Edition tag: small rounded tag, tide colour (uses badge radius) */
-.edition-tag {
-  display: inline-block;
-  font-family: var(--font-label);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--clr-paper-light);
-  background-color: var(--clr-tide-deep);
-  padding: 0.15rem var(--sp-2);
-  border-radius: var(--radius-badge);
-}
-
-/* 1px solid hairline rule (brief requirement) */
-.hairline {
-  border: 0;
-  border-top: var(--line-hair) solid var(--clr-rule);
-  margin-block: var(--sp-4);
+.skip-link:hover {
+  color: var(--bg-paper);
 }
 
 
-/* ---------- 2. MASTHEAD ---------- */
-
+/* ---------- ৪. মাস্টহেড ও হেডার স্টাইল ---------- */
 .masthead {
-  border-top: var(--line-strong) double var(--clr-rule);
-  border-bottom: var(--line-hair) solid var(--clr-rule);
+  border-bottom: var(--rule-strong);
 }
 
-.masthead__meta {
-  font-family: var(--font-label);
-  font-size: var(--fs-small);
-  color: var(--clr-ink-soft);
-  letter-spacing: 0.03em;
-  padding-block: var(--sp-2);
-  border-bottom: var(--line-hair) solid var(--clr-rule-soft);
+.masthead__edition {
+  border-bottom: var(--rule-thin);
 }
 
-.tide-strip {
-  font-size: var(--fs-small);
+.masthead__edition-item {
+  color: var(--ink-muted);
+  font-size: var(--fs-xs);
 }
 
-.tide-strip__item {
-  color: var(--clr-ink-soft);
-}
-
-.tide-strip__item strong {
-  font-weight: 600;
-  color: var(--clr-tide-deep);
-}
-
-/* The paper's name: display serif, huge, no bold */
-.masthead__name {
+.masthead__logo {
+  color: var(--ink-primary);
   font-family: var(--font-display);
-  font-size: var(--fs-masthead);
-  font-weight: 400;
-  font-style: italic;
-  color: var(--clr-tar);
-  letter-spacing: -0.01em;
-  padding-block: var(--sp-4) var(--sp-2);
-}
-
-/* Tagline sits under the name; uses the 'dateline' look */
-.masthead__tagline {
-  text-align: center;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: var(--fs-lead);
-  color: var(--clr-rust-deep);
-  margin: 0;
-}
-
-
-/* ---------- 3. NAVIGATION ---------- */
-
-.nav-main {
-  border-bottom: var(--line-hair) solid var(--clr-rule);
-  padding-block: var(--sp-3);
-}
-
-.nav-main__list a {
-  display: inline-block;
-  font-family: var(--font-label);
-  font-size: var(--fs-label);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--clr-ink);
+  font-weight: 700;
   text-decoration: none;
-  padding-block: var(--sp-1);
+}
+
+.masthead__logo:hover {
+  color: var(--accent-terracotta);
+  text-decoration: none;
+}
+
+.masthead__tagline {
+  color: var(--ink-muted);
+  font-size: var(--fs-sm);
+}
+
+
+/* ---------- ৫. হ্যামবার্গার ও মোবাইল ড্রয়ার অ্যানিমেশন ---------- */
+.nav-toggle__label {
+  background: var(--bg-surface);
+  border: var(--rule-thin);
+  color: var(--ink-primary);
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nav-toggle__label:hover {
+  background: var(--bg-deep);
+}
+
+.nav-toggle__bar {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.nav-toggle:focus-visible + .nav-toggle__label {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: var(--space-1);
+}
+
+.nav-toggle:checked + .nav-toggle__label {
+  color: var(--accent-terracotta-dark);
+}
+
+.nav-toggle:checked + .nav-toggle__label .nav-toggle__bar:nth-child(1) {
+  transform: translateY(calc(var(--space-1) * 1.5)) rotate(45deg);
+}
+
+.nav-toggle:checked + .nav-toggle__label .nav-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle:checked + .nav-toggle__label .nav-toggle__bar:nth-child(3) {
+  transform: translateY(calc(var(--space-1) * -1.5)) rotate(-45deg);
+}
+
+
+/* ---------- ৬. সেকশন নেভিগেশন লিংক ---------- */
+.site-nav {
+  border-top: var(--rule-thin);
+}
+
+.site-nav__link {
   border-bottom: 2px solid transparent;
-  transition: border-color var(--dur-fast) var(--ease-standard),
-              color var(--dur-fast) var(--ease-standard);
+  color: var(--ink-primary);
+  font-weight: 500;
+  text-decoration: none;
 }
 
-.nav-main__list a:hover,
-.nav-main__list a[aria-current="page"] {
-  color: var(--clr-rust-deep);
-  border-bottom-color: var(--clr-rust);
+.site-nav__link:hover {
+  border-bottom-color: var(--rule-color);
+  color: var(--ink-primary);
+  text-decoration: none;
 }
 
-/* Hamburger label: three hairlines drawn with a single box */
-.nav-toggle-label {
-  font-family: var(--font-label);
-  font-size: var(--fs-label);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--clr-ink);
-  border: var(--line-hair) solid var(--clr-rule);
-  padding: var(--sp-1) var(--sp-3);
-  background-color: var(--clr-paper-light);
-  transition: background-color var(--dur-fast) var(--ease-standard);
+.site-nav__link--current {
+  border-bottom-color: var(--accent-terracotta);
+  color: var(--accent-terracotta-dark);
 }
 
-.nav-toggle-label:hover {
-  background-color: var(--clr-paper-deep);
+.site-nav__link--current:hover {
+  border-bottom-color: var(--accent-terracotta);
+  color: var(--accent-terracotta-dark);
 }
 
-/* Focus ring shows on the label when the hidden checkbox is focused */
-.nav-toggle:focus-visible ~ .nav-toggle-label {
-  outline: 2px solid var(--clr-focus);
-  outline-offset: 3px;
+
+/* ---------- ৭. পেজ শিরোভাগ ও টাইটেল স্কেল ---------- */
+.page-header {
+  border-bottom: var(--rule-strong);
 }
 
-/* Mobile drawer surface */
-@media (max-width: 640px) {
-  .nav-toggle:checked ~ .nav-main__list {
-    background-color: var(--clr-paper-light);
-    border: var(--line-hair) solid var(--clr-rule);
-    padding: var(--sp-3);
+.page-header__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.page-header__intro {
+  color: var(--ink-muted);
+  font-size: var(--fs-md);
+}
+
+@media (min-width: 901px) {
+  .page-header__title {
+    font-size: var(--fs-2xl);
   }
 }
 
 
-/* ---------- 4. BREAKING NEWS TICKER (pure CSS) ---------- */
+/* =====================================================================
+   ৮. index.html-এর ভিজ্যুয়াল ও অ্যানিমেশন (Ticker + Lead)
+   ===================================================================== */
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
 
 .ticker {
-  background-color: var(--clr-tar);
-  color: var(--clr-paper-light);
-  font-family: var(--font-label);
-  font-size: var(--fs-small);
-  padding-block: var(--sp-2);
-  margin-block: var(--sp-4);
+  background: var(--ink-primary);
+  color: var(--bg-paper);
 }
 
 .ticker__label {
-  flex-shrink: 0;
-  background-color: var(--clr-rust);
-  color: var(--clr-paper-light);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  padding: var(--sp-1) var(--sp-3);
-  margin-inline-start: 0;
-  z-index: 1;
-  position: relative;
+  background: var(--accent-terracotta);
+  color: var(--bg-paper);
+  font-size: var(--fs-xs);
+  font-weight: 500;
 }
 
 .ticker__track {
-  /* Two copies of the items are placed in HTML, so -50% is a seamless loop */
-  animation: ticker-scroll var(--dur-ticker, 38s) linear infinite;
+  animation: ticker-scroll 45s linear infinite;
 }
 
-/* Pause on hover: applies to the whole ticker bar */
+/* Pause on hover & focus-within */
 .ticker:hover .ticker__track,
 .ticker:focus-within .ticker__track {
   animation-play-state: paused;
 }
 
 .ticker__item {
-  color: var(--clr-paper-light);
+  font-size: var(--fs-sm);
 }
 
 .ticker__item::before {
-  content: "◆";
-  color: var(--clr-rust-soft);
-  margin-inline-end: var(--sp-2);
+  color: var(--accent-terracotta);
+  content: "•";
+  margin-right: var(--space-3);
 }
 
-.ticker__item a {
-  color: var(--clr-paper-light);
+.ticker__link {
+  color: var(--bg-paper);
   text-decoration: none;
 }
 
-.ticker__item a:hover {
-  color: var(--clr-rust-soft);
+.ticker__link:hover {
+  color: var(--bg-paper);
   text-decoration: underline;
 }
 
-@keyframes ticker-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+.ticker__link:focus-visible {
+  outline-color: var(--bg-paper);
 }
 
-/* Respect users who ask for less motion */
-@media (prefers-reduced-motion: reduce) {
-  .ticker__track {
-    animation: none;
+/* লিড ও ফ্রন্টপেজ কার্ড */
+.lead__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+@media (min-width: 901px) {
+  .lead__title {
+    font-size: var(--fs-2xl);
   }
 }
 
-
-/* ---------- 5. PHOTO FRAMES (aspect-ratio + object-fit) ---------- */
-
-.photo {
-  margin: 0;
-  background-color: var(--clr-paper-deep);
-  border: var(--line-hair) solid var(--clr-rule);
-  padding: var(--sp-2);
+.lead__link {
+  color: var(--ink-primary);
+  text-decoration: none;
 }
 
-.photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: sepia(0.25) contrast(1.02);   /* duotone-like warmth, editorial */
+.lead__link:hover {
+  color: var(--accent-terracotta-dark);
+  text-decoration: underline;
 }
 
-/* Every .photo has one of these aspect ratios (brief Lock 3) */
-.photo--16x10 { aspect-ratio: 16 / 10; }
-.photo--4x5   { aspect-ratio: 4 / 5; }
-.photo--1x1   { aspect-ratio: 1 / 1; }
-
-.photo > img {
-  /* The img fills the aspect-ratio box exactly, so nothing stretches */
-  position: relative;
-  height: auto;
+.lead__dek {
+  color: var(--ink-muted);
+  font-size: var(--fs-md);
 }
 
-.photo figcaption {
-  font-family: var(--font-label);
-  font-size: var(--fs-small);
-  color: var(--clr-text-muted);
-  padding-block-start: var(--sp-2);
-  line-height: 1.5;
-}
-
-.photo figcaption cite {
-  font-style: normal;
-  color: var(--clr-ink-soft);
-}
-
-
-/* ---------- 6. FRONT PAGE: LEAD, SECOND STORY, OPINION ---------- */
-
-.lead-story {
-  border-top: 3px solid var(--clr-rule);
-  padding-top: var(--sp-4);
-}
-
-.lead-story .headline {
-  font-size: var(--fs-h1);
-}
-
-.story-second {
-  border-top: var(--line-hair) solid var(--clr-rule);
-  padding-top: var(--sp-4);
-}
-
-/* Opinion column: framed box with a tar-coloured header strip */
-.op-column {
-  background-color: var(--clr-paper-light);
-  border: var(--line-hair) solid var(--clr-rule);
-  padding: var(--sp-4);
-  transition: box-shadow var(--dur-base) var(--ease-standard);
-}
-
-.op-column:hover {
-  box-shadow: 4px 4px 0 var(--clr-paper-edge);
-}
-
-.op-title {
-  font-family: var(--font-display);
-  font-size: var(--fs-h4);
-  font-style: italic;
-  color: var(--clr-tide-deep);
-  border-bottom: var(--line-hair) solid var(--clr-rule);
-  padding-block-end: var(--sp-2);
-  margin-block-end: var(--sp-3);
-}
-
-.op-note {
-  font-size: var(--fs-small);
-  color: var(--clr-ink-soft);
-  border-left: 2px solid var(--clr-tide);
-  padding-inline-start: var(--sp-3);
-  margin-block: var(--sp-3);
-}
-
-
-/* ---------- 7. FOOTER (broadsheet, tar panel) ---------- */
-
-.footer-broadsheet {
-  background-color: var(--clr-tar);
-  color: var(--clr-paper-light);
-  border-top: var(--line-strong) double var(--clr-tar-soft);
-  font-family: var(--font-label);
-  font-size: var(--fs-small);
-  padding-block: var(--sp-7) var(--sp-5);
-  margin-block-start: var(--sp-8);
-}
-
-.footer-broadsheet a {
-  color: var(--clr-paper-light);
-}
-
-.footer-broadsheet a:hover {
-  color: var(--clr-rust-soft);
-}
-
-.footer-broadsheet h4 {
-  color: var(--clr-paper-edge);
-  font-family: var(--font-label);
-  font-size: var(--fs-label);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-}
-
-/* =========================================================
-   03-editorial.css — PART 2: filters (desks.html)
-   Append this block after PART 1. Pure CSS, no JavaScript.
-
-   NEW CLASSES (declared here):
-   .desk-area      — wrapper; position: relative so hidden radios stay anchored
-   .card           — marker class on EVERY desk article (filter target)
-   .cat-ghat, .cat-bondor, .cat-bazar, .cat-manush — category markers
-
-   Element selectors used (not classes): .desk-filter label
-
-   Structure that makes this work (see desks.html):
-   <input id="f-all|f-ghat|f-bondor|f-bazar|f-manush">   (siblings)
-   <div class="desk-filter"> <label for="..."> </div>     (sibling)
-   <div class="desk-grid"> <article class="card cat-..."> (sibling)
-   ========================================================= */
-
-
-/* ---------- 1. ANCHOR FOR HIDDEN RADIOS ---------- */
-
-/* Layout-level rule: if you prefer it in 02-structure.css, move it there. */
-
-
-/* ---------- 2. TAB LABELS (the visible filter buttons) ---------- */
-
-.desk-filter label {
-  display: inline-block;
-  font-family: var(--font-label);
-  font-size: var(--fs-label);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--clr-ink);
-  background-color: var(--clr-paper-light);
-  border: var(--line-hair) solid var(--clr-rule);
-  padding: var(--sp-1) var(--sp-3);
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-standard),
-              color var(--dur-fast) var(--ease-standard);
-}
-
-.desk-filter label:hover {
-  background-color: var(--clr-paper-deep);
-}
-
-/* Active tab: the one whose radio is :checked */
-#f-all:checked ~ .desk-filter label[for="f-all"],
-#f-ghat:checked ~ .desk-filter label[for="f-ghat"],
-#f-bondor:checked ~ .desk-filter label[for="f-bondor"],
-#f-bazar:checked ~ .desk-filter label[for="f-bazar"],
-#f-manush:checked ~ .desk-filter label[for="f-manush"] {
-  background-color: var(--clr-tar);
-  color: var(--clr-paper-light);
-  border-color: var(--clr-tar);
-}
-
-/* Keyboard focus ring on the tab that belongs to the focused radio */
-#f-all:focus-visible ~ .desk-filter label[for="f-all"],
-#f-ghat:focus-visible ~ .desk-filter label[for="f-ghat"],
-#f-bondor:focus-visible ~ .desk-filter label[for="f-bondor"],
-#f-bazar:focus-visible ~ .desk-filter label[for="f-bazar"],
-#f-manush:focus-visible ~ .desk-filter label[for="f-manush"] {
-  outline: 2px solid var(--clr-focus);
-  outline-offset: 3px;
-}
-
-
-/* ---------- 3. FILTERING: hide cards outside the chosen desk ---------- */
-/* "All" needs no rule: every card stays visible. */
-
-#f-ghat:checked ~ .desk-grid .card:not(.cat-ghat),
-#f-bondor:checked ~ .desk-grid .card:not(.cat-bondor),
-#f-bazar:checked ~ .desk-grid .card:not(.cat-bazar),
-#f-manush:checked ~ .desk-grid .card:not(.cat-manush) {
-  display: none;
-}
-
-
-/* ---------- 4. CARD STATE ---------- */
-
-/* Gentle entrance when a card becomes visible again (pure CSS) */
-@keyframes card-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: none; }
-}
-
-.desk-grid .card {
-  animation: card-in var(--dur-base) var(--ease-standard);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .desk-grid .card { animation: none; }
-}
-
-.desk-grid .card:hover .headline a {
-  background-size: 100% 1px;
-}
-
-.desk-grid .standfirst {
- font-size: var(--fs-body);
-}
-
-/* Category kicker colour per desk: tide for river and market, rust for port and people */
-.cat-ghat .kicker,
-.cat-bazar .kicker {
-  color: var(--clr-tide-deep);
-}
-
-.cat-bondor .kicker,
-.cat-manush .kicker {
-  color: var(--clr-rust-deep);
-}
-
-/* =========================================================
-   03-editorial.css — PART 3: story (append after PART 2)
-   Used by story.html only.
-
-   NEW CLASSES: none. Uses only classes already registered:
-   .story-layout .rail-meta .rail-aside .article-body .pullquote
-   .table-wrap .data-table .photo .photo--16x10 .headline .kicker
-   .byline .dateline .standfirst .tide-strip .tide-strip__item
-
-   Drop cap: targets the first paragraph AFTER the photo in
-   .article-body (the opening body paragraph, not the standfirst).
-   Its first letter is a simple vowel-free consonant (ভ), not a conjunct.
-   ========================================================= */
-
-
-/* ---------- 1. ARTICLE BODY: reading comfort ---------- */
-
-.article-body {
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  color: var(--clr-ink-soft);
-}
-
-.article-body p {
-  margin-block: 0 var(--sp-4);
-}
-
-/* Subheads: h2 styling comes from the base rules; only spacing here */
-.article-body h2 {
-  margin-block: var(--sp-7) var(--sp-3);
-}
-
-
-/* ---------- 2. DROP CAP (first body paragraph only) ---------- */
-
-.article-body .photo + p::first-letter {
-  font-family: var(--font-display);
-  font-weight: 400;              /* no faux bold */
-  font-synthesis: none;
-  float: left;
-  font-size: calc(var(--fs-h1) * 2);
-  line-height: 0.82;
-  color: var(--clr-rust-deep);
-  padding-inline-end: var(--sp-2);
-  padding-block-start: var(--sp-1);
-}
-
-
-/* ---------- 3. PULL QUOTE (offset from 02-structure.css) ---------- */
-
-.pullquote {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: var(--fs-h3);
-  line-height: var(--lh-tight);
-  color: var(--clr-tar);
-  border-left: 3px solid var(--clr-rust-deep);
-  padding-inline-start: var(--sp-4);
-}
-
-.pullquote p {
-  margin: 0;
-}
-
-.pullquote footer {
-  font-family: var(--font-label);
-  font-style: normal;
-  font-size: var(--fs-small);
-  color: var(--clr-text-muted);
-  margin-block-start: var(--sp-2);
-}
-
-
-/* ---------- 4. DATA TABLE ---------- */
-
-.data-table {
-  font-size: var(--fs-small);
-  color: var(--clr-ink);
-  background-color: var(--clr-paper-light);
-}
-
-.data-table caption {
-  caption-side: top;
-  text-align: start;
-  font-family: var(--font-label);
-  font-size: var(--fs-label);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--clr-rust);
-  padding-block-end: var(--sp-2);
-}
-
-.data-table thead th {
-  background-color: var(--clr-tar);
-  color: var(--clr-paper-light);
-  font-family: var(--font-label);
-  font-weight: 600;
-  text-align: start;
-  padding: var(--sp-2) var(--sp-3);
-}
-
-.data-table th,
-.data-table td {
-  padding: var(--sp-2) var(--sp-3);
-  border-bottom: var(--line-hair) solid var(--clr-rule-soft);
-  vertical-align: top;
-}
-
-.data-table tbody th {
-  text-align: start;
+.lead__more {
+  font-size: var(--fs-sm);
   font-weight: 500;
 }
 
-/* Numeric columns right-aligned */
-.data-table td {
-  text-align: end;
-  white-space: nowrap;
+.brief .card__title {
+  font-size: var(--fs-base);
 }
 
-/* Zebra rows */
-.data-table tbody tr:nth-child(even) {
-  background-color: var(--clr-paper-deep);
+.brief .card__summary {
+  font-size: var(--fs-sm);
 }
 
-
-/* ---------- 5. RAILS: sticky metadata and related items ---------- */
-
-.rail-meta,
-.rail-aside {
-  font-size: var(--fs-small);
-  border-top: 3px solid var(--clr-rule);
-  padding-block-start: var(--sp-3);
-}
-
-.rail-meta .byline,
-.rail-aside .byline {
-  margin-block: var(--sp-2);
-}
-
-.rail-aside .headline {
-  font-size: var(--fs-h4);
-  margin-block-end: var(--sp-3);
-}
-
-.rail-aside .headline + .headline {
-  border-top: var(--line-hair) solid var(--clr-rule-soft);
-  padding-block-start: var(--sp-3);
-}
-
-
-/* ---------- 6. SMALL SCREENS ---------- */
-
-@media (max-width: 960px) {
-  /* Rails sit above the article as compact rows; sticky is off (see 02) */
-  .rail-meta,
-  .rail-aside {
-    border-top: var(--line-hair) solid var(--clr-rule);
-  }
-}
-
-@media (max-width: 640px) {
-  .article-body .photo + p::first-letter {
-    font-size: calc(var(--fs-h1) * 1.5);
-  }
-
-  .pullquote {
-    font-size: var(--fs-h4);
-  }
-
-  /* Table scrolls inside .table-wrap; keep text readable */
-  .data-table {
-    font-size: var(--fs-micro);
-  }
-
-  .data-table th,
-  .data-table td {
-    padding: var(--sp-2);
-  }
-}
-
-/* ---------- STORY PAGE: small fixes ---------- */
-.data-table caption {
-  color: var(--clr-rust-deep);
-}
-
-.data-table thead th:not(:first-child) {
-  text-align: end;
-}
-
-.pullquote {
-  margin-inline-end: 0;
-}
-
-/* =========================================================
-   03-editorial.css — PART 4: newsroom (append after PART 3)
-   Used by newsroom.html only. Pure CSS states: :focus-within,
-   :valid / :invalid (shown only after typing, via :not(:placeholder-shown)),
-   and :target modal.
-
-   NEW CLASSES (declared here):
-   .ethics-list                      — unstyled list for the ethics rules
-   .role-badge (base look)           — pill badge; layout lives in 02-structure.css
-   .role-badge--editor               — tar badge (বার্তা সম্পাদক)
-   .role-badge--reporter             — tide badge (প্রতিবেদক)
-   .role-badge--photo                — rust badge (ফটো সাংবাদিক)
-   .role-badge--opinion              — silt badge (মতামত লেখক)
-
-   Element selectors used: .tip-form input, select, textarea, button,
-   .tip-form__field label, #tip-thanks (the :target modal)
-   ========================================================= */
-
-
-/* ---------- 1. ETHICS LIST ---------- */
-
-.ethics-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: var(--line-hair) solid var(--clr-rule);
-}
-
-.ethics-list li {
-  padding-block: var(--sp-3);
-  border-bottom: var(--line-hair) solid var(--clr-rule-soft);
-  color: var(--clr-ink-soft);
-}
-
-.ethics-list strong {
-  font-family: var(--font-label);
-  font-weight: 600;
-  color: var(--clr-rust-deep);
-  margin-inline-end: var(--sp-1);
-}
-
-
-/* ---------- 2. STAFF DIRECTORY + ROLE BADGES ---------- */
-
-.staff-card {
-  border-top: var(--line-hair) solid var(--clr-rule);
-  padding-block-start: var(--sp-3);
-}
-
-.staff-card .headline {
-  font-size: var(--fs-h4);
-  margin-block: var(--sp-2) var(--sp-1);
-}
-
-/* Base badge look (layout is in 02-structure.css) */
-.role-badge {
-  font-family: var(--font-label);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  line-height: 1;
-  padding: var(--sp-1) var(--sp-3);
-  border-radius: var(--radius-badge);
-  border: var(--line-hair) solid transparent;
-}
-
-.role-badge--editor {
-  background-color: var(--clr-tar);
-  color: var(--clr-paper-light);
-}
-
-.role-badge--reporter {
-  background-color: var(--clr-tide-deep);
-  color: var(--clr-paper-light);
-}
-
-.role-badge--photo {
-  background-color: var(--clr-rust);
-  color: var(--clr-paper-light);
-}
-
-.role-badge--opinion {
-  background-color: var(--clr-paper-deep);
-  color: var(--clr-ink);
-  border-color: var(--clr-rule-soft);
-}
-
-
-/* ---------- 3. TIP FORM: base fields ---------- */
-
-.tip-form__field label {
-  font-family: var(--font-label);
-  font-size: var(--fs-label);
-  font-weight: 600;
-  color: var(--clr-ink-soft);
-  transition: color var(--dur-fast) var(--ease-standard);
-}
-
-.tip-form input[type="text"],
-.tip-form input[type="email"],
-.tip-form select,
-.tip-form textarea {
-  width: 100%;
-  font-family: var(--font-body);
-  font-size: var(--fs-body);
-  color: var(--clr-ink);
-  background-color: var(--clr-paper-light);
-  border: var(--line-hair) solid var(--clr-rule-soft);
+.opinion__editorial {
+  background: var(--bg-surface);
+  border-left: 4px solid var(--accent-karnaphuli);
   border-radius: var(--radius-sm);
-  padding: var(--sp-2) var(--sp-3);
-  transition: border-color var(--dur-fast) var(--ease-standard),
-              box-shadow var(--dur-fast) var(--ease-standard);
 }
 
-.tip-form textarea {
-  resize: vertical;
-  line-height: var(--lh-body);
+.opinion__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: var(--lh-tight);
 }
 
-/* Checkbox row: keep the box small, text beside it */
-.tip-form__field label:has(input[type="checkbox"]) {
-  display: flex;
-  gap: var(--sp-2);
-  align-items: flex-start;
-  font-weight: 400;
-  font-size: var(--fs-small);
+.opinion__text {
+  font-size: var(--fs-sm);
 }
 
-.tip-form input[type="checkbox"] {
-  width: auto;
-  margin-block-start: var(--sp-1);
-  accent-color: var(--clr-tide-deep);
+.desk-index__link {
+  color: var(--ink-primary);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  text-decoration: none;
 }
 
-
-/* ---------- 4. :focus-within highlight on the whole field ---------- */
-
-.tip-form__field:focus-within {
-  background-color: var(--clr-paper-light);
-  box-shadow: inset 3px 0 0 var(--clr-rust);
-}
-
-.tip-form__field:focus-within label {
-  color: var(--clr-rust-deep);
-}
-
-.tip-form__field:focus-within input,
-.tip-form__field:focus-within select,
-.tip-form__field:focus-within textarea {
-  border-color: var(--clr-rust);
-  box-shadow: 0 0 0 3px var(--clr-paper-deep);
-}
-
-
-/* ---------- 5. :valid / :invalid feedback (after the user types) ---------- */
-/* :not(:placeholder-shown) stops the red state showing on an empty, untouched field */
-
-.tip-form input:not(:placeholder-shown):valid,
-.tip-form textarea:not(:placeholder-shown):valid {
-  border-color: var(--clr-tide);
-}
-
-.tip-form input:not(:placeholder-shown):invalid,
-.tip-form textarea:not(:placeholder-shown):invalid {
-  border-color: var(--clr-rust-deep);
-  border-width: 2px;
-  background-color: var(--clr-paper-deep);
-}
-
-
-/* ---------- 6. SUBMIT BUTTON ---------- */
-
-.tip-form button {
-  font-family: var(--font-label);
-  font-size: var(--fs-label);
-  font-weight: 600;
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--clr-paper-light);
-  background-color: var(--clr-rust);
-  border: var(--line-hair) solid var(--clr-rust-deep);
-  border-radius: var(--radius-sm);
-  padding: var(--sp-3) var(--sp-5);
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-standard);
-}
-
-.tip-form button:hover {
-  background-color: var(--clr-rust-deep);
-}
-
-.tip-form__actions a {
-  color: var(--clr-ink-mute);
+.desk-index__link:hover {
+  color: var(--accent-terracotta-dark);
   text-decoration: underline;
 }
 
-
-/* ---------- 7. :target MODAL ---------- */
-
-/* Backdrop: tar at 72% opacity, no white, no pure black */
-.modal {
-  background-color: var(--clr-overlay);
+.desk-index__desc {
+  color: var(--ink-muted);
+  font-size: var(--fs-sm);
 }
 
-.modal__dialog {
-  background-color: var(--clr-paper-light);
-  border: var(--line-hair) solid var(--clr-rule);
-  box-shadow: 6px 6px 0 var(--clr-tar);
-  padding: var(--sp-6);
+
+/* =====================================================================
+   ৯. desks.html-এর ভিজ্যুয়াল ও কার্ড ডিজাইন
+   ===================================================================== */
+.desk-tabs__label {
+  background: var(--bg-paper);
+  border: var(--rule-thin);
+  color: var(--ink-primary);
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-tight);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.modal__dialog h2 {
-  font-size: var(--fs-h2);
-  margin-block: var(--sp-2) var(--sp-3);
+.desk-tabs__label:hover {
+  background: var(--bg-surface);
 }
 
-.modal__dialog p {
-  color: var(--clr-ink-soft);
+#filter-all:checked ~ .desk-tabs label[for="filter-all"],
+#filter-people:checked ~ .desk-tabs label[for="filter-people"],
+#filter-market:checked ~ .desk-tabs label[for="filter-market"],
+#filter-sports:checked ~ .desk-tabs label[for="filter-sports"],
+#filter-culture:checked ~ .desk-tabs label[for="filter-culture"] {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--bg-paper);
 }
 
-.modal:target .modal__dialog {
-  animation: modal-in var(--dur-base) var(--ease-standard);
+#filter-all:focus-visible ~ .desk-tabs label[for="filter-all"],
+#filter-people:focus-visible ~ .desk-tabs label[for="filter-people"],
+#filter-market:focus-visible ~ .desk-tabs label[for="filter-market"],
+#filter-sports:focus-visible ~ .desk-tabs label[for="filter-sports"],
+#filter-culture:focus-visible ~ .desk-tabs label[for="filter-culture"] {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: var(--space-1);
 }
 
-@keyframes modal-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+.card {
+  border: var(--rule-thin);
+}
+
+.card--text {
+  background: var(--bg-surface);
+}
+
+.card__desk {
+  color: var(--accent-terracotta);
+  font-size: var(--fs-xs);
+}
+
+.card__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.card--horizontal .card__title {
+  font-size: var(--fs-lg);
+}
+
+.card__link {
+  color: var(--ink-primary);
+  text-decoration: none;
+}
+
+.card__link:hover {
+  color: var(--accent-terracotta-dark);
+  text-decoration: underline;
+}
+
+.card__summary {
+  font-size: var(--fs-base);
+}
+
+.card__meta {
+  border-top: var(--rule-soft-line);
+  color: var(--ink-muted);
+  font-size: var(--fs-xs);
+}
+
+
+/* =====================================================================
+   ১০. story.html-এর টাইপোগ্রাফি (Drop Cap, Table, Pullquote)
+   ===================================================================== */
+.story__header {
+  border-bottom: var(--rule-thin);
+  padding-bottom: var(--space-5);
+}
+
+.story__kicker {
+  color: var(--accent-terracotta);
+  font-size: var(--fs-sm);
+}
+
+.story__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  text-wrap: balance;
+}
+
+@media (min-width: 901px) {
+  .story__title {
+    font-size: var(--fs-2xl);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
+.story__dek {
+  color: var(--ink-muted);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+.story__byline {
+  color: var(--ink-muted);
+  font-size: var(--fs-sm);
+}
+
+.story__author {
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+.story__note {
+  background: var(--accent-karnaphuli-soft);
+  border-left: 4px solid var(--accent-karnaphuli);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+}
+
+.story__body {
+  line-height: var(--lh-body);
+}
+
+/* ড্রপ ক্যাপ (Drop Cap) */
+.story__body > p:first-of-type::first-letter {
+  color: var(--accent-terracotta);
+  float: left;
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  font-weight: 700;
+  line-height: 1;
+  margin-right: var(--space-2);
+  padding-top: var(--space-1);
+}
+
+.story__subhead {
+  border-top: var(--rule-thin);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  padding-top: var(--space-4);
+}
+
+.pullquote {
+  background: var(--bg-surface);
+  border-left: 4px solid var(--accent-terracotta);
+  border-radius: var(--radius-sm);
+  padding: var(--space-5);
+}
+
+.pullquote__text {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  line-height: var(--lh-body);
+}
+
+.figure__frame {
+  background: var(--bg-surface);
+  border: var(--rule-thin);
+  padding: var(--space-2);
+}
+
+.figure__caption,
+.figure__credit {
+  color: var(--ink-muted);
+  font-size: var(--fs-xs);
+}
+
+/* ডাটা টেবিল স্টাইল */
+.data-table {
+  font-size: var(--fs-sm);
+}
+
+.data-table__caption {
+  font-family: var(--font-display);
+  font-size: var(--fs-base);
+  font-weight: 600;
+  padding-bottom: var(--space-2);
+  text-align: left;
+}
+
+.data-table__flag {
+  background: var(--accent-terracotta);
+  border-radius: var(--radius-sm);
+  color: var(--bg-paper);
+  display: inline-block;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+  margin-left: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+}
+
+.data-table__head {
+  background: var(--bg-surface);
+  border-bottom: var(--rule-thin);
+  border-top: var(--rule-thin);
+}
+
+.data-table__th:not(.data-table__th--num) {
+  text-align: left;
+}
+
+.data-table__th--row {
+  font-weight: 400;
+}
+
+.data-table__body .data-table__row {
+  border-bottom: var(--rule-soft-line);
+}
+
+.data-table__foot {
+  background: var(--bg-surface);
+  border-top: var(--rule-strong);
+  font-weight: 700;
+}
+
+.data-table__foot .data-table__th--row {
+  font-weight: 700;
+}
+
+.data-figure__caption {
+  color: var(--ink-muted);
+  font-size: var(--fs-xs);
+}
+
+/* সাইডবার রেলের স্টাইল */
+.rail__heading {
+  border-bottom: var(--rule-thin);
+  color: var(--ink-muted);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-2);
+}
+
+.meta-list__term {
+  color: var(--ink-muted);
+  font-size: var(--fs-xs);
+}
+
+.meta-list__value {
+  font-size: var(--fs-sm);
+  text-align: right;
+}
+
+.meta-list__row,
+.toc__item {
+  border-bottom: var(--rule-soft-line);
+}
+
+.toc__link,
+.related-list__link {
+  font-size: var(--fs-sm);
+}
+
+.fact-list__figure {
+  color: var(--accent-karnaphuli);
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.fact-list__label {
+  color: var(--ink-muted);
+  font-size: var(--fs-sm);
+}
+
+.story__footer {
+  border-top: var(--rule-thin);
+  color: var(--ink-muted);
+  font-size: var(--fs-sm);
+}
+
+
+/* =====================================================================
+   ১১. newsroom.html-এর ভিজ্যুয়াল (Staff, Form Feedback, Modal)
+   ===================================================================== */
+.staff__initial {
+  background: var(--ink-primary);
+  color: var(--bg-paper);
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.staff__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.staff__position {
+  color: var(--ink-muted);
+  font-size: var(--fs-sm);
+}
+
+.staff__duty {
+  font-size: var(--fs-sm);
+}
+
+.role-badge {
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+  padding: var(--space-1) var(--space-2);
+  white-space: nowrap;
+}
+
+.role-badge--editor {
+  background: var(--accent-terracotta);
+  color: var(--bg-paper);
+}
+
+.role-badge--news {
+  background: var(--accent-karnaphuli);
+  color: var(--bg-paper);
+}
+
+.role-badge--visual {
+  background: var(--ink-primary);
+  color: var(--bg-paper);
+}
+
+.role-badge--data {
+  background: var(--bg-surface);
+  border-color: var(--rule-color);
+  color: var(--ink-primary);
+}
+
+.ethics__term {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.ethics__desc {
+  color: var(--ink-muted);
+}
+
+.tip {
+  border: var(--rule-thin);
+  border-top: var(--rule-strong);
+}
+
+.tip__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.tip__intro {
+  color: var(--ink-muted);
+  font-size: var(--fs-sm);
+}
+
+.field__label {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.field__input {
+  background: var(--bg-paper);
+  border: var(--rule-thin);
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.field__hint {
+  color: var(--ink-muted);
+  font-size: var(--fs-xs);
+}
+
+.field__error {
+  color: var(--accent-terracotta-dark);
+  display: none;
+  font-size: var(--fs-xs);
+}
+
+.field__check {
+  accent-color: var(--accent-karnaphuli);
+}
+
+/* :focus-within হাইলাইট */
+.field:focus-within .field__label {
+  color: var(--accent-karnaphuli);
+}
+
+.field:focus-within .field__input {
+  background: var(--bg-surface);
+  border-color: var(--accent-karnaphuli);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 0;
+}
+
+/* ফর্ম স্টেট ভ্যালিডেশন (:valid, :invalid) */
+input.field__input:not(:placeholder-shown):valid,
+textarea.field__input:not(:placeholder-shown):valid,
+select.field__input:valid {
+  border-color: var(--accent-karnaphuli);
+}
+
+input.field__input:not(:placeholder-shown):invalid,
+textarea.field__input:not(:placeholder-shown):invalid {
+  border-color: var(--accent-terracotta);
+}
+
+input.field__input:not(:placeholder-shown):invalid ~ .field__error,
+textarea.field__input:not(:placeholder-shown):invalid ~ .field__error {
+  display: block;
+}
+
+select.field__input:user-invalid {
+  border-color: var(--accent-terracotta);
+}
+
+select.field__input:user-invalid ~ .field__error {
+  display: block;
+}
+
+.field__check:checked ~ .field__label {
+  color: var(--accent-karnaphuli);
+}
+
+.field__check:user-invalid ~ .field__label {
+  color: var(--accent-terracotta-dark);
+}
+
+.field__check:user-invalid ~ .field__error {
+  display: block;
+}
+
+/* সাবমিট বাটন (সরাসরি লিঙ্ক-স্টাইল বাটন যা #thanks এ নিয়ে যায়) */
+.tip-form__submit {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--ink-primary);
+  border: 1px solid var(--ink-primary);
+  border-radius: var(--radius-sm);
+  color: var(--bg-paper);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  font-weight: 500;
+  padding: var(--space-3) var(--space-5);
+  text-decoration: none;
+  text-align: center;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.tip-form__submit:hover {
+  background: var(--accent-karnaphuli);
+  border-color: var(--accent-karnaphuli);
+  color: var(--bg-paper);
+  text-decoration: none;
+}
+
+.tip-form__note {
+  color: var(--ink-muted);
+  font-size: var(--fs-xs);
+}
+
+/* মডাল লুক */
+.modal__backdrop {
+  background: var(--overlay-ink);
+}
+
+.modal__box {
+  background: var(--bg-paper);
+  border-top: var(--rule-strong);
+  box-shadow: var(--shadow-lift);
+}
+
+.modal__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.modal__close {
+  border: var(--rule-thin);
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.modal__close:hover {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  text-decoration: none;
+}
+
+
+/* =====================================================================
+   ১২. ফুটার, এক্সেসিবিলিটি ও Reduced Motion
+   ===================================================================== */
+.site-footer {
+  background: var(--bg-deep);
+  border-top: var(--rule-strong);
+}
+
+.site-footer__logo {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.site-footer__text,
+.site-footer__list {
+  font-size: var(--fs-sm);
+}
+
+.site-footer__heading {
+  color: var(--ink-muted);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  margin-bottom: var(--space-3);
+}
+
+.site-footer__link {
+  color: var(--ink-primary);
+  text-decoration: none;
+}
+
+.site-footer__link:hover {
+  color: var(--accent-terracotta-dark);
+  text-decoration: underline;
+}
+
+.site-footer__legal {
+  border-top: var(--rule-thin);
+  color: var(--ink-muted);
+  font-size: var(--fs-xs);
+}
+
+/* অ্যাক্সেসিবল কিবোর্ড ফোকাস আউটলাইন */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: var(--space-1);
+}
+
+/* Reduced Motion সাপোর্ট */
 @media (prefers-reduced-motion: reduce) {
-  .modal:target .modal__dialog {
-    animation: none;
-  }
-}
-
-@media (max-width: 640px) {
-  .modal__dialog {
-    padding: var(--sp-5);
-  }
-}
-
-.tip-form__field {
-  padding-inline-start: var(--sp-3);
-  box-shadow: inset 3px 0 0 transparent;
-  transition: box-shadow var(--dur-fast) var(--ease-standard);
-}
-
-/* =========================================================
-   03-editorial.css: PART 5, responsive, touch, print (append)
-   NEW CLASSES: none.
-   ========================================================= */
-
-
-/* ---------- 1. TOUCH TARGETS (min 44px) ---------- */
-
-.nav-main__list a,
-.nav-toggle-label,
-.desk-filter label,
-.tip-form button,
-.tip-form__actions a {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-}
-
-.tip-form input[type="text"],
-.tip-form input[type="email"],
-.tip-form select,
-.tip-form textarea {
-  min-height: 44px;
-  font-size: max(1rem, var(--fs-body));   /* never below 16px: stops iOS zoom */
-}
-
-
-/* ---------- 2. DRAWER: open/close indicator ---------- */
-
-.nav-toggle-label::after {
-  content: " ☰";
-}
-
-.nav-toggle:checked ~ .nav-toggle-label::after {
-  content: " ✕";
-}
-
-
-/* ---------- 3. SMALL SCREEN: ticker, headlines, spacing ---------- */
-
-@media (max-width: 640px) {
-  .ticker {
-    font-size: var(--fs-label);
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 
-  .ticker__label {
-    font-size: var(--fs-micro);
-    padding-inline: var(--sp-2);
-  }
-
-  .headline--lead,
-  .lead-story .headline {
-    font-size: var(--fs-h2);
-  }
-
-  .headline {
-    font-size: var(--fs-h4);
-  }
-
-  .standfirst {
-    font-size: var(--fs-body);
-  }
-
-  .article-body h2 {
-    margin-block: var(--sp-6) var(--sp-2);
-  }
-
-  .footer-broadsheet {
-    padding-block: var(--sp-6) var(--sp-5);
-  }
-
-  .nav-main__list li {
-    width: 100%;
-    border-bottom: var(--line-hair) solid var(--clr-rule-soft);
-  }
-
-  .nav-main__list a {
-    width: 100%;
-    padding-inline: var(--sp-3);
-  }
-
-  .modal {
-    padding: var(--sp-3);
-  }
-}
-
-
-/* ---------- 4. MODAL: fits a 320px screen ---------- */
-
-.modal {
-  background-color: var(--clr-overlay, rgba(58, 46, 38, 0.72));
-}
-
-.modal__dialog {
-  max-height: 100%;
-  overflow-y: auto;
-}
-
-
-/* ---------- 5. PRINT: ink on plain paper ---------- */
-
-@media print {
-
-  @page {
-    margin: 18mm;
-  }
-
-  body,
-  .page {
-    background-color: transparent;
-    color: var(--clr-ink);
-  }
-
-  body::before,
-  .nav-main,
-  .ticker,
-  .footer-broadsheet,
-  .desk-filter,
-  .tip-form,
-  .modal,
-  .rail-aside {
+  .ticker__list--copy {
     display: none;
   }
 
-  .story-layout {
-    display: block;
-  }
-
-  .article-body {
-    max-width: none;
-  }
-
-  .rail-meta {
-    display: block;
-    border-top: var(--line-hair) solid var(--clr-ink);
-  }
-
-  a {
-    color: var(--clr-ink);
-    text-decoration: underline;
-  }
-
-  .photo {
-    background: transparent;
-    border: var(--line-hair) solid var(--clr-ink);
-  }
-
-  .photo img {
-    filter: none;
-  }
-
-  .op-column {
-    background: transparent;
-    box-shadow: none;
-  }
-
-  .kicker,
-  .role-badge,
-  .edition-tag {
-    color: var(--clr-ink);
-    background: transparent;
-    border: var(--line-hair) solid var(--clr-ink);
-  }
-
-  .data-table thead th {
-    background: transparent;
-    color: var(--clr-ink);
-    border-bottom: var(--line-hair) solid var(--clr-ink);
-  }
-
-  .data-table tbody tr:nth-child(even) {
-    background: transparent;
-  }
-
-  .table-wrap {
-    overflow: visible;
-  }
-
-  figure,
-  .photo,
-  .card,
-  .staff-card,
-  .pullquote,
-  .table-wrap,
-  .data-table tr {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    break-after: avoid;
-    page-break-after: avoid;
-  }
-
-  .pullquote {
-    left: 0;
-    max-width: 100%;
-  }
-
-  .ticker__track {
-    animation: none;
+  .ticker__viewport {
+    overflow-x: auto;
   }
 }
