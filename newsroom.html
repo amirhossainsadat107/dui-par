@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>নিউজরুম ও পাঠকের চিঠি | হতা-বার্তা</title>
-  <meta name="description" content="হতা-বার্তার সম্পাদকীয় পর্ষদ, আমাদের নীতি এবং পাঠকের তথ্য পাঠানোর ফর্ম।">
+  <title>দপ্তর ও মুক্তমঞ্চ | হতা-বার্তা</title>
+  <meta name="description" content="হতা-বার্তার সম্পাদকীয় পরিষদ, অনুসন্ধানী নীতিসংহিতা, বার্তা কার্যালয় এবং পাঠকদের জন্য নিরাপদ তথ্য ও হুইসেলব্লোয়ার মুক্তমঞ্চ।">
 
-  <!-- ফন্ট ও CSS (লোডের ক্রম গুরুত্বপূর্ণ) -->
+  <!-- ফন্ট ও ৩-ফাইল সিএসএস স্থাপত্য (লোডের ক্রম অপরিবর্তনীয়) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&family=Noto+Serif+Bengali:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@300;400;600;700&display=block" rel="stylesheet">
   <link rel="stylesheet" href="css/01-tokens.css">
   <link rel="stylesheet" href="css/02-structure.css">
   <link rel="stylesheet" href="css/03-editorial.css">
@@ -19,7 +19,7 @@
   <a class="skip-link" href="#main">মূল লেখায় যান</a>
 
   <!-- =========================================================
-       মাস্টহেড + নেভিগেশন (index.html থেকে হুবহু কপি, শুধু current সরেছে)
+       মাস্টহেড ও নেভিগেশন (৪-পাতার সমন্বিত স্থাপত্য, active: newsroom)
        ========================================================= -->
   <header class="masthead">
     <div class="masthead__edition">
@@ -40,222 +40,296 @@
       <span class="nav-toggle__bar"></span>
       <span class="nav-toggle__bar"></span>
       <span class="nav-toggle__bar"></span>
-      <span class="nav-toggle__text">বিভাগ</span>
+      <span class="nav-toggle__text">মেনু</span>
     </label>
 
     <nav class="site-nav" aria-label="প্রধান নেভিগেশন">
       <ul class="site-nav__list">
-        <li class="site-nav__item"><a class="site-nav__link" href="index.html">প্রথম পাতা</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="desks.html">বিভাগসমূহ</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="story.html">প্রধান প্রতিবেদন</a></li>
-        <li class="site-nav__item"><a class="site-nav__link site-nav__link--current" href="newsroom.html" aria-current="page">নিউজরুম ও পাঠকের চিঠি</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="index.html">বাতায়ন</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="desks.html">সরেজমিন</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="story.html">তলিয়ে দেখা</a></li>
+        <li class="site-nav__item"><a class="site-nav__link site-nav__link--current" href="newsroom.html" aria-current="page">দপ্তর ও মুক্তমঞ্চ</a></li>
       </ul>
     </nav>
   </header>
 
   <!-- =========================================================
-       মূল অংশ: বাম কলামে পর্ষদ ও নীতি, ডান কলামে ফর্ম, শেষে মডাল
+       মূল অংশ: পেজ হেডার + নিউজরুম লেআউট (ডিরেক্টরি, এথিক্স, কন্টাক্ট ও টিপ ফর্ম)
        ========================================================= -->
   <main id="main" class="newsroom">
 
     <header class="page-header">
-      <h1 class="page-header__title">নিউজরুম</h1>
-      <p class="page-header__intro">হতা-বার্তার পেছনের মানুষ, আমাদের কাজের নীতি, আর পাঠকের কাছ থেকে খবর পাওয়ার জায়গা।</p>
+      <h1 class="page-header__title">দপ্তর ও মুক্তমঞ্চ</h1>
+      <p class="page-header__intro">হতা-বার্তা কোনো করপোরেট প্রচারপত্র নয়; এটি জনস্বার্থ, দায়বদ্ধতা ও অনুসন্ধানী সাংবাদিকতার স্বাধীন বাতায়ন। আমাদের বার্তাকক্ষের কর্মপরিষদ, পেশাগত নীতিসংহিতা, কার্যালয়ের যোগাযোগ এবং নাগরিকের সুরক্ষিত হুইসেলব্লোয়ার প্ল্যাটফর্ম।</p>
     </header>
 
     <div class="newsroom__layout">
 
+      <!-- প্রধান কলাম: সম্পাদকীয় পরিষদ, নীতিসংহিতা ও প্রাতিষ্ঠানিক যোগাযোগ -->
       <div class="newsroom__main">
 
-        <!-- সম্পাদকীয় পর্ষদ: hairline সারির তালিকা -->
+        <!-- ১. সম্পাদকীয় ও বার্তা পরিষদ ডিরেক্টরি -->
         <section class="staff" aria-labelledby="staff-heading">
-          <h2 class="rail__heading" id="staff-heading">সম্পাদকীয় পর্ষদ</h2>
+          <h2 class="rail__heading" id="staff-heading">সম্পাদকীয় ও বার্তা পরিষদ</h2>
+          
           <ul class="staff__list">
-
+            
             <li class="staff__member">
               <span class="staff__initial" aria-hidden="true">জ</span>
               <div class="staff__info">
                 <h3 class="staff__name">জয়নাল আবেদীন</h3>
-                <p class="staff__position">প্রধান সম্পাদক</p>
-                <p class="staff__duty">প্রকাশের চূড়ান্ত দায়িত্ব।</p>
+                <p class="staff__position">সম্পাদক ও প্রধান নির্বাহী</p>
               </div>
-              <span class="role-badge role-badge--editor" lang="en">Editor-in-Chief</span>
+              <span class="role-badge role-badge--editor">সম্পাদক</span>
             </li>
 
             <li class="staff__member">
-              <span class="staff__initial" aria-hidden="true">শ</span>
+              <span class="staff__initial" aria-hidden="true">র</span>
               <div class="staff__info">
-                <h3 class="staff__name">শারমিন আক্তার</h3>
-                <p class="staff__position">বার্তা সম্পাদক</p>
-                <p class="staff__duty">প্রতিদিনের খবরের বাছাই ও সম্পাদনা।</p>
+                <h3 class="staff__name">রাশেদুল করিম</h3>
+                <p class="staff__position">বিশেষ সংবাদদাতা - হাডুত্তুন বাজার</p>
+                </div>
+              <span class="role-badge role-badge--news">ঘাডুত্তুন বাজার</span>
+            </li>
+
+            <li class="staff__member">
+              <span class="staff__initial" aria-hidden="true">ত</span>
+              <div class="staff__info">
+                <h3 class="staff__name">তানভীর আহমেদ</h3>
+                <p class="staff__position">জ্যেষ্ঠ প্রতিবেদক - হালচাল</p>
               </div>
-              <span class="role-badge role-badge--news" lang="en">News Editor</span>
+              <span class="role-badge role-badge--news">হালচাল</span>
+            </li>
+
+            <li class="staff__member">
+              <span class="staff__initial" aria-hidden="true">ফ</span>
+              <div class="staff__info">
+                <h3 class="staff__name">ফারহানা ইসলাম</h3>
+                <p class="staff__position">বিশেষ প্রতিবেদক - হালচাল</p>
+              </div>
+              <span class="role-badge role-badge--news">হালচাল</span>
+            </li>
+
+            <li class="staff__member">
+              <span class="staff__initial" aria-hidden="true">ম</span>
+              <div class="staff__info">
+                <h3 class="staff__name">মাহমুদুল হাসান</h3>
+                <p class="staff__position">উপাত্ত সাংবাদিক ও গবেষণা সমন্বয়ক - হালচাল</p>
+              </div>
+              <span class="role-badge role-badge--data">উপাত্ত ডেস্ক</span>
             </li>
 
             <li class="staff__member">
               <span class="staff__initial" aria-hidden="true">ক</span>
               <div class="staff__info">
                 <h3 class="staff__name">কামরুল হাসান</h3>
-                <p class="staff__position">জ্যেষ্ঠ আলোকচিত্রী</p>
-                <p class="staff__duty">ছবির বাছাই, মান ও ক্রেডিট।</p>
+                <p class="staff__position">আলোকচিত্র সম্পাদক - হালচাল</p>
               </div>
-              <span class="role-badge role-badge--visual" lang="en">Visual Desk</span>
+              <span class="role-badge role-badge--visual">ভিজ্যুয়াল জার্নালিজম</span>
             </li>
-
-            <li class="staff__member">
-              <span class="staff__initial" aria-hidden="true">ম</span>
-              <div class="staff__info">
-                <h3 class="staff__name">মেহেদী হাসান</h3>
-                <p class="staff__position">তথ্য ও গবেষণা সম্পাদক</p>
-                <p class="staff__duty">তথ্য যাচাই, সারণি ও আর্কাইভ।</p>
-              </div>
-              <span class="role-badge role-badge--data" lang="en">Data &amp; Archive</span>
-            </li>
-
           </ul>
         </section>
 
-        <!-- নীতিমালা -->
+        <!-- ২. সম্পাদকীয় নীতিমালা ও নীতিসংহিতা (Code of Ethics) -->
         <section class="ethics" aria-labelledby="ethics-heading">
-          <h2 class="rail__heading" id="ethics-heading">আমাদের নীতি</h2>
+          <h2 class="rail__heading" id="ethics-heading">সম্পাদকীয় নীতিসংহিতা ও নৈতিক অঙ্গীকার</h2>
+
           <dl class="ethics__list">
             <div class="ethics__item">
-              <dt class="ethics__term">তথ্য যাচাই</dt>
-              <dd class="ethics__desc">কোনো দাবি ছাপার আগে অন্তত একটি স্বতন্ত্র সূত্রে মিলিয়ে নেওয়ার চেষ্টা করা হয়। না মিললে সেটা লেখায় স্পষ্ট বলা থাকে।</dd>
+              <dt class="ethics__term">১. বহুবিধ যাচাই ও নির্ভুলতা (Rigorous Cross-Verification)</dt>
+              <dd class="ethics__desc">হতা-বার্তার প্রতিটি প্রতিবেদন কমপক্ষে দুটি স্বতন্ত্র ও নির্ভরযোগ্য সূত্র থেকে নিরপেক্ষভাবে যাচাই করা হয়। কোনো উড়ো কথা বা গুজবের ভিত্তিতে সংবাদ প্রকাশ আমাদের নীতিবিরোধী।</dd>
             </div>
+
             <div class="ethics__item">
-              <dt class="ethics__term">সংশোধন প্রকাশ</dt>
-              <dd class="ethics__desc">ভুল ধরা পড়লে প্রতিবেদনের নিচে সংশোধনী যুক্ত হয়। আগের লেখা চুপচাপ বদলে ফেলা হয় না।</dd>
+              <dt class="ethics__term">২. প্রভাবমুক্ত সম্পাদকীয় স্বাধীনতা (Uncompromised Independence)</dt>
+              <dd class="ethics__desc">বিজ্ঞাপনদাতা, কোনো বিশেষ রাজনৈতিক দল কিংবা বাণিজ্যিক মহলের প্রভাবে কোনো সংবাদ তৈরি, পরিমার্জন বা প্রত্যাহার করা হয় না। আমাদের প্রতিবেদকেরা কোনো বাণিজ্যিক উপহার গ্রহণ করেন না।</dd>
             </div>
+
             <div class="ethics__item">
-              <dt class="ethics__term">উৎসের স্বচ্ছতা</dt>
-              <dd class="ethics__desc">তথ্য কোথা থেকে এসেছে, তা যতটা সম্ভব লেখায় উল্লেখ থাকে। নমুনা বা উদাহরণমূলক সংখ্যা আলাদা করে চিহ্নিত থাকে।</dd>
+              <dt class="ethics__term">৩. তথ্যদাতা ও হুইসেলব্লোয়ার সুরক্ষা (Absolute Source Shielding)</dt>
+              <dd class="ethics__desc">জনস্বার্থে অনিয়ম বা দুর্নীতির তথ্য প্রদানকারী সূত্রের পরিচয় আমরা সর্বোচ্চ পেশাগত ও আইনি নীতি মেনে সুরক্ষিত রাখি। সম্মতি ছাড়া কোনো অবস্থাতেই পরিচয় প্রকাশ করা হয় না।</dd>
             </div>
+
             <div class="ethics__item">
-              <dt class="ethics__term">ছবির ক্রেডিট</dt>
-              <dd class="ethics__desc">প্রতিটি ছবির সঙ্গে আলোকচিত্রী বা উৎসের নাম থাকে। উৎস অজানা হলে ছবি ব্যবহার করা হয় না।</dd>
+              <dt class="ethics__term">৪. দায় স্বীকার ও তাৎক্ষণিক সংশোধনী (Unconditional Corrections)</dt>
+              <dd class="ethics__desc">অসাবধানতাবশত কোনো তথ্যগত ত্রুটি ঘটলে আমরা তা দ্বিধাহীনভাবে স্বীকার করি এবং প্রতিবেদনের ফুটনোটে স্পষ্ট সময় উল্লেখসহ প্রাতিষ্ঠানিক সংশোধনী প্রকাশ করি।</dd>
+            </div>
+
+            <div class="ethics__item">
+              <dt class="ethics__term">৫. আত্মপক্ষ সমর্থন ও ন্যায্যতা (Fairness & Right of Reply)</dt>
+              <dd class="ethics__desc">কোনো ব্যক্তি বা প্রতিষ্ঠানের বিরুদ্ধে অনিয়মের অভিযোগ উত্থাপিত হলে সংবাদ প্রকাশের পূর্বে তাদের সুনির্দিষ্ট বক্তব্য গ্রহণের সর্বোচ্চ পেশাগত প্রচেষ্টা চালানো হয়।</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- ৩. প্রো-পাবলিকা মডেল প্রাতিষ্ঠানিক যোগাযোগ ও দপ্তর (General Inquiries & Bureau) -->
+        <section class="ethics" aria-labelledby="contact-heading">
+          <h2 class="rail__heading" id="contact-heading">বার্তা কার্যালয় ও প্রাতিষ্ঠানিক যোগাযোগ (Contact Directory)</h2>
+
+          <dl class="ethics__list">
+            <div class="ethics__item">
+              <dt class="ethics__term">প্রধান কার্যালয় ও সাধারণ অনুসন্ধান (General Inquiries)</dt>
+              <dd class="ethics__desc">
+                হতা-বার্তা ভবন, চেরাগী পাহাড় মোড়, কোতোয়ালী, চট্টগ্রাম-৪০০০।<br>
+                টেলিফোন: +৮৮০ ৩১-৬১২৩৪৫ | জরুরি নিউজরুম হেল্পলাইন: +৮৮০ ১৯১১-৭৮৯০১২<br>
+                সাধারণ ইমেইল: <a href="mailto:info@hota-barta.org">info@hota-barta.org</a>
+              </dd>
+            </div>
+
+            <div class="ethics__item">
+              <dt class="ethics__term">ভুল সংশোধন ও সম্পাদকীয় মতামত (Corrections & Feedback)</dt>
+              <dd class="ethics__desc">
+                প্রকাশিত প্রতিবেদনে কোনো তথ্যগত অসঙ্গতি নজরে এলে বা প্রাতিষ্ঠানিক সংশোধনের অনুরোধ জানাতে আমাদের সরাসরি ইমেইল করুন: <a href="mailto:corrections@hota-barta.org">corrections@hota-barta.org</a>
+              </dd>
+            </div>
+
+            <div class="ethics__item">
+              <dt class="ethics__term">পুনঃপ্রকাশ ও মিডিয়া স্বত্ব (Licensing & Syndication)</dt>
+              <dd class="ethics__desc">
+                হতা-বার্তার অনুসন্ধানী প্রতিবেদন, ডাটা সারণি বা প্রামাণ্য আলোকচিত্র শিক্ষামূলক বা প্রাতিষ্ঠানিক উদ্দেশ্যে পুনঃপ্রকাশের অনুমতির জন্য যোগাযোগ করুন: <a href="mailto:licensing@hota-barta.org">licensing@hota-barta.org</a>
+              </dd>
+            </div>
+
+            <div class="ethics__item">
+              <dt class="ethics__term">স্বাধীন সাংবাদিকতায় সহায়তা (Reader Support & Donation)</dt>
+              <dd class="ethics__desc">
+                করপোরেট বিজ্ঞাপন ও রাজনৈতিক প্রভাবমুক্ত স্বাধীন অনুসন্ধানী সাংবাদিকতা টিকিয়ে রাখতে পাঠকদের ক্ষুদ্র অনুদান ও নাগরিক সহায়তা তহবিল: <a href="mailto:support@hota-barta.org">support@hota-barta.org</a>
+              </dd>
+            </div>
+
+            <div class="ethics__item">
+              <dt class="ethics__term">সামাজিক যোগাযোগ মাধ্যমে আমরা (Official Platforms)</dt>
+              <dd class="ethics__desc">
+                ফেসবুক পেজ: <a href="https://facebook.com" target="_blank" rel="noopener">facebook.com/hotabarta.ctg</a>
+              </dd>
             </div>
           </dl>
         </section>
 
       </div>
 
-      <!-- পাঠকের হতা-বার্তা: ফর্ম -->
-      <section class="tip" id="tip-form" aria-labelledby="tip-heading">
-        <h2 class="tip__title" id="tip-heading">পাঠকের হতা-বার্তা</h2>
-        <p class="tip__intro">আপনার এলাকার কোনো সমস্যা বা খবরের তথ্য থাকলে এখানে জানান।</p>
+      <!-- সাইডবার: পাঠকের মুক্তমঞ্চ ও অনুসন্ধানী তথ্য বাতায়ন (ডেস্কটপে Sticky) -->
+      <aside class="tip" aria-labelledby="tip-heading">
+        <h2 class="tip__title" id="tip-heading">অনুসন্ধানী তথ্য ও পাঠকের মুক্তমঞ্চ</h2>
+        <p class="tip__intro">
+          <strong>গোপন তথ্য ও হুইসেলব্লোয়ার প্ল্যাটফর্ম:</strong> আপনার কাছে কি চট্টগ্রাম বা দেশের কোনো গোপন সিন্ডিকেট, দুর্নীতি, নদী দখল কিংবা নাগরিক ভোগান্তির অকাট্য নথি রয়েছে? অতি সংবেদনশীল তথ্যের জন্য সিগন্যালে (Signal) বার্তা পাঠান: <strong>+৮৮০ ১৯১১-৭৮৯০১২</strong>
+        </p>
 
-        <!--
-          action="#thanks" method="get": GitHub Pages স্থির হোস্টিং, তাই POST নেওয়ার সার্ভার নেই।
-          GET-এ জমা দিলে পেজ আবার লোড হয়ে URL-এর শেষে #thanks বসে, আর CSS-এর :target মডাল খুলে যায়।
-          সতর্কতা: GET-এ ঘরের লেখা URL-এ দেখা যায়, তাই এটি শুধু প্রদর্শনীর জন্য।
-        -->
-                <form class="tip-form" onsubmit="return false;">
+        <form class="tip-form" action="#thanks" method="get">
 
           <div class="field">
-            <label class="field__label" for="f-name">নাম <span class="field__req">আবশ্যক</span></label>
-            <input class="field__input" type="text" id="f-name" name="name" required placeholder=" " autocomplete="name" aria-describedby="f-name-hint f-name-error">
-            <p class="field__hint" id="f-name-hint">যোগাযোগের প্রয়োজনে সম্পাদকীয় বিভাগ এটি ব্যবহার করবে।</p>
-            <p class="field__error" id="f-name-error">আপনার নাম লিখুন।</p>
+            <label class="field__label" for="tip-name">
+              আপনার নাম <span class="field__hint">(ঐচ্ছিক — পরিচয় গোপন রাখতে ফাঁকা রাখুন)</span>
+            </label>
+            <input class="field__input" type="text" id="tip-name" name="name" placeholder=" " autocomplete="name">
           </div>
 
           <div class="field">
-            <label class="field__label" for="f-email">ইমেইল <span class="field__req">আবশ্যক</span></label>
-            <input class="field__input" type="email" id="f-email" name="email" required placeholder=" " autocomplete="email" aria-describedby="f-email-hint f-email-error">
-            <p class="field__hint" id="f-email-hint">যাচাইয়ের প্রশ্ন থাকলে এই ঠিকানায় যোগাযোগ করা হবে।</p>
-            <p class="field__error" id="f-email-error">সঠিক ইমেইল ঠিকানা লিখুন, যেমন naam@example.com</p>
+            <label class="field__label" for="tip-email">
+              গোপন যোগাযোগের ইমেইল <span class="field__req" aria-hidden="true">*</span>
+            </label>
+            <input class="field__input" type="email" id="tip-email" name="email" required placeholder=" " autocomplete="email">
+            <span class="field__hint">তথ্যযাচাই ও অনুসন্ধানের প্রয়োজনে কেবল আমাদের নিউজরুম এটি ব্যবহার করবে।</span>
+            <span class="field__error">অনুগ্রহ করে একটি কার্যকর ইমেইল লিখুন (যেমন: name@domain.com)।</span>
           </div>
 
           <div class="field">
-            <label class="field__label" for="f-desk">বিভাগ <span class="field__req">আবশ্যক</span></label>
-            <select class="field__input" id="f-desk" name="desk" required aria-describedby="f-desk-hint f-desk-error">
-              <option value="">বিভাগ বেছে নিন</option>
-              <option value="mati-o-manush">মাডি ও মানুষ</option>
-              <option value="ghadutton-bazar">ঘাডুত্তুন বাজার</option>
-              <option value="helar-mad">হেলার মাড</option>
-              <option value="krishti-o-oitijjho">কৃষ্টি ও ঐতিহ্য</option>
+            <label class="field__label" for="tip-desk">
+              সংশ্লিষ্ট বিট বা বিভাগ নির্বাচন করুন <span class="field__req" aria-hidden="true">*</span>
+            </label>
+            <select class="field__input" id="tip-desk" name="desk" required>
+              <option value="" disabled selected>একটি নির্দিষ্ট বিট বেছে নিন...</option>
+              <option value="market">ঘাডুত্তুন বাজার</option>
+              <option value="people">হালচাল</option>
+              <option value="sports">হেলার মাড</option>
+              <option value="culture">মেশিন ও মগজ</option>
+              <option value="editorial">সম্পাদকীয় বাতায়ন (সরাসরি সম্পাদকের প্রতি খোলা চিঠি)</option>
             </select>
-            <p class="field__hint" id="f-desk-hint">খবরটি কোন বিষয়ের, তা বেছে নিন।</p>
-            <p class="field__error" id="f-desk-error">একটি বিভাগ বেছে নিন।</p>
+            <span class="field__error">তালিকা থেকে একটি নির্দিষ্ট বিভাগ নির্বাচন করা বাধ্যতামূলক।</span>
           </div>
 
           <div class="field">
-            <label class="field__label" for="f-title">শিরোনাম <span class="field__req">আবশ্যক</span></label>
-            <input class="field__input" type="text" id="f-title" name="title" required minlength="8" placeholder=" " aria-describedby="f-title-hint f-title-error">
-            <p class="field__hint" id="f-title-hint">অন্তত ৮ অক্ষর।</p>
-            <p class="field__error" id="f-title-error">শিরোনাম অন্তত ৮ অক্ষরের হতে হবে।</p>
+            <label class="field__label" for="tip-subject">
+              তথ্যের মূল বিষয় বা শিরোনাম <span class="field__req" aria-hidden="true">*</span>
+            </label>
+            <input class="field__input" type="text" id="tip-subject" name="subject" required minlength="5" placeholder=" ">
+            <span class="field__hint">সংক্ষেপে তথ্যের মূল প্রতিপাদ্য লিখুন (কমপক্ষে ৫টি অক্ষর)।</span>
+            <span class="field__error">শিরোনামটি খুব সংক্ষিপ্ত; অনুগ্রহ করে অন্তত ৫টি অক্ষরে লিখুন।</span>
           </div>
 
           <div class="field">
-            <label class="field__label" for="f-detail">বিস্তারিত <span class="field__req">আবশ্যক</span></label>
-            <textarea class="field__input" id="f-detail" name="detail" rows="6" required minlength="40" maxlength="800" placeholder=" " aria-describedby="f-detail-hint f-detail-error"></textarea>
-            <p class="field__hint" id="f-detail-hint">কোথায়, কখন, কী ঘটেছে, লিখুন। ৪০ থেকে ৮০০ অক্ষর।</p>
-            <p class="field__error" id="f-detail-error">বিস্তারিত অন্তত ৪০ অক্ষরের হতে হবে।</p>
+            <label class="field__label" for="tip-message">
+              ঘটনার বিশদ বিবরণ ও প্রমাণের বিবরণ <span class="field__req" aria-hidden="true">*</span>
+            </label>
+            <textarea class="field__input" id="tip-message" name="message" rows="5" required minlength="20" placeholder=" "></textarea>
+            <span class="field__hint">ঘটনার স্থান, তারিখ, সংশ্লিষ্ট পক্ষ এবং কোনো নথিপত্র থাকলে তার বর্ণনা দিন।</span>
+            <span class="field__error">অনুগ্রহ করে ঘটনার পর্যাপ্ত বিবরণ দিন (কমপক্ষে ২০টি অক্ষর)।</span>
           </div>
 
           <div class="field field--check">
-            <input class="field__check" type="checkbox" id="f-consent" name="consent" required aria-describedby="f-consent-error">
-            <label class="field__label" for="f-consent">আমার পাঠানো তথ্য প্রকাশযোগ্য কি না যাচাইয়ের জন্য সম্পাদকীয় বিভাগ দেখবে</label>
-            <p class="field__error" id="f-consent-error">চালিয়ে যেতে সম্মতি দিন।</p>
+            <input class="field__check" type="checkbox" id="tip-consent" name="consent" required>
+            <label class="field__label" for="tip-consent">
+              আমি শপথ করছি যে প্রেরিত তথ্যটি বস্তুনিষ্ঠ এবং ব্যক্তিগত শত্রুতা বা আক্রোশমূলক নয়। <span class="field__req" aria-hidden="true">*</span>
+            </label>
+            <span class="field__error">বার্তা প্রেরণের পূর্বে তথ্যের সত্যতা ঘোষণার বক্সে টিক দিন।</span>
           </div>
 
-          <!-- বাটনটি সরাসরি #thanks আইডিতে লিঙ্ক করা, ফলে পিওর সিএসএস :target সাথে সাথে কাজ করবে -->
-          <a class="tip-form__submit" href="#thanks" role="button">তথ্য পাঠান</a>
-          <p class="tip-form__note">এটি প্রদর্শনী সংস্করণ, তথ্য কোথাও সংরক্ষিত হয় না।</p>
+          <button type="submit" class="tip-form__submit">অনুসন্ধানী ডেস্কে পাঠান</button>
+          <p class="tip-form__note">জনস্বার্থে প্রেরিত হুইসেলব্লোয়ারদের ডিজিটাল গোপনীয়তা নিশ্চিত করা হয়।</p>
+
         </form>
-      </section>
+      </aside>
 
-    </div>
-
-    <!--
-      কনফার্মেশন মডাল: শুধু CSS (:target)।
-      সীমাবদ্ধতা: Escape চাপলে বন্ধ হয় না, খোলার সময় ফোকাস মডালে যায় না,
-      আর ফোকাস মডালের ভেতরে আটকে থাকে না। এগুলোর জন্য JavaScript লাগে, যা ব্রিফে নিষিদ্ধ।
-      তাই ব্যাকড্রপ ও বন্ধ করার লিংক দুটোই #tip-form-এ ফেরত নেয়।
-    -->
-    <div class="modal" id="thanks" role="dialog" aria-modal="true" aria-labelledby="thanks-title">
-      <a class="modal__backdrop" href="#tip-form" aria-label="বন্ধ করুন" tabindex="-1"></a>
-      <div class="modal__box">
-        <h2 class="modal__title" id="thanks-title">ধন্যবাদ</h2>
-        <p class="modal__text">আপনার তথ্য পাঠানোর ধাপ সম্পন্ন হয়েছে। এটি প্রদর্শনী সংস্করণ, তাই তথ্য কোথাও সংরক্ষিত হয়নি।</p>
-        <a class="modal__close" href="#tip-form">বন্ধ করুন</a>
-      </div>
     </div>
 
   </main>
 
   <!-- =========================================================
-       ফুটার (index.html থেকে হুবহু কপি)
+       Pure-CSS :target Confirmation Modal
+       - সম্পূর্ণ জাভাস্ক্রিপ্টহীন বিশুদ্ধ সিএসএস মেকানিজম
+       - ফর্ম সাবমিট হলে action="#thanks" এই ব্লকে ফোকাস দেয়
+       - ক্লোজ লিংক "#" এ নিয়ে গিয়ে মডাল বন্ধ করে
+       ========================================================= -->
+  <aside id="thanks" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <a href="#" class="modal__backdrop" aria-label="মডাল বন্ধ করুন"></a>
+    <div class="modal__box">
+      <h2 class="modal__title" id="modal-title">ধন্যবাদ! তথ্যটি নিরাপদে গৃহীত হয়েছে</h2>
+      <p class="modal__text">হতা-বার্তার অনুসন্ধান ও ফ্যাক্ট-চেকিং সেলে আপনার তথ্যটি পৌঁছেছে। আমাদের সম্পাদকীয় দল তথ্যের বস্তুনিষ্ঠতা নিরপেক্ষ সূত্র থেকে যাচাই করবে। জনস্বার্থে তথ্যের সত্যতা প্রমাণিত হলে দ্রুততম সময়ে বিশদ প্রতিবেদন প্রকাশ করা হবে।</p>
+      <a class="modal__close" href="#">পর্দা বন্ধ করুন</a>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       ফুটার (story.html ও desks.html থেকে নিখুঁত মিল বজায় রাখা)
        ========================================================= -->
   <footer class="site-footer">
     <div class="site-footer__inner">
       <section class="site-footer__col">
         <p class="site-footer__logo">হতা-বার্তা</p>
-        <p class="site-footer__text">চট্টগ্রামসহ সমগ্র বাংলাদেশের স্বাধীন অনলাইন সংবাদ ও সংস্কৃতি পত্রিকা।</p>
+        <p class="site-footer__text">চট্টগ্রামসহ সমগ্র বাংলাদেশের স্বাধীন অনলাইন পত্রিকা।</p>
       </section>
 
       <nav class="site-footer__col" aria-label="ফুটার নেভিগেশন">
         <h2 class="site-footer__heading">পাতাসমূহ</h2>
         <ul class="site-footer__list">
-          <li><a class="site-footer__link" href="index.html">প্রথম পাতা</a></li>
-          <li><a class="site-footer__link" href="desks.html">বিভাগসমূহ</a></li>
-          <li><a class="site-footer__link" href="story.html">প্রধান প্রতিবেদন</a></li>
-          <li><a class="site-footer__link" href="newsroom.html">নিউজরুম ও পাঠকের চিঠি</a></li>
+          <li><a class="site-footer__link" href="index.html">বাতায়ন</a></li>
+          <li><a class="site-footer__link" href="desks.html">সরেজমিন</a></li>
+          <li><a class="site-footer__link" href="story.html">তলিয়ে দেখা</a></li>
+          <li><a class="site-footer__link" href="newsroom.html">দপ্তর ও মুক্তমঞ্চ</a></li>
         </ul>
       </nav>
 
       <section class="site-footer__col">
         <h2 class="site-footer__heading">চারটি বিভাগ</h2>
         <ul class="site-footer__list">
-          <li>মাডি ও মানুষ</li>
+          <li>হালচাল</li>
           <li>ঘাডুত্তুন বাজার</li>
           <li>হেলার মাড</li>
-          <li>কৃষ্টি ও ঐতিহ্য</li>
+          <li>মেশিন ও মগজ</li>
         </ul>
       </section>
     </div>
-    <p class="site-footer__legal">© ২০২৬ হতা-বার্তা। সম্পাদনা: জয়নাল আবেদীন। চট্টগ্রাম, বাংলাদেশ।</p>
+    <p class="site-footer__legal">© ২০২৬ হতা-বার্তা। সম্পাদনা ও প্রকাশনা: জয়নাল আবেদীন</p>
   </footer>
-
 </body>
 </html>

@@ -7,7 +7,7 @@
    ===================================================================== */
 
 
-/* ---------- ১. মূল বেসিক এলিমেন্ট (Body, Link, Selection) ---------- */
+/* ---------- ১. মূল (body, লিংক, নির্বাচন) ---------- */
 body {
   background: var(--bg-paper);
   color: var(--ink-primary);
@@ -21,6 +21,7 @@ body {
   color: var(--ink-primary);
 }
 
+/* ডিফল্ট লিংক: কর্ণফুলী নীল-সবুজ। নির্দিষ্ট জায়গায় নিচে বদলানো হয়েছে। */
 a {
   color: var(--accent-karnaphuli);
   transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
@@ -32,8 +33,10 @@ a:hover {
 }
 
 
-/* ---------- ২. মনোস্পেস টাইপোগ্রাফি গ্রুপ ----------
-   JetBrains Mono-র সাথে Hind Siliguri ফলব্যাক রাখা হয়েছে */
+/* ---------- ২. মনোস্পেস গ্রুপ ----------
+   JetBrains Mono-তে বাংলা অক্ষর নেই। তাই stack-এর শেষে --font-body যোগ করা হয়েছে,
+   যাতে বাংলা অক্ষর প্রতিটি আলাদাভাবে Hind Siliguri-তে নেমে আসে।
+   মনোস্পেস ব্যবহারের সব ক্লাস এক নিয়মে রাখা হলো, ডিফেন্সে একজায়গায় বদলানো যাবে। */
 .masthead__edition-item,
 .nav-toggle__label,
 .story__kicker,
@@ -45,13 +48,7 @@ a:hover {
 .rail__heading,
 .meta-list__term,
 .site-footer__heading,
-.site-footer__legal,
-.card__desk,
-.card__meta,
-.ticker__label,
-.desk-tabs__label,
-.role-badge,
-.field__req {
+.site-footer__legal {
   font-family: var(--font-mono), var(--font-body);
 }
 
@@ -68,7 +65,8 @@ a:hover {
 }
 
 
-/* ---------- ৪. মাস্টহেড ও হেডার স্টাইল ---------- */
+/* ---------- ৪. মাস্টহেড ----------
+   ওপরে edition মেটাডেটা, মাঝখানে লোগো, নিচে মোটা রেখা। */
 .masthead {
   border-bottom: var(--rule-strong);
 }
@@ -82,6 +80,7 @@ a:hover {
   font-size: var(--fs-xs);
 }
 
+/* বাংলা লোগোতে letter-spacing দেওয়া হয়নি, কারণ তাতে যুক্তাক্ষর আলগা হয়ে যায়। */
 .masthead__logo {
   color: var(--ink-primary);
   font-family: var(--font-display);
@@ -100,7 +99,9 @@ a:hover {
 }
 
 
-/* ---------- ৫. হ্যামবার্গার ও মোবাইল ড্রয়ার অ্যানিমেশন ---------- */
+/* ---------- ৫. হ্যামবার্গার (শুধু CSS) ----------
+   মেনু খুললে ওপরের ও নিচের দাগ কাছে এসে "X" হয়, মাঝের দাগ মিলিয়ে যায়।
+   দাগগুলো label-এর প্রথম তিন সন্তান (nth-child ১, ২, ৩)। */
 .nav-toggle__label {
   background: var(--bg-surface);
   border: var(--rule-thin);
@@ -118,29 +119,25 @@ a:hover {
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-.nav-toggle:focus-visible + .nav-toggle__label {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: var(--space-1);
-}
-
 .nav-toggle:checked + .nav-toggle__label {
   color: var(--accent-terracotta-dark);
 }
 
-.nav-toggle:checked + .nav-toggle__label .nav-toggle__bar:nth-child(1) {
+.nav-toggle:checked + .nav-toggle_label .nav-toggle_bar:nth-child(1) {
   transform: translateY(calc(var(--space-1) * 1.5)) rotate(45deg);
 }
 
-.nav-toggle:checked + .nav-toggle__label .nav-toggle__bar:nth-child(2) {
+.nav-toggle:checked + .nav-toggle_label .nav-toggle_bar:nth-child(2) {
   opacity: 0;
 }
 
-.nav-toggle:checked + .nav-toggle__label .nav-toggle__bar:nth-child(3) {
+.nav-toggle:checked + .nav-toggle_label .nav-toggle_bar:nth-child(3) {
   transform: translateY(calc(var(--space-1) * -1.5)) rotate(-45deg);
 }
 
 
-/* ---------- ৬. সেকশন নেভিগেশন লিংক ---------- */
+/* ---------- ৬. সেকশন নেভিগেশন ----------
+   লিংকের নিচে ২px রেখা: স্বাভাবিক অবস্থায় স্বচ্ছ, hover-এ হালকা, বর্তমান পাতায় টেরাকোটা। */
 .site-nav {
   border-top: var(--rule-thin);
 }
@@ -169,251 +166,8 @@ a:hover {
 }
 
 
-/* ---------- ৭. পেজ শিরোভাগ ও টাইটেল স্কেল ---------- */
-.page-header {
-  border-bottom: var(--rule-strong);
-}
-
-.page-header__title {
-  font-family: var(--font-display);
-  font-size: var(--fs-xl);
-  font-weight: 700;
-  line-height: var(--lh-tight);
-}
-
-.page-header__intro {
-  color: var(--ink-muted);
-  font-size: var(--fs-md);
-}
-
-@media (min-width: 901px) {
-  .page-header__title {
-    font-size: var(--fs-2xl);
-  }
-}
-
-
-/* =====================================================================
-   ৮. index.html-এর ভিজ্যুয়াল ও অ্যানিমেশন (Ticker + Lead)
-   ===================================================================== */
-@keyframes ticker-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.ticker {
-  background: var(--ink-primary);
-  color: var(--bg-paper);
-}
-
-.ticker__label {
-  background: var(--accent-terracotta);
-  color: var(--bg-paper);
-  font-size: var(--fs-xs);
-  font-weight: 500;
-}
-
-.ticker__track {
-  animation: ticker-scroll 45s linear infinite;
-}
-
-/* Pause on hover & focus-within */
-.ticker:hover .ticker__track,
-.ticker:focus-within .ticker__track {
-  animation-play-state: paused;
-}
-
-.ticker__item {
-  font-size: var(--fs-sm);
-}
-
-.ticker__item::before {
-  color: var(--accent-terracotta);
-  content: "•";
-  margin-right: var(--space-3);
-}
-
-.ticker__link {
-  color: var(--bg-paper);
-  text-decoration: none;
-}
-
-.ticker__link:hover {
-  color: var(--bg-paper);
-  text-decoration: underline;
-}
-
-.ticker__link:focus-visible {
-  outline-color: var(--bg-paper);
-}
-
-/* লিড ও ফ্রন্টপেজ কার্ড */
-.lead__title {
-  font-family: var(--font-display);
-  font-size: var(--fs-xl);
-  font-weight: 700;
-  line-height: var(--lh-tight);
-}
-
-@media (min-width: 901px) {
-  .lead__title {
-    font-size: var(--fs-2xl);
-  }
-}
-
-.lead__link {
-  color: var(--ink-primary);
-  text-decoration: none;
-}
-
-.lead__link:hover {
-  color: var(--accent-terracotta-dark);
-  text-decoration: underline;
-}
-
-.lead__dek {
-  color: var(--ink-muted);
-  font-size: var(--fs-md);
-}
-
-.lead__more {
-  font-size: var(--fs-sm);
-  font-weight: 500;
-}
-
-.brief .card__title {
-  font-size: var(--fs-base);
-}
-
-.brief .card__summary {
-  font-size: var(--fs-sm);
-}
-
-.opinion__editorial {
-  background: var(--bg-surface);
-  border-left: 4px solid var(--accent-karnaphuli);
-  border-radius: var(--radius-sm);
-}
-
-.opinion__title {
-  font-family: var(--font-display);
-  font-size: var(--fs-lg);
-  font-weight: 700;
-  line-height: var(--lh-tight);
-}
-
-.opinion__text {
-  font-size: var(--fs-sm);
-}
-
-.desk-index__link {
-  color: var(--ink-primary);
-  font-family: var(--font-display);
-  font-size: var(--fs-lg);
-  font-weight: 700;
-  line-height: var(--lh-tight);
-  text-decoration: none;
-}
-
-.desk-index__link:hover {
-  color: var(--accent-terracotta-dark);
-  text-decoration: underline;
-}
-
-.desk-index__desc {
-  color: var(--ink-muted);
-  font-size: var(--fs-sm);
-}
-
-
-/* =====================================================================
-   ৯. desks.html-এর ভিজ্যুয়াল ও কার্ড ডিজাইন
-   ===================================================================== */
-.desk-tabs__label {
-  background: var(--bg-paper);
-  border: var(--rule-thin);
-  color: var(--ink-primary);
-  cursor: pointer;
-  font-size: var(--fs-sm);
-  line-height: var(--lh-tight);
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.desk-tabs__label:hover {
-  background: var(--bg-surface);
-}
-
-#filter-all:checked ~ .desk-tabs label[for="filter-all"],
-#filter-people:checked ~ .desk-tabs label[for="filter-people"],
-#filter-market:checked ~ .desk-tabs label[for="filter-market"],
-#filter-sports:checked ~ .desk-tabs label[for="filter-sports"],
-#filter-culture:checked ~ .desk-tabs label[for="filter-culture"] {
-  background: var(--ink-primary);
-  border-color: var(--ink-primary);
-  color: var(--bg-paper);
-}
-
-#filter-all:focus-visible ~ .desk-tabs label[for="filter-all"],
-#filter-people:focus-visible ~ .desk-tabs label[for="filter-people"],
-#filter-market:focus-visible ~ .desk-tabs label[for="filter-market"],
-#filter-sports:focus-visible ~ .desk-tabs label[for="filter-sports"],
-#filter-culture:focus-visible ~ .desk-tabs label[for="filter-culture"] {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: var(--space-1);
-}
-
-.card {
-  border: var(--rule-thin);
-}
-
-.card--text {
-  background: var(--bg-surface);
-}
-
-.card__desk {
-  color: var(--accent-terracotta);
-  font-size: var(--fs-xs);
-}
-
-.card__title {
-  font-family: var(--font-display);
-  font-size: var(--fs-md);
-  font-weight: 700;
-  line-height: var(--lh-tight);
-}
-
-.card--horizontal .card__title {
-  font-size: var(--fs-lg);
-}
-
-.card__link {
-  color: var(--ink-primary);
-  text-decoration: none;
-}
-
-.card__link:hover {
-  color: var(--accent-terracotta-dark);
-  text-decoration: underline;
-}
-
-.card__summary {
-  font-size: var(--fs-base);
-}
-
-.card__meta {
-  border-top: var(--rule-soft-line);
-  color: var(--ink-muted);
-  font-size: var(--fs-xs);
-}
-
-
-/* =====================================================================
-   ১০. story.html-এর টাইপোগ্রাফি (Drop Cap, Table, Pullquote)
-   ===================================================================== */
+/* ---------- ৭. প্রবন্ধের শিরোভাগ ----------
+   মোবাইলে শিরোনাম --fs-xl, ৯০১px থেকে --fs-2xl (শুধু typography-র media)। */
 .story__header {
   border-bottom: var(--rule-thin);
   padding-bottom: var(--space-5);
@@ -432,12 +186,6 @@ a:hover {
   text-wrap: balance;
 }
 
-@media (min-width: 901px) {
-  .story__title {
-    font-size: var(--fs-2xl);
-  }
-}
-
 .story__dek {
   color: var(--ink-muted);
   font-size: var(--fs-md);
@@ -454,6 +202,14 @@ a:hover {
   font-weight: 500;
 }
 
+@media (min-width: 901px) {
+  .story__title {
+    font-size: var(--fs-2xl);
+  }
+}
+
+
+/* ---------- ৮. সম্পাদকীয় নোট ---------- */
 .story__note {
   background: var(--accent-karnaphuli-soft);
   border-left: 4px solid var(--accent-karnaphuli);
@@ -461,11 +217,18 @@ a:hover {
   font-size: var(--fs-sm);
 }
 
+
+/* ---------- ৯. প্রবন্ধের মূল লেখা ---------- */
 .story__body {
   line-height: var(--lh-body);
 }
 
-/* ড্রপ ক্যাপ (Drop Cap) */
+/* ড্রপ ক্যাপ: প্রথম অনুচ্ছেদের প্রথম অক্ষর।
+   সতর্কতা (বাংলা): ::first-letter ব্রাউজারভেদে ভিন্নভাবে কাজ করে।
+   - প্রথম অক্ষরে স্বরচিহ্ন (ি, ী, ে) বা যুক্তাক্ষর থাকলে কিছু ব্রাউজার চিহ্নটি
+     বড় অক্ষর থেকে আলাদা করে ফেলতে পারে। এখানে প্রথম শব্দ "শীতের", তাই "শী" ভাঙছে কি না দেখুন।
+   - line-height ১ রাখা হয়েছে, কারণ বেশি হলে মাত্রা ওপরের লাইনে কেটে যায়।
+   - ভাঙলে সবচেয়ে নিরাপদ সমাধান: প্রথম বাক্যের শুরু এমন অক্ষর দিয়ে করা, যেটি যুক্তাক্ষর বা স্বরচিহ্নহীন। */
 .story__body > p:first-of-type::first-letter {
   color: var(--accent-terracotta);
   float: left;
@@ -486,6 +249,8 @@ a:hover {
   padding-top: var(--space-4);
 }
 
+
+/* ---------- ১০. Pullquote ---------- */
 .pullquote {
   background: var(--bg-surface);
   border-left: 4px solid var(--accent-terracotta);
@@ -500,19 +265,28 @@ a:hover {
   line-height: var(--lh-body);
 }
 
+
+/* ---------- ১১. ছবি ----------
+   ছাপা কাগজে আঁটা ছবির মতো: চারপাশে রেখা ও কাগজের ফাঁক। */
 .figure__frame {
   background: var(--bg-surface);
   border: var(--rule-thin);
   padding: var(--space-2);
 }
 
-.figure__caption,
+.figure__caption {
+  color: var(--ink-muted);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-body);
+}
+
 .figure__credit {
   color: var(--ink-muted);
   font-size: var(--fs-xs);
 }
 
-/* ডাটা টেবিল স্টাইল */
+
+/* ---------- ১২. ডাটা সারণি ---------- */
 .data-table {
   font-size: var(--fs-sm);
 }
@@ -525,6 +299,7 @@ a:hover {
   text-align: left;
 }
 
+/* "নমুনা তথ্য" ব্যাজ: কাগজ রঙের লেখা, টেরাকোটা ব্যাকগ্রাউন্ড */
 .data-table__flag {
   background: var(--accent-terracotta);
   border-radius: var(--radius-sm);
@@ -543,7 +318,8 @@ a:hover {
   border-top: var(--rule-thin);
 }
 
-.data-table__th:not(.data-table__th--num) {
+/* structure-এর text-align: right (সংখ্যার কলাম) যেন না কাটে, তাই :not() */
+.data-table_th:not(.data-table_th--num) {
   text-align: left;
 }
 
@@ -551,7 +327,7 @@ a:hover {
   font-weight: 400;
 }
 
-.data-table__body .data-table__row {
+.data-table_body .data-table_row {
   border-bottom: var(--rule-soft-line);
 }
 
@@ -561,7 +337,7 @@ a:hover {
   font-weight: 700;
 }
 
-.data-table__foot .data-table__th--row {
+.data-table_foot .data-table_th--row {
   font-weight: 700;
 }
 
@@ -570,7 +346,8 @@ a:hover {
   font-size: var(--fs-xs);
 }
 
-/* সাইডবার রেলের স্টাইল */
+
+/* ---------- ১৩. পাশের রেল ---------- */
 .rail__heading {
   border-bottom: var(--rule-thin);
   color: var(--ink-muted);
@@ -590,7 +367,10 @@ a:hover {
   text-align: right;
 }
 
-.meta-list__row,
+.meta-list__row {
+  border-bottom: var(--rule-soft-line);
+}
+
 .toc__item {
   border-bottom: var(--rule-soft-line);
 }
@@ -613,6 +393,8 @@ a:hover {
   font-size: var(--fs-sm);
 }
 
+
+/* ---------- ১৪. প্রবন্ধের শেষ অংশ ---------- */
 .story__footer {
   border-top: var(--rule-thin);
   color: var(--ink-muted);
@@ -620,241 +402,7 @@ a:hover {
 }
 
 
-/* =====================================================================
-   ১১. newsroom.html-এর ভিজ্যুয়াল (Staff, Form Feedback, Modal)
-   ===================================================================== */
-.staff__initial {
-  background: var(--ink-primary);
-  color: var(--bg-paper);
-  font-family: var(--font-display);
-  font-size: var(--fs-xl);
-  font-weight: 700;
-  line-height: 1;
-}
-
-.staff__name {
-  font-family: var(--font-display);
-  font-size: var(--fs-md);
-  font-weight: 700;
-  line-height: var(--lh-tight);
-}
-
-.staff__position {
-  color: var(--ink-muted);
-  font-size: var(--fs-sm);
-}
-
-.staff__duty {
-  font-size: var(--fs-sm);
-}
-
-.role-badge {
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  line-height: var(--lh-tight);
-  padding: var(--space-1) var(--space-2);
-  white-space: nowrap;
-}
-
-.role-badge--editor {
-  background: var(--accent-terracotta);
-  color: var(--bg-paper);
-}
-
-.role-badge--news {
-  background: var(--accent-karnaphuli);
-  color: var(--bg-paper);
-}
-
-.role-badge--visual {
-  background: var(--ink-primary);
-  color: var(--bg-paper);
-}
-
-.role-badge--data {
-  background: var(--bg-surface);
-  border-color: var(--rule-color);
-  color: var(--ink-primary);
-}
-
-.ethics__term {
-  font-family: var(--font-display);
-  font-size: var(--fs-md);
-  font-weight: 700;
-  line-height: var(--lh-tight);
-}
-
-.ethics__desc {
-  color: var(--ink-muted);
-}
-
-.tip {
-  border: var(--rule-thin);
-  border-top: var(--rule-strong);
-}
-
-.tip__title {
-  font-family: var(--font-display);
-  font-size: var(--fs-lg);
-  font-weight: 700;
-  line-height: var(--lh-tight);
-}
-
-.tip__intro {
-  color: var(--ink-muted);
-  font-size: var(--fs-sm);
-}
-
-.field__label {
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  transition: color 0.3s ease;
-}
-
-.field__input {
-  background: var(--bg-paper);
-  border: var(--rule-thin);
-  border-radius: var(--radius-sm);
-  color: var(--ink-primary);
-  font-family: var(--font-body);
-  font-size: var(--fs-base);
-  line-height: var(--lh-body);
-  transition: border-color 0.3s ease, background-color 0.3s ease;
-}
-
-.field__hint {
-  color: var(--ink-muted);
-  font-size: var(--fs-xs);
-}
-
-.field__error {
-  color: var(--accent-terracotta-dark);
-  display: none;
-  font-size: var(--fs-xs);
-}
-
-.field__check {
-  accent-color: var(--accent-karnaphuli);
-}
-
-/* :focus-within হাইলাইট */
-.field:focus-within .field__label {
-  color: var(--accent-karnaphuli);
-}
-
-.field:focus-within .field__input {
-  background: var(--bg-surface);
-  border-color: var(--accent-karnaphuli);
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 0;
-}
-
-/* ফর্ম স্টেট ভ্যালিডেশন (:valid, :invalid) */
-input.field__input:not(:placeholder-shown):valid,
-textarea.field__input:not(:placeholder-shown):valid,
-select.field__input:valid {
-  border-color: var(--accent-karnaphuli);
-}
-
-input.field__input:not(:placeholder-shown):invalid,
-textarea.field__input:not(:placeholder-shown):invalid {
-  border-color: var(--accent-terracotta);
-}
-
-input.field__input:not(:placeholder-shown):invalid ~ .field__error,
-textarea.field__input:not(:placeholder-shown):invalid ~ .field__error {
-  display: block;
-}
-
-select.field__input:user-invalid {
-  border-color: var(--accent-terracotta);
-}
-
-select.field__input:user-invalid ~ .field__error {
-  display: block;
-}
-
-.field__check:checked ~ .field__label {
-  color: var(--accent-karnaphuli);
-}
-
-.field__check:user-invalid ~ .field__label {
-  color: var(--accent-terracotta-dark);
-}
-
-.field__check:user-invalid ~ .field__error {
-  display: block;
-}
-
-/* সাবমিট বাটন (সরাসরি লিঙ্ক-স্টাইল বাটন যা #thanks এ নিয়ে যায়) */
-.tip-form__submit {
-  display: inline-block;
-  align-self: flex-start;
-  background: var(--ink-primary);
-  border: 1px solid var(--ink-primary);
-  border-radius: var(--radius-sm);
-  color: var(--bg-paper);
-  cursor: pointer;
-  font-family: var(--font-body);
-  font-size: var(--fs-base);
-  font-weight: 500;
-  padding: var(--space-3) var(--space-5);
-  text-decoration: none;
-  text-align: center;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.tip-form__submit:hover {
-  background: var(--accent-karnaphuli);
-  border-color: var(--accent-karnaphuli);
-  color: var(--bg-paper);
-  text-decoration: none;
-}
-
-.tip-form__note {
-  color: var(--ink-muted);
-  font-size: var(--fs-xs);
-}
-
-/* মডাল লুক */
-.modal__backdrop {
-  background: var(--overlay-ink);
-}
-
-.modal__box {
-  background: var(--bg-paper);
-  border-top: var(--rule-strong);
-  box-shadow: var(--shadow-lift);
-}
-
-.modal__title {
-  font-family: var(--font-display);
-  font-size: var(--fs-xl);
-  font-weight: 700;
-  line-height: var(--lh-tight);
-}
-
-.modal__close {
-  border: var(--rule-thin);
-  border-radius: var(--radius-sm);
-  color: var(--ink-primary);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.modal__close:hover {
-  background: var(--bg-surface);
-  color: var(--ink-primary);
-  text-decoration: none;
-}
-
-
-/* =====================================================================
-   ১২. ফুটার, এক্সেসিবিলিটি ও Reduced Motion
-   ===================================================================== */
+/* ---------- ১৫. ফুটার ---------- */
 .site-footer {
   background: var(--bg-deep);
   border-top: var(--rule-strong);
@@ -895,7 +443,9 @@ select.field__input:user-invalid ~ .field__error {
   font-size: var(--fs-xs);
 }
 
-/* অ্যাক্সেসিবল কিবোর্ড ফোকাস আউটলাইন */
+
+/* ---------- ১৬. কিবোর্ড ফোকাস ----------
+   সব লিংক ও ফর্মের উপাদানে দৃশ্যমান আউটলাইন। */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -907,7 +457,10 @@ summary:focus-visible,
   outline-offset: var(--space-1);
 }
 
-/* Reduced Motion সাপোর্ট */
+
+/* ---------- ১৭. Reduced motion ----------
+   যাঁরা অ্যানিমেশন কমাতে চান, তাঁদের জন্য সব ট্রানজিশন ও অ্যানিমেশন বন্ধ।
+   * এর specificity কম, তাই !important লাগছে। এটাই এই ফাইলের একমাত্র !important। */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -915,7 +468,220 @@ summary:focus-visible,
     animation: none !important;
     transition: none !important;
   }
+}
 
+
+/* =====================================================================
+   পরের পেজের জন্য জায়গা (index.html, desks.html, newsroom.html)
+   এই অংশগুলো ওই পেজ বানানোর সময় যোগ হবে। এখনই কিছু লেখা হয়নি।
+
+   index.html:    .ticker (@keyframes, :hover { animation-play-state: paused }),
+                  .lead-grid, .digest, .opinion-column, .edition-bar
+   desks.html:    .desk-filter (radio :checked ~ .card), .card--horizontal,
+                  .card--vertical, .card__meta, .tab-label
+   newsroom.html: .staff-card, .role-badge (চারটি ব্যাজের রং),
+                  .tip-form, .field:focus-within, input:valid / input:invalid,
+                  .modal:target, .modal__close
+   ===================================================================== */
+
+
+/* =====================================================================
+   ▼▼▼ desks.html-এর জন্য নতুন অংশ (রং, ফন্ট, রেখা) ▼▼▼
+   আগের কোনো নিয়ম বদলানো হয়নি। এই অংশ ফাইলের একদম শেষে।
+   ===================================================================== */
+
+
+/* ---------- desks ১. পেজ শিরোভাগ ---------- */
+.page-header {
+  border-bottom: var(--rule-strong);
+}
+
+.page-header__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.page-header__intro {
+  color: var(--ink-muted);
+  font-size: var(--fs-md);
+}
+
+@media (min-width: 901px) {
+  .page-header__title {
+    font-size: var(--fs-2xl);
+  }
+}
+
+
+/* ---------- desks ২. ট্যাব ----------
+   hairline বর্ডারের ফলকের মতো। সক্রিয় ট্যাব কালির রঙে ভরা, কাগজ রঙের লেখা।
+   বাংলা অক্ষর বাঁচাতে মনোস্পেসের পরে --font-body যোগ করা হয়েছে। */
+.desk-tabs__label {
+  background: var(--bg-paper);
+  border: var(--rule-thin);
+  color: var(--ink-primary);
+  cursor: pointer;
+  font-family: var(--font-mono), var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-tight);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.desk-tabs__label:hover {
+  background: var(--bg-surface);
+}
+
+/* সক্রিয় ট্যাব: কোন radio টিক পেয়েছে তা দিয়ে label চেনা যায় */
+#filter-all:checked ~ .desk-tabs label[for="filter-all"],
+#filter-people:checked ~ .desk-tabs label[for="filter-people"],
+#filter-market:checked ~ .desk-tabs label[for="filter-market"],
+#filter-sports:checked ~ .desk-tabs label[for="filter-sports"],
+#filter-culture:checked ~ .desk-tabs label[for="filter-culture"] {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--bg-paper);
+}
+
+/* কিবোর্ড ফোকাস: radio লুকানো, তাই আউটলাইন যায় সংশ্লিষ্ট label-এ */
+#filter-all:focus-visible ~ .desk-tabs label[for="filter-all"],
+#filter-people:focus-visible ~ .desk-tabs label[for="filter-people"],
+#filter-market:focus-visible ~ .desk-tabs label[for="filter-market"],
+#filter-sports:focus-visible ~ .desk-tabs label[for="filter-sports"],
+#filter-culture:focus-visible ~ .desk-tabs label[for="filter-culture"] {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: var(--space-1);
+}
+
+
+/* ---------- desks ৩. কার্ড ----------
+   প্রতিটি বিভাগের আলাদা রং নেই, সব কার্ডে একই hairline বর্ডার।
+   ছবিহীন কার্ড (.card--text) পায় হালকা মাটির পটভূমি, তাই ফাঁকা দেখায় না। */
+.card {
+  border: var(--rule-thin);
+}
+
+.card--text {
+  background: var(--bg-surface);
+}
+
+.card__desk,
+.card__meta {
+  font-family: var(--font-mono), var(--font-body);
+}
+
+.card__desk {
+  color: var(--accent-terracotta);
+  font-size: var(--fs-xs);
+}
+
+.card__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+/* অনুভূমিক কার্ড চওড়া, তাই শিরোনাম একটু বড় */
+.card--horizontal .card__title {
+  font-size: var(--fs-lg);
+}
+
+.card__link {
+  color: var(--ink-primary);
+  text-decoration: none;
+}
+
+.card__link:hover {
+  color: var(--accent-terracotta-dark);
+  text-decoration: underline;
+}
+
+.card__summary {
+  font-size: var(--fs-base);
+}
+
+.card__meta {
+  border-top: var(--rule-soft-line);
+  color: var(--ink-muted);
+  font-size: var(--fs-xs);
+}
+
+
+/* =====================================================================
+   ▼▼▼ index.html-এর জন্য নতুন অংশ (রং, ফন্ট, রেখা, ticker অ্যানিমেশন) ▼▼▼
+   আগের কোনো নিয়ম বদলানো হয়নি। এই অংশ ফাইলের একদম শেষে।
+   ===================================================================== */
+
+
+/* ---------- index ১. Ticker ----------
+   গতি: ট্র্যাক এক তালিকার প্রস্থ (-৫০%) সরে ৪৫ সেকেন্ডে।
+   চারটি শিরোনামের তালিকা প্রায় ১৪০০–১৫০০px চওড়া, তাই গতি প্রায় ৩০–৩৫px/সেকেন্ড।
+   এতে বাংলা লেখা চলন্ত অবস্থায় পড়া যায়, আবার খুব ধীরও লাগে না।
+   দিক: ডান থেকে বাম। বাংলা বাম থেকে ডানে পড়া হয়, তাই নতুন লেখা ডান প্রান্ত থেকে ঢুকে
+   চোখের সামনে পড়ার ক্রমে সরে যায়। প্রচলিত খবরের ticker-ও একই দিকে চলে। */
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker {
+  background: var(--ink-primary);
+  color: var(--bg-paper);
+}
+
+.ticker__label {
+  background: var(--accent-terracotta);
+  color: var(--bg-paper);
+  font-family: var(--font-mono), var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+}
+
+.ticker__track {
+  animation: ticker-scroll 45s linear infinite;
+}
+
+/* মাউস রাখলে বা কিবোর্ডে ফোকাস পেলে চলা থামে */
+.ticker:hover .ticker__track,
+.ticker:focus-within .ticker__track {
+  animation-play-state: paused;
+}
+
+.ticker__item {
+  font-size: var(--fs-sm);
+}
+
+/* প্রতিটি শিরোনামের আগে টেরাকোটা বিন্দু */
+.ticker__item::before {
+  color: var(--accent-terracotta);
+  content: "•";
+  margin-right: var(--space-3);
+}
+
+.ticker__link {
+  color: var(--bg-paper);
+  text-decoration: none;
+}
+
+/* গাঢ় পটভূমিতে সাধারণ hover ও ফোকাস রং কম দেখা যায়, তাই কাগজ রঙে */
+.ticker__link:hover {
+  color: var(--bg-paper);
+  text-decoration: underline;
+}
+
+.ticker__link:focus-visible {
+  outline-color: var(--bg-paper);
+}
+
+/* Reduced motion: চলা বন্ধ, কপি লুকানো, জানালা হাতে সরানো যাবে (scroll)।
+   সাধারণ reduced-motion নিয়মটি animation বন্ধ করে, এখানে বাকি ব্যবস্থা। */
+@media (prefers-reduced-motion: reduce) {
   .ticker__list--copy {
     display: none;
   }
@@ -923,4 +689,400 @@ summary:focus-visible,
   .ticker__viewport {
     overflow-x: auto;
   }
+}
+
+
+/* ---------- index ২. লিড ---------- */
+.lead__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+@media (min-width: 901px) {
+  .lead__title {
+    font-size: var(--fs-2xl);
+  }
+}
+
+.lead__link {
+  color: var(--ink-primary);
+  text-decoration: none;
+}
+
+.lead__link:hover {
+  color: var(--accent-terracotta-dark);
+  text-decoration: underline;
+}
+
+.lead__dek {
+  color: var(--ink-muted);
+  font-size: var(--fs-md);
+}
+
+.lead__more {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+
+/* ---------- index ৩. সংক্ষিপ্ত খবর ----------
+   সরু কলামে শিরোনাম ও টিজার ছোট। .card_desk, .cardtitle, .card_meta আগের নিয়ম থেকেই আসছে। */
+.brief .card__title {
+  font-size: var(--fs-base);
+}
+
+.brief .card__summary {
+  font-size: var(--fs-sm);
+}
+
+
+/* ---------- index ৪. সম্পাদকীয় ---------- */
+.opinion__editorial {
+  background: var(--bg-surface);
+  border-left: 4px solid var(--accent-karnaphuli);
+  border-radius: var(--radius-sm);
+}
+
+.opinion__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.opinion__text {
+  font-size: var(--fs-sm);
+}
+
+
+/* ---------- index ৫. বিভাগ-সূচি ---------- */
+.desk-index__link {
+  color: var(--ink-primary);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  text-decoration: none;
+}
+
+.desk-index__link:hover {
+  color: var(--accent-terracotta-dark);
+  text-decoration: underline;
+}
+
+.desk-index__desc {
+  color: var(--ink-muted);
+  font-size: var(--fs-sm);
+}
+
+
+/* =====================================================================
+   ▼▼▼ newsroom.html-এর জন্য নতুন অংশ (রং, ফন্ট, ফর্মের অবস্থা, মডাল) ▼▼▼
+   আগের কোনো নিয়ম বদলানো হয়নি। এই অংশ ফাইলের একদম শেষে।
+   ===================================================================== */
+
+
+/* ---------- newsroom ১. সম্পাদকীয় পর্ষদ ---------- */
+.staff__initial {
+  background: var(--ink-primary);
+  color: var(--bg-paper);
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.staff__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.staff__position {
+  color: var(--ink-muted);
+  font-size: var(--fs-sm);
+}
+
+.staff__duty {
+  font-size: var(--fs-sm);
+}
+
+
+/* ---------- newsroom ২. Role badge ----------
+   চারটি আলাদা চেহারা, শুধু টোকেন রং দিয়ে:
+   editor = টেরাকোটা, news = কর্ণফুলী, visual = কালি, data = সারফেস + hairline।
+   মনোস্পেসে বাংলা নেই, কিন্তু badge-এর লেখা ইংরেজি, তাই শুধু --font-mono। */
+.role-badge {
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+  padding: var(--space-1) var(--space-2);
+  white-space: nowrap;
+}
+
+.role-badge--editor {
+  background: var(--accent-terracotta);
+  color: var(--bg-paper);
+}
+
+.role-badge--news {
+  background: var(--accent-karnaphuli);
+  color: var(--bg-paper);
+}
+
+.role-badge--visual {
+  background: var(--ink-primary);
+  color: var(--bg-paper);
+}
+
+.role-badge--data {
+  background: var(--bg-surface);
+  border-color: var(--rule-color);
+  color: var(--ink-primary);
+}
+
+
+/* ---------- newsroom ৩. নীতিমালা ---------- */
+.ethics__term {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.ethics__desc {
+  color: var(--ink-muted);
+}
+
+
+/* ---------- newsroom ৪. ফর্মের বাক্স ---------- */
+.tip {
+  border: var(--rule-thin);
+  border-top: var(--rule-strong);
+}
+
+.tip__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.tip__intro {
+  color: var(--ink-muted);
+  font-size: var(--fs-sm);
+}
+
+
+/* ---------- newsroom ৫. ফিল্ডের সাধারণ চেহারা ----------
+   ইনপুটের পটভূমি --bg-paper, কারণ ডিফল্ট সাদা (#FFFFFF) নিষিদ্ধ। */
+.field__label {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.field__req {
+  color: var(--ink-muted);
+  font-family: var(--font-mono), var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+}
+
+.field__input {
+  background: var(--bg-paper);
+  border: var(--rule-thin);
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.field__hint {
+  color: var(--ink-muted);
+  font-size: var(--fs-xs);
+}
+
+/* error ডিফল্টে লুকানো, নিচের ভ্যালিডেশন নিয়মে দেখা যায় */
+.field__error {
+  color: var(--accent-terracotta-dark);
+  display: none;
+  font-size: var(--fs-xs);
+}
+
+.field__check {
+  accent-color: var(--accent-karnaphuli);
+}
+
+
+/* ---------- newsroom ৬. :focus-within ----------
+   :focus শুধু input-কে ধরে, wrapper-কে নয়। :focus-within পুরো .field-কে ধরে,
+   তাই label-ও রং বদলাতে পারে। */
+.field:focus-within .field__label {
+  color: var(--accent-karnaphuli);
+}
+
+.field:focus-within .field__input {
+  background: var(--bg-surface);
+  border-color: var(--accent-karnaphuli);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 0;
+}
+
+
+/* ---------- newsroom ৭. ভ্যালিডেশনের চেহারা ----------
+   :not(:placeholder-shown) মানে "ব্যবহারকারী কিছু লিখেছে"। এটি না দিলে পেজ খোলার সঙ্গে
+   সঙ্গে সব ঘর লাল দেখাত, কারণ required ঘর খালি থাকলে :invalid।
+   placeholder=" " (একটি স্পেস) থাকায় খালি ঘরে :placeholder-shown সত্য।
+   এই নিয়ম input ও textarea-র জন্য। select-এ placeholder নেই, তাই আলাদা। */
+input.field__input:not(:placeholder-shown):valid,
+textarea.field__input:not(:placeholder-shown):valid,
+select.field__input:valid {
+  border-color: var(--accent-karnaphuli);
+}
+
+input.field__input:not(:placeholder-shown):invalid,
+textarea.field__input:not(:placeholder-shown):invalid {
+  border-color: var(--accent-terracotta);
+}
+
+input.field_input:not(:placeholder-shown):invalid ~ .field_error,
+textarea.field_input:not(:placeholder-shown):invalid ~ .field_error {
+  display: block;
+}
+
+/* select ও checkbox: :user-invalid ব্যবহারকারী নাড়াচাড়া করার পরই মেলে।
+   নতুন ব্রাউজারে কাজ করে। আলাদা নিয়মে রাখা হয়েছে, কারণ পুরনো ব্রাউজার না চিনলে
+   একই তালিকার অন্য নিয়মগুলোও বাতিল হয়ে যেত। */
+select.field__input:user-invalid {
+  border-color: var(--accent-terracotta);
+}
+
+select.field_input:user-invalid ~ .field_error {
+  display: block;
+}
+
+/* সম্মতি checkbox: টিক দিলে label গাঢ়, না দিয়ে ছেড়ে গেলে টেরাকোটা ও error */
+.field_check:checked ~ .field_label {
+  color: var(--accent-karnaphuli);
+}
+
+.field_check:user-invalid ~ .field_label {
+  color: var(--accent-terracotta-dark);
+}
+
+.field_check:user-invalid ~ .field_error {
+  display: block;
+}
+
+
+/* ---------- newsroom ৮. জমা দেওয়ার বোতাম ----------
+   hover-এ রং ধীরে বদলায়, কোনো উঠে আসা ভাব নেই। */
+.tip-form__submit {
+  background: var(--ink-primary);
+  border: 1px solid var(--ink-primary);
+  border-radius: var(--radius-sm);
+  color: var(--bg-paper);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  font-weight: 500;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.tip-form__submit:hover {
+  background: var(--accent-karnaphuli);
+  border-color: var(--accent-karnaphuli);
+}
+
+.tip-form__note {
+  color: var(--ink-muted);
+  font-size: var(--fs-xs);
+}
+
+
+/* ---------- newsroom ৯. মডাল ---------- */
+.modal__backdrop {
+  background: var(--overlay-ink);
+}
+
+.modal__box {
+  background: var(--bg-paper);
+  border-top: var(--rule-strong);
+  box-shadow: var(--shadow-lift);
+}
+
+.modal__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.modal__close {
+  border: var(--rule-thin);
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.modal__close:hover {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  text-decoration: none;
+}
+
+
+/* ---------- মাস্টহেড: রোববার (উপরে) ও ডোমেইন (নিচে) ---------- */
+.masthead__day {
+  color: var(--accent-terracotta);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  margin-bottom: var(--space-1);
+}
+
+.masthead__domain {
+  color: var(--ink-muted);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  margin-top: var(--space-1);
+}
+
+
+/* ---------- লেখার কলাম: justify (সব পেজ) ---------- */
+.story__body p,
+.story__dek,
+.lead__dek,
+.card__summary,
+.brief .card__summary,
+.opinion__text,
+.ethics__desc,
+.staff__duty,
+.page-header__intro,
+.tip__intro,
+.desk-index__desc,
+.pullquote__text {
+  text-align: justify;
+  hyphens: none;
+  word-spacing: 0.02em;
+}
+
+/* ---------- মূল অংশের সব অনুচ্ছেদ: justify ---------- */
+main p {
+  text-align: justify;
+  hyphens: none;
+}
+
+/* ---------- প্রবন্ধের পূর্ণ অনুচ্ছেদ: মাঝারি আকার ---------- */
+.story__body p {
+  font-size: var(--fs-md);
 }

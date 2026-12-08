@@ -26,7 +26,6 @@ img {
 
 h1,
 h2,
-h3,
 p,
 dl,
 dd,
@@ -39,11 +38,7 @@ blockquote {
 .toc__list,
 .fact-list,
 .related-list,
-.site-footer__list,
-.ticker__list,
-.desk-index__list,
-.staff__list,
-.ethics__list {
+.site-footer__list {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -66,7 +61,9 @@ blockquote {
 }
 
 
-/* ---------- ৩. কমন মাস্টহেড (সব পেজের জন্য) ---------- */
+/* ---------- ৩. মাস্টহেড ----------
+   ওপরে edition মেটাডেটা (এক সারি), মাঝখানে লোগো, তারপর মেনু।
+   লোগোর আকার এখানে সেট হয়েছে কারণ মোবাইলে ৬০px বড় হয়ে লাইন ভাঙে। */
 .masthead {
   display: flex;
   flex-direction: column;
@@ -97,7 +94,9 @@ blockquote {
 }
 
 
-/* ---------- ৪. মোবাইল নেভিগেশন ড্রয়ার (Pure CSS) ---------- */
+/* ---------- ৪. মোবাইল ড্রয়ার (শুধু CSS) ----------
+   checkbox দৃশ্যত লুকানো, কিন্তু display:none নয়, তাই কিবোর্ডে ফোকাস পায়।
+   কাঠামো: .nav-toggle (checkbox) ~ .nav-toggle__label ~ .site-nav */
 .nav-toggle {
   position: absolute;
   opacity: 0;
@@ -113,6 +112,7 @@ blockquote {
   padding: var(--space-3) var(--space-4);
 }
 
+/* তিনটি দাগ: border-top দিয়ে আঁকা, মাপ ও রঙ টোকেন থেকে */
 .nav-toggle__bar {
   display: block;
   grid-column: 1;
@@ -125,6 +125,14 @@ blockquote {
   grid-row: 1 / span 3;
 }
 
+/* কিবোর্ড ফোকাসে label-এ দৃশ্যমান আউটলাইন */
+.nav-toggle:focus-visible + .nav-toggle__label {
+  outline: var(--rule-strong);
+  outline-color: var(--focus-ring);
+  outline-offset: var(--space-1);
+}
+
+/* মোবাইলে মেনু বন্ধ, checkbox টিক পেলে খোলে */
 .site-nav {
   display: none;
 }
@@ -139,7 +147,69 @@ blockquote {
 }
 
 
-/* ---------- ৫. ছবি ও ফিগারের কাঠামো (Aspect Ratio Lock) ---------- */
+/* ---------- ৫. মূল লেআউট (.story-layout) ----------
+   মোবাইল: এক কলাম, প্রবন্ধ আগে, রেল দুটো তার পরে (order দিয়ে)। */
+.story-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-row) var(--gap-col);
+  padding: var(--space-5) var(--space-4) var(--space-7);
+}
+
+.story {
+  order: 1;
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.rail {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+
+/* ---------- ৬. প্রবন্ধের ভেতরের ছন্দ (vertical rhythm) ---------- */
+.story__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.story__note {
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+}
+
+.story__body {
+  margin-top: var(--space-6);
+}
+
+.story__body > * + * {
+  margin-top: var(--space-4);
+}
+
+/* উপরের নিয়মের চেয়ে বেশি specificity, যাতে মার্জিন কাটাকাটি না হয় */
+.story__body > .story__subhead {
+  margin-top: var(--space-7);
+}
+
+.story__body > .pullquote,
+.story__body > .data-figure {
+  margin-block: var(--space-6);
+}
+
+.story__footer {
+  margin-top: var(--space-7);
+  padding-top: var(--space-4);
+}
+
+
+/* ---------- ৭. ছবির ফ্রেম (aspect-ratio lock) ----------
+   ফ্রেমের অনুপাত বাঁধা, ছবি ভেতরে cover হয়ে বসে। */
 .figure {
   margin-top: var(--space-5);
 }
@@ -147,14 +217,6 @@ blockquote {
 .figure__frame {
   aspect-ratio: var(--ratio-wide);
   overflow: hidden;
-}
-
-.figure__frame--square {
-  aspect-ratio: var(--ratio-square);
-}
-
-.figure__frame--tall {
-  aspect-ratio: var(--ratio-tall);
 }
 
 .figure__img {
@@ -171,14 +233,384 @@ blockquote {
 }
 
 
+/* ---------- ৮. ডাটা সারণি ----------
+   .data-figure স্ক্রল করে, সারণির নিজস্ব ন্যূনতম প্রস্থ থাকে,
+   ফলে ছোট পর্দায় পেজ নয়, শুধু সারণি অনুভূমিকভাবে সরে। */
+.data-figure {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  min-width: var(--measure);
+  border-collapse: collapse;
+}
+
+.data-table__th--num,
+.data-table__td--num {
+  text-align: right;
+}
+
+.data-table__th,
+.data-table__td {
+  padding: var(--space-2) var(--space-3);
+}
+
+.data-figure__caption {
+  padding-top: var(--space-2);
+}
+
+
+/* ---------- ৯. রেলের ভেতরের তালিকা ---------- */
+.meta-list__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+}
+
+.toc__item,
+.related-list__item {
+  padding-block: var(--space-2);
+}
+
+.fact-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.fact-list__item {
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ---------- ১০. ফুটার ----------
+   মোবাইলে এক কলাম, ট্যাবলেট থেকে তিন কলাম (নিচে @media-তে)। */
+.site-footer {
+  padding: var(--space-7) var(--space-4) var(--space-5);
+}
+
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.site-footer__legal {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+}
+
+
 /* =====================================================================
-   ৬. index.html-এর লেআউট (Hero Grid + Ticker + Digest)
+   ট্যাবলেট: ৬০১px থেকে
    ===================================================================== */
-.home {
+@media (min-width: 601px) {
+
+  .masthead__logo {
+    font-size: var(--fs-2xl);
+  }
+
+  /* রেল দুটো প্রবন্ধের নিচে পাশাপাশি দুই কলামে */
+  .story-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .story {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer__inner {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+
+/* =====================================================================
+   ডেস্কটপ: ৯০১px থেকে
+   ===================================================================== */
+@media (min-width: 901px) {
+
+  /* মাস্টহেড: লোগোর আকার পূর্ণ, মেনু সারিতে, hamburger লুকানো */
+  .masthead__logo {
+    font-size: var(--fs-3xl);
+  }
+
+  .nav-toggle__label {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+  }
+
+  .site-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2) var(--space-6);
+  }
+
+  /* তিন কলামের লেআউট: বাম রেল | প্রবন্ধ | ডান রেল */
+  .story-layout {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--sidebar-width);
+  }
+
+  .rail--left {
+    order: 0;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .story {
+    order: 0;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .rail--right {
+    order: 0;
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  /* sticky রেল: স্ক্রলের সময় আটকে থাকে। align-self: start না দিলে sticky কাজ করে না। */
+  .rail {
+    position: sticky;
+    top: var(--space-4);
+    align-self: start;
+    max-height: calc(100vh - 2 * var(--space-4));
+    overflow-y: auto;
+  }
+
+  /* offset pullquote: বাঁ দিকে কলামের ফাঁকে বেরিয়ে আসে, ডান দিকে ভেতরে ঢোকে */
+  .story__body > .pullquote {
+    margin-inline-start: calc(-1 * var(--gap-col));
+    margin-inline-end: var(--space-7);
+  }
+
+  .site-footer__inner {
+    column-gap: var(--gap-col);
+  }
+}
+
+
+/* =====================================================================
+   ওয়াইড: ১২০০px থেকে
+   সর্বোচ্চ প্রস্থ আটকে মাঝখানে রাখা।
+   ===================================================================== */
+@media (min-width: 1200px) {
+
+  .masthead,
+  .story-layout,
+  .site-footer__inner,
+  .site-footer__legal {
+    max-width: var(--container-max);
+    margin-inline: auto;
+  }
+}
+
+
+/* =====================================================================
+   03-editorial.css-এ যে ক্লাসগুলো স্টাইল হবে (রং, ফন্ট, রেখা, hover):
+
+   মাস্টহেড:   .masthead, .masthead__edition-item, .masthead__logo,
+              .masthead__tagline, .site-nav__link (+ --current)
+   মেনু:       .nav-toggle__label, .nav-toggle__bar, .nav-toggle__text,
+              .site-nav, .site-nav__list
+   প্রবন্ধ:      .story__kicker, .story__title, .story__dek, .story__byline,
+              .story__author, .story__place, .story__note, .story__body,
+              .story__body p:first-of-type::first-letter (drop cap),
+              .story__subhead, .story__footer, .story__footer-link
+   ছবি:         .figure__caption, .figure__credit
+   Pullquote:  .pullquote, .pullquote__text
+   সারণি:       .data-table, .data-table__caption, .data-table__flag,
+              .data-table__head, .data-table__th, .data-table__td,
+              .data-table__row, .data-table__foot, .data-figure__caption
+   রেল:         .rail__heading, .rail__block, .meta-list__term,
+              .meta-list__value, .meta-list__link, .toc__link,
+              .fact-list__figure, .fact-list__label, .related-list__link
+   ফুটার:       .site-footer, .site-footer__logo, .site-footer__text,
+              .site-footer__heading, .site-footer__link, .site-footer__legal
+   Skip link:  .skip-link (রং ও ব্যাকগ্রাউন্ড)
+   ===================================================================== */
+
+
+/* =====================================================================
+   ▼▼▼ desks.html-এর জন্য নতুন অংশ (শুধু লেআউট) ▼▼▼
+   আগের কোনো নিয়ম বদলানো হয়নি। এই অংশ ফাইলের একদম শেষে।
+   ===================================================================== */
+
+
+/* ---------- desks ১. পেজের ভেতরের মাপ ও শিরোভাগ ---------- */
+.desks {
   padding: var(--space-5) var(--space-4) var(--space-7);
 }
 
-/* ব্রেকিং নিউজ টিকার কাঠামো */
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-5);
+}
+
+
+/* ---------- desks ২. ফিল্টারের radio (দৃশ্যত লুকানো) ----------
+   display:none দিলে কিবোর্ডে তীরচিহ্ন (←→) কাজ করত না।
+   তাই opacity:0 ও absolute, যাতে ফোকাস পায় কিন্তু দেখা যায় না। */
+.desk-filter__radio {
+  position: absolute;
+  opacity: 0;
+}
+
+
+/* ---------- desks ৩. ট্যাব সারি ---------- */
+.desk-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.desk-tabs__label {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+}
+
+
+/* ---------- desks ৪. CSS-only ফিল্টার ----------
+   কাঠামো: input:checked ~ .desk-grid .card
+   "সব" ট্যাবের জন্য কোনো নিয়ম লাগে না, কারণ সব কার্ড ডিফল্টে দেখা যায়।
+   id-র specificity বেশি, তাই .card { display: flex } কে হারিয়ে দেয়। */
+#filter-people:checked ~ .desk-grid .card:not(.card--people),
+#filter-market:checked ~ .desk-grid .card:not(.card--market),
+#filter-sports:checked ~ .desk-grid .card:not(.card--sports),
+#filter-culture:checked ~ .desk-grid .card:not(.card--culture) {
+  display: none;
+}
+
+
+/* ---------- desks ৫. কার্ডের grid (মোবাইল: এক কলাম) ----------
+   grid-auto-flow: dense ফাঁক ভরাট করে। */
+.desk-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: dense;
+  gap: var(--gap-row) var(--gap-col);
+}
+
+
+/* ---------- desks ৬. কার্ড ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+/* .figure-এর margin-top (story-র জন্য) কার্ডের ভেতরে লাগবে না */
+.card__figure {
+  margin-top: 0;
+}
+
+.card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* dateline সবসময় কার্ডের তলায় */
+.card__meta {
+  margin-top: auto;
+  padding-top: var(--space-3);
+}
+
+
+/* ---------- desks ৭. ছবির অনুপাতের নতুন মডিফায়ার ----------
+   .figure__frame-এর পরে লেখা, তাই একই specificity-তে এরাই জেতে। */
+.figure__frame--square {
+  aspect-ratio: var(--ratio-square);
+}
+
+.figure__frame--tall {
+  aspect-ratio: var(--ratio-tall);
+}
+
+
+/* =====================================================================
+   desks: ট্যাবলেট ৬০১px থেকে
+   ===================================================================== */
+@media (min-width: 601px) {
+
+  .desk-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* অনুভূমিক কার্ড পুরো সারি জুড়ে, ছবি বামে ও লেখা ডানে */
+  .card--horizontal {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+
+  .card--horizontal .card__figure {
+    flex: 2 1 0;
+    min-width: 0;
+  }
+
+  .card--horizontal .card__body {
+    flex: 3 1 0;
+    min-width: 0;
+  }
+}
+
+
+/* =====================================================================
+   desks: ডেস্কটপ ৯০১px থেকে
+   তিন কলাম। অনুভূমিক কার্ড দুই কলাম, উল্লম্ব এক কলাম।
+   ফলে প্রতিটি বিভাগের দুটি কার্ড মিলে ঠিক এক সারি (২ + ১) ভরে।
+   ===================================================================== */
+@media (min-width: 901px) {
+
+  .desk-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .card--horizontal {
+    grid-column: span 2;
+  }
+
+  .card--vertical {
+    grid-column: span 1;
+  }
+}
+
+
+/* ওয়াইড ১২০০px থেকে: পেজ কন্টেইনারে আটকে মাঝখানে */
+@media (min-width: 1200px) {
+
+  .desks {
+    max-width: var(--container-max);
+    margin-inline: auto;
+  }
+}
+
+
+/* =====================================================================
+   ▼▼▼ index.html-এর জন্য নতুন অংশ (শুধু লেআউট) ▼▼▼
+   আগের কোনো নিয়ম বদলানো হয়নি। এই অংশ ফাইলের একদম শেষে।
+   ===================================================================== */
+
+
+/* ---------- index ১. Ticker-এর কাঠামো ----------
+   বাঁয়ে স্থির লেবেল, ডানে কাটা-ছাঁটা (overflow: hidden) জানালা।
+   জানালার ভেতরে ট্র্যাক, ট্র্যাকের ভেতরে একই তালিকা দুইবার।
+   অ্যানিমেশন নিজে 03-editorial.css-এ। */
 .ticker {
   display: flex;
   align-items: stretch;
@@ -205,19 +637,31 @@ blockquote {
   width: max-content;
 }
 
+/* প্রতিটি তালিকার ডান প্রান্তে একই ফাঁক (gap-এর সমান), তাই -৫০% সরলে লুপ নিখুঁত।
+   min-width: 100vw রাখা হয়েছে যাতে চওড়া পর্দায় লুপের শেষে ফাঁকা জায়গা না দেখা যায়। */
 .ticker__list {
   display: flex;
   flex: none;
   gap: var(--space-6);
   min-width: 100vw;
+  margin: 0;
   padding: 0 var(--space-6) 0 0;
+  list-style: none;
 }
 
 .ticker__item {
   white-space: nowrap;
 }
 
-/* হিরো গ্রিড (মোবাইল: এক কলাম) */
+
+/* ---------- index ২. মূল অংশের মাপ ---------- */
+.home {
+  padding: var(--space-5) var(--space-4) var(--space-7);
+}
+
+
+/* ---------- index ৩. হিরো গ্রিড (মোবাইল: এক কলাম) ----------
+   DOM-এর ক্রম: বাম, লিড, ডান। মোবাইলে order দিয়ে লিড আগে আনা হয়েছে। */
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -226,35 +670,45 @@ blockquote {
 
 .lead {
   order: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
 }
 
 .latest {
   order: 2;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
 }
 
 .opinion {
   order: 3;
+}
+
+.lead,
+.lead__body,
+.latest,
+.opinion {
   display: flex;
   flex-direction: column;
+}
+
+.lead {
   gap: var(--space-4);
 }
 
 .lead__body {
-  display: flex;
-  flex-direction: column;
   gap: var(--space-3);
 }
 
+.latest,
+.opinion {
+  gap: var(--space-4);
+}
+
+/* লিংক শুধু লেখার মাপে, পুরো সারি জুড়ে নয় */
 .lead__more {
   align-self: flex-start;
 }
 
+
+/* ---------- index ৪. সংক্ষিপ্ত খবর (.brief) ----------
+   বাম ও ডান কলামের ছোট খবর। .card নয়, কারণ এতে বর্ডার বা প্যাডিং লাগবে না। */
 .brief {
   display: flex;
   flex-direction: column;
@@ -266,11 +720,14 @@ blockquote {
   padding-top: var(--space-4);
 }
 
+/* .figure-এর margin-top (story-র জন্য) এখানে লাগবে না */
 .lead__figure,
 .brief__figure {
   margin-top: 0;
 }
 
+
+/* ---------- index ৫. সম্পাদকীয় বাক্স ---------- */
 .opinion__editorial {
   display: flex;
   flex-direction: column;
@@ -278,7 +735,9 @@ blockquote {
   padding: var(--space-4);
 }
 
-/* ফ্রন্টপেজের বিভাগ-সূচি */
+
+/* ---------- index ৬. বিভাগ-সূচি ----------
+   মোবাইলে এক কলাম। প্রতিটি সারির ওপরে hairline রেখা। */
 .desk-index {
   display: flex;
   flex-direction: column;
@@ -290,6 +749,9 @@ blockquote {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5) var(--gap-col);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .desk-index__item {
@@ -302,187 +764,92 @@ blockquote {
 
 
 /* =====================================================================
-   ৭. desks.html-এর লেআউট (CSS-only Filter + Cards)
+   index: ট্যাবলেট ৬০১px থেকে
+   লিড পুরো প্রস্থ, নিচে বাম ও ডান পাশাপাশি।
    ===================================================================== */
-.desks {
-  padding: var(--space-5) var(--space-4) var(--space-7);
-}
+@media (min-width: 601px) {
 
-.page-header {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin-bottom: var(--space-6);
-  padding-bottom: var(--space-5);
-}
+  .hero-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-.desk-filter__radio {
-  position: absolute;
-  opacity: 0;
-}
+  .lead {
+    grid-column: 1 / -1;
+  }
 
-.desk-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-bottom: var(--space-6);
-}
-
-.desk-tabs__label {
-  display: inline-block;
-  padding: var(--space-2) var(--space-4);
-}
-
-/* CSS-only রেডিও ফিল্টারিং */
-#filter-people:checked ~ .desk-grid .card:not(.card--people),
-#filter-market:checked ~ .desk-grid .card:not(.card--market),
-#filter-sports:checked ~ .desk-grid .card:not(.card--sports),
-#filter-culture:checked ~ .desk-grid .card:not(.card--culture) {
-  display: none;
-}
-
-.desk-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-auto-flow: dense;
-  gap: var(--gap-row) var(--gap-col);
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-4);
-}
-
-.card__figure {
-  margin-top: 0;
-}
-
-.card__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.card__meta {
-  margin-top: auto;
-  padding-top: var(--space-3);
+  .desk-index__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 
 /* =====================================================================
-   ৮. story.html-এর লেআউট (Long-Form Feature Read)
+   index: ডেস্কটপ ৯০১px থেকে
+   grid-template-columns: var(--grid-hero) (01-tokens.css-এ ২fr ৫fr ৩fr)।
+   কলামের মাঝে hairline উল্লম্ব বিভাজক: লিডের দুই পাশে।
    ===================================================================== */
-.story-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--gap-row) var(--gap-col);
-  padding: var(--space-5) var(--space-4) var(--space-7);
+@media (min-width: 901px) {
+
+  .hero-grid {
+    grid-template-columns: var(--grid-hero);
+  }
+
+  .latest {
+    order: 0;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .lead {
+    order: 0;
+    grid-column: 2;
+    grid-row: 1;
+    border-inline: var(--rule-thin);
+    padding-inline: var(--gap-col);
+  }
+
+  .opinion {
+    order: 0;
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  /* বিভাগ-সূচি: চার কলাম, কলামের মাঝে উল্লম্ব hairline */
+  .desk-index__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .desk-index__item {
+    border-top: 0;
+    border-left: var(--rule-soft-line);
+    padding: 0 var(--space-4);
+  }
+
+  .desk-index__item:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
 }
 
-.story {
-  order: 1;
-  width: 100%;
-  max-width: var(--measure);
-  margin-inline: auto;
-}
 
-.rail {
-  order: 2;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-}
+/* ওয়াইড ১২০০px থেকে: মূল অংশ কন্টেইনারে আটকে মাঝখানে */
+@media (min-width: 1200px) {
 
-.story__header {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin-bottom: var(--space-5);
-}
-
-.story__note {
-  margin-top: var(--space-5);
-  padding: var(--space-4);
-}
-
-.story__body {
-  margin-top: var(--space-6);
-}
-
-.story__body > * + * {
-  margin-top: var(--space-4);
-}
-
-.story__body > .story__subhead {
-  margin-top: var(--space-7);
-}
-
-.story__body > .pullquote,
-.story__body > .data-figure {
-  margin-block: var(--space-6);
-}
-
-.story__footer {
-  margin-top: var(--space-7);
-  padding-top: var(--space-4);
-}
-
-/* ডাটা সারণি রেসপনসিভ কনটেইনার */
-.data-figure {
-  overflow-x: auto;
-}
-
-.data-table {
-  width: 100%;
-  min-width: var(--measure);
-  border-collapse: collapse;
-}
-
-.data-table__th--num,
-.data-table__td--num {
-  text-align: right;
-}
-
-.data-table__th,
-.data-table__td {
-  padding: var(--space-2) var(--space-3);
-}
-
-.data-figure__caption {
-  padding-top: var(--space-2);
-}
-
-/* মেটাডেটা ও সূচি রেল */
-.meta-list__row {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding-block: var(--space-2);
-}
-
-.toc__item,
-.related-list__item {
-  padding-block: var(--space-2);
-}
-
-.fact-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.fact-list__item {
-  display: flex;
-  flex-direction: column;
+  .home {
+    max-width: var(--container-max);
+    margin-inline: auto;
+  }
 }
 
 
 /* =====================================================================
-   ৯. newsroom.html-এর লেআউট (Directory + Form + Modal)
+   ▼▼▼ newsroom.html-এর জন্য নতুন অংশ (শুধু লেআউট) ▼▼▼
+   আগের কোনো নিয়ম বদলানো হয়নি। এই অংশ ফাইলের একদম শেষে।
    ===================================================================== */
+
+
+/* ---------- newsroom ১. পেজ ও দুই কলামের কাঠামো (মোবাইল: এক কলাম) ---------- */
 .newsroom {
   padding: var(--space-5) var(--space-4) var(--space-7);
 }
@@ -506,6 +873,17 @@ blockquote {
   gap: var(--space-4);
 }
 
+.staff__list,
+.ethics__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+/* ---------- newsroom ২. সম্পাদকীয় পর্ষদ ----------
+   প্রতিটি সারি grid: বাঁয়ে প্রথম অক্ষরের বর্গ, পাশে তথ্য, badge।
+   মোবাইলে badge তথ্যের নিচে (দ্বিতীয় সারি), ৬০১px থেকে ডানে। */
 .staff__member {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -540,6 +918,8 @@ blockquote {
   justify-self: start;
 }
 
+
+/* ---------- newsroom ৩. নীতিমালা ---------- */
 .ethics__item {
   display: flex;
   flex-direction: column;
@@ -548,7 +928,9 @@ blockquote {
   border-top: var(--rule-soft-line);
 }
 
-/* ফর্ম কনটেইনার */
+
+/* ---------- newsroom ৪. ফর্মের বাক্স ও ফিল্ড ----------
+   .field: label ওপরে, input নিচে, তার নিচে hint ও error। */
 .tip {
   display: flex;
   flex-direction: column;
@@ -577,6 +959,7 @@ blockquote {
   resize: vertical;
 }
 
+/* সম্মতি checkbox: বাঁয়ে বাক্স, ডানে লেখা ও error */
 .field--check {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -595,7 +978,15 @@ blockquote {
   grid-column: 2;
 }
 
-/* Pure-CSS :target মডাল */
+.tip-form__submit {
+  align-self: flex-start;
+  padding: var(--space-3) var(--space-5);
+}
+
+
+/* ---------- newsroom ৫. মডাল (শুধু CSS, :target) ----------
+   z-index: ১০। ফর্মের sticky বাক্স ও skip link (z-index: ১)-এর ওপরে থাকতে হবে,
+   তাই বড় একটি মান। এই পেজে এর চেয়ে ওপরে আর কিছু নেই। */
 .modal {
   position: fixed;
   inset: 0;
@@ -609,11 +1000,13 @@ blockquote {
   padding: var(--space-4);
 }
 
+/* ব্যাকড্রপ পুরো পর্দা জুড়ে, ক্লিক করলে #tip-form-এ ফেরত */
 .modal__backdrop {
   position: absolute;
   inset: 0;
 }
 
+/* বাক্স ব্যাকড্রপের ওপরে (পরে লেখা ও positioned, তাই ওপরে বসে) */
 .modal__box {
   position: relative;
   display: flex;
@@ -629,87 +1022,18 @@ blockquote {
   padding: var(--space-2) var(--space-4);
 }
 
+/* মডাল খোলা থাকলে পেছনের পাতা স্ক্রল হয় না (:has পুরনো ব্রাউজারে না চললে শুধু স্ক্রল বন্ধ হবে না) */
 body:has(.modal:target) {
   overflow: hidden;
 }
 
 
 /* =====================================================================
-   ১০. কমন ফুটার (সব পেজের জন্য)
-   ===================================================================== */
-.site-footer {
-  padding: var(--space-7) var(--space-4) var(--space-5);
-}
-
-.site-footer__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-6);
-}
-
-.site-footer__legal {
-  margin-top: var(--space-6);
-  padding-top: var(--space-4);
-}
-
-
-/* =====================================================================
-   ১১. রেসপনসিভ ব্রেকপয়েন্ট: ট্যাবলেট (min-width: 601px)
+   newsroom: ট্যাবলেট ৬০১px থেকে
+   badge যায় ডানে, তিন কলামের সারি: বর্গ | তথ্য | badge
    ===================================================================== */
 @media (min-width: 601px) {
-  .masthead__logo {
-    font-size: var(--fs-2xl);
-  }
 
-  .site-footer__inner {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  /* index.html */
-  .hero-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .lead {
-    grid-column: 1 / -1;
-  }
-
-  .desk-index__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /* desks.html */
-  .desk-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .card--horizontal {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: var(--space-5);
-  }
-
-  .card--horizontal .card__figure {
-    flex: 2 1 0;
-    min-width: 0;
-  }
-
-  .card--horizontal .card__body {
-    flex: 3 1 0;
-    min-width: 0;
-  }
-
-  /* story.html */
-  .story-layout {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .story {
-    grid-column: 1 / -1;
-  }
-
-  /* newsroom.html */
   .staff__member {
     grid-template-columns: auto minmax(0, 1fr) auto;
   }
@@ -728,123 +1052,12 @@ body:has(.modal:target) {
 
 
 /* =====================================================================
-   ১২. রেসপনসিভ ব্রেকপয়েন্ট: ডেস্কটপ (min-width: 901px)
+   newsroom: ডেস্কটপ ৯০১px থেকে
+   দুই কলাম, অনুপাত বাম ৩fr : ডান ২fr।
+   ফর্ম sticky: স্ক্রলের সময় আটকে থাকে। align-self: start না দিলে sticky কাজ করে না।
    ===================================================================== */
 @media (min-width: 901px) {
-  .masthead__logo {
-    font-size: var(--fs-3xl);
-  }
 
-  .nav-toggle__label {
-    display: none;
-  }
-
-  .site-nav {
-    display: block;
-  }
-
-  .site-nav__list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-2) var(--space-6);
-  }
-
-  /* index.html: ২fr ৫fr ৩fr হিরো গ্রিড */
-  .hero-grid {
-    grid-template-columns: var(--grid-hero);
-  }
-
-  .latest {
-    order: 0;
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .lead {
-    order: 0;
-    grid-column: 2;
-    grid-row: 1;
-    border-inline: var(--rule-thin);
-    padding-inline: var(--gap-col);
-  }
-
-  .opinion {
-    order: 0;
-    grid-column: 3;
-    grid-row: 1;
-  }
-
-  .desk-index__list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0;
-  }
-
-  .desk-index__item {
-    border-top: 0;
-    border-left: var(--rule-soft-line);
-    padding: 0 var(--space-4);
-  }
-
-  .desk-index__item:first-child {
-    border-left: 0;
-    padding-left: 0;
-  }
-
-  /* desks.html */
-  .desk-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .card--horizontal {
-    grid-column: span 2;
-  }
-
-  .card--vertical {
-    grid-column: span 1;
-  }
-
-  /* story.html: ৩ কলাম ও স্টিকি সাইডবার */
-  .story-layout {
-    grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--sidebar-width);
-  }
-
-  .rail--left {
-    order: 0;
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .story {
-    order: 0;
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .rail--right {
-    order: 0;
-    grid-column: 3;
-    grid-row: 1;
-  }
-
-  .rail {
-    position: sticky;
-    top: var(--space-4);
-    align-self: start;
-    max-height: calc(100vh - 2 * var(--space-4));
-    overflow-y: auto;
-  }
-
-  .story__body > .pullquote {
-    margin-inline-start: calc(-1 * var(--gap-col));
-    margin-inline-end: var(--space-7);
-  }
-
-  .site-footer__inner {
-    column-gap: var(--gap-col);
-  }
-
-  /* newsroom.html */
   .newsroom__layout {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
@@ -859,17 +1072,10 @@ body:has(.modal:target) {
 }
 
 
-/* =====================================================================
-   ১৩. রেসপনসিভ ব্রেকপয়েন্ট: ওয়াইড স্ক্রিন (min-width: 1200px)
-   ===================================================================== */
+/* ওয়াইড ১২০০px থেকে: পেজ কন্টেইনারে আটকে মাঝখানে */
 @media (min-width: 1200px) {
-  .masthead,
-  .home,
-  .desks,
-  .story-layout,
-  .newsroom,
-  .site-footer__inner,
-  .site-footer__legal {
+
+  .newsroom {
     max-width: var(--container-max);
     margin-inline: auto;
   }

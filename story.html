@@ -3,13 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>বগুড়ার সবজির খেত থেকে ঢাকা-চট্টগ্রামের বাজার | হতা-বার্তা</title>
-  <meta name="description" content="হাতবদল ও পরিবহন ব্যয়ে কৃষকের ন্যায্যমূল্যের হিসাব। রাশেদুল করিমের প্রতিবেদন, হতা-বার্তা।">
-
-  <!-- ফন্ট ও CSS (লোডের ক্রম গুরুত্বপূর্ণ) -->
+  <title>আড়ত থেকে পাড়ার বাজার: সবজির দাম বাজারে বাজারে আলাদা কেন | হতা-বার্তা</title>
+  <meta name="description" content="চট্টগ্রামের কাঁচাবাজারে একই সবজির দাম বাজারভেদে আলাদা কেন, আড়ত থেকে খুচরা পর্যন্ত হাতবদলের ধাপ ধরে তার হিসাব। রাশেদুল করিমের প্রতিবেদন, হতা-বার্তা।">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&family=Noto+Serif+Bengali:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@300;400;600;700&display=block" rel="stylesheet">
   <link rel="stylesheet" href="css/01-tokens.css">
   <link rel="stylesheet" href="css/02-structure.css">
   <link rel="stylesheet" href="css/03-editorial.css">
@@ -18,95 +16,63 @@
 
   <a class="skip-link" href="#main">মূল লেখায় যান</a>
 
-  <!-- =========================================================
-       মাস্টহেড + নেভিগেশন (সব পেজে হুবহু একই থাকবে)
-       মোবাইল মেনু: checkbox + label, CSS-এ :checked ~ .site-nav
-       ========================================================= -->
   <header class="masthead">
     <div class="masthead__edition">
       <p class="masthead__edition-item">বর্ষ ১, সংখ্যা ১</p>
-      <p class="masthead__edition-item">
-        <time datetime="2026-12-06">রবিবার, ৬ ডিসেম্বর ২০২৬</time>
-      </p>
+      <p class="masthead__edition-item"><time datetime="2026-12-06">রবিবার, ৬ ডিসেম্বর ২০২৬</time></p>
       <p class="masthead__edition-item">চট্টগ্রাম সংস্করণ</p>
     </div>
-
     <div class="masthead__title-block">
       <a class="masthead__logo" href="index.html">হতা-বার্তা</a>
       <p class="masthead__tagline">তথ্যে-সত্যে বাংলার খবর</p>
     </div>
-
     <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="মেনু খুলুন বা বন্ধ করুন">
     <label class="nav-toggle__label" for="nav-toggle">
       <span class="nav-toggle__bar"></span>
       <span class="nav-toggle__bar"></span>
       <span class="nav-toggle__bar"></span>
-      <span class="nav-toggle__text">বিভাগ</span>
+      <span class="nav-toggle__text">মেনু</span>
     </label>
-
     <nav class="site-nav" aria-label="প্রধান নেভিগেশন">
       <ul class="site-nav__list">
-        <li class="site-nav__item"><a class="site-nav__link" href="index.html">প্রথম পাতা</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="desks.html">বিভাগসমূহ</a></li>
-        <li class="site-nav__item"><a class="site-nav__link site-nav__link--current" href="story.html" aria-current="page">প্রধান প্রতিবেদন</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="newsroom.html">নিউজরুম ও পাঠকের চিঠি</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="index.html">বাতায়ন</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="desks.html">সরেজমিন</a></li>
+        <li class="site-nav__item"><a class="site-nav__link site-nav__link--current" href="story.html" aria-current="page">তলিয়ে দেখা</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="newsroom.html">দপ্তর ও মুক্তমঞ্চ</a></li>
       </ul>
     </nav>
   </header>
 
-  <!-- =========================================================
-       মূল অংশ: বাম রেল | প্রবন্ধ | ডান রেল
-       ========================================================= -->
   <main id="main" class="story-layout">
 
-    <!-- বাম রেল: মেটাডেটা (position: sticky) -->
     <aside class="rail rail--left" aria-label="প্রতিবেদনের তথ্য">
       <h2 class="rail__heading">প্রতিবেদনের তথ্য</h2>
       <dl class="meta-list">
-        <div class="meta-list__row">
-          <dt class="meta-list__term">প্রতিবেদক</dt>
-          <dd class="meta-list__value">রাশেদুল করিম</dd>
-        </div>
-        <div class="meta-list__row">
-          <dt class="meta-list__term">স্থান</dt>
-          <dd class="meta-list__value">বগুড়া ও চট্টগ্রাম</dd>
-        </div>
-        <div class="meta-list__row">
-          <dt class="meta-list__term">প্রকাশ</dt>
-          <dd class="meta-list__value"><time datetime="2026-12-06">৬ ডিসেম্বর ২০২৬</time></dd>
-        </div>
-        <div class="meta-list__row">
-          <dt class="meta-list__term">বিভাগ</dt>
-          <dd class="meta-list__value"><a class="meta-list__link" href="desks.html">ঘাডুত্তুন বাজার</a></dd>
-        </div>
-        <div class="meta-list__row">
-          <dt class="meta-list__term">পড়তে সময়</dt>
-          <dd class="meta-list__value">প্রায় ৪ মিনিট</dd>
-        </div>
+        <div class="meta-list__row"><dt class="meta-list__term">প্রতিবেদক</dt><dd class="meta-list__value">রাশেদুল করিম</dd></div>
+        <div class="meta-list__row"><dt class="meta-list__term">স্থান</dt><dd class="meta-list__value">চট্টগ্রাম</dd></div>
+        <div class="meta-list__row"><dt class="meta-list__term">প্রকাশ</dt><dd class="meta-list__value"><time datetime="2026-12-06">৬ ডিসেম্বর ২০২৬</time></dd></div>
+        <div class="meta-list__row"><dt class="meta-list__term">বিভাগ</dt><dd class="meta-list__value"><a class="meta-list__link" href="desks.html">ঘাডুত্তুন বাজার</a></dd></div>
+        <div class="meta-list__row"><dt class="meta-list__term">পড়তে সময়</dt><dd class="meta-list__value">প্রায় ৪ মিনিট</dd></div>
       </dl>
-
       <nav class="toc" aria-label="এই লেখার সূচি">
         <h2 class="rail__heading">এই লেখায়</h2>
         <ol class="toc__list">
-          <li class="toc__item"><a class="toc__link" href="#dam-poth">দাম কোন পথে বাড়ে</a></li>
-          <li class="toc__item"><a class="toc__link" href="#trak-bhara">ট্রাকের ভাড়া ও পথের খরচ</a></li>
-          <li class="toc__item"><a class="toc__link" href="#aratar-bhitor">আড়তের ভেতরে</a></li>
-          <li class="toc__item"><a class="toc__link" href="#hisab">একনজরে হিসাব</a></li>
-          <li class="toc__item"><a class="toc__link" href="#proshno">যে প্রশ্নগুলো থেকে যায়</a></li>
+          <li class="toc__item"><a class="toc__link" href="#proshno-ki">প্রশ্নটা কোথায়?</a></li>
+          <li class="toc__item"><a class="toc__link" href="#jogan">সবজি আসে কোথা থেকে</a></li>
+          <li class="toc__item"><a class="toc__link" href="#arot">আড়ত থেকে ভ্যানগাড়ি</a></li>
+          <li class="toc__item"><a class="toc__link" href="#dui-pokkho">দুই পক্ষের কথা</a></li>
+          <li class="toc__item"><a class="toc__link" href="#hisab">ডাটা কী বলে? (চট্টগ্রামের সবজির বাজারের অদেখা অর্থনীতি)</a></li>
+          <li class="toc__item"><a class="toc__link" href="#prostab">বিশ্লেষকদের অভিমত</a></li>
         </ol>
       </nav>
     </aside>
 
-    <!-- প্রবন্ধ -->
     <article class="story">
       <header class="story__header">
         <p class="story__kicker">ঘাডুত্তুন বাজার</p>
-        <h1 class="story__title">বগুড়ার সবজির খেত থেকে ঢাকা-চট্টগ্রামের বাজার: হাতবদল ও পরিবহন ব্যয়ে কৃষকের ন্যায্যমূল্যের হিসাব</h1>
-        <p class="story__dek">খেতে যে কপি বিক্রি হয় ২০ টাকা কেজি দরে, চট্টগ্রামের খুচরা বাজারে তার দাম দাঁড়ায় ৪০ টাকায়। মাঝের বিশ টাকা কার হাতে কত যায়, সেটাই এই প্রতিবেদনের হিসাব।</p>
-        <p class="story__byline">
-          লিখেছেন <span class="story__author">রাশেদুল করিম</span>,
-          <span class="story__place">বগুড়া ও চট্টগ্রাম</span>
-        </p>
+        <h1 class="story__title">আড়ত থেকে পাড়ার বাজার: চট্টগ্রামের সবজির দাম বাজারে বাজারে আলাদা কেন?</h1>
+        <p class="story__dek">একই সবজি, একই শহর! অথচ বাজারভেদে দাম বদলে যায়। আড়তের দাম সরকারি দরের নিচে থাকলেও উচ্চবিত্ত এলাকায় তা অনেক বেড়ে যায়। বাজার মনিটরিংয়ের অভাব ও মধ্যস্বত্বভোগীদের সিন্ডিকেট মূলত এই অস্থিরতার জন্য দায়ী।</p>
+        <p class="story__byline">লিখেছেন: <span class="story__author">রাশেদুল করিম</span>, <span class="story__place">চট্টগ্রাম প্রতিনিধি</span></p>
       </header>
 
       <figure class="figure figure--wide">
@@ -114,106 +80,82 @@
           <img class="figure__img" src="assets/vegetable-market.jpg" alt="পাইকারি সবজির আড়তে বস্তা ও ঝুড়ি ভর্তি সবজি নিয়ে ক্রেতা-বিক্রেতার ভিড়" width="1600" height="1000">
         </div>
         <figcaption class="figure__caption">
-          পাইকারি সবজির আড়তে ভোরের কেনাবেচা।
-          <span class="figure__credit">ছবি: রাশেদুল করিম / বগুড়া ব্যুরো</span>
+          পাইকারি আড়তে ভোরের কেনাবেচা।
+          <span class="figure__credit">ছবি: রাশেদুল করিম / হতা-বার্তা</span>
         </figcaption>
       </figure>
 
-      <p class="story__note">
-        <strong>সম্পাদকীয় নোট:</strong> এই খসড়ায় ব্যবহৃত সংখ্যাগুলো উদাহরণমূলক। প্রকাশের আগে কৃষি বিপণন অধিদপ্তর বা ট্রেডিং করপোরেশন অব বাংলাদেশের (টিসিবি) বাজারদর এবং মাঠপর্যায়ের তথ্য দিয়ে মিলিয়ে নিতে হবে।
-      </p>
-
       <div class="story__body">
 
-        <p>শীতের সকালে বগুড়ার খেতে ফুলকপি তোলার ধুম পড়ে। কৃষক ঝুড়ি ভরে কপি আনেন আড়তের সামনে, দর ঠিক হয় কয়েক মিনিটে। সেই একই কপি দুই দিন পর চট্টগ্রামের খুচরা বাজারে যে দামে বিক্রি হয়, তা খেতের দরের প্রায় দ্বিগুণ। ফারাকটা কোথায় জমে, সেটা বোঝার সবচেয়ে সহজ উপায় একটি ট্রাকের পথ ধরে হিসাব কষা।</p>
+        <p>চট্টগ্রামের কাঁচাবাজারগুলোতে মৌসুমি সবজির দামের অস্থিরতা যেন এক নিয়মিত চিত্র। ভরা শীতের মৌসুমেও নগরের এক বাজারের সঙ্গে আরেক বাজারের দামের তারতম্য ক্রেতাদের বেশ অবাক করছে। মাত্র কয়েক কিলোমিটারের ব্যবধানে একই সবজির দাম কেজিতে ১০ থেকে ১৫ টাকা পর্যন্ত বদলে যাচ্ছে। প্রশ্ন হলো, প্রাকৃতিক দুর্যোগ কিংবা সরবরাহ সংকটের যে চিরাচরিত অজুহাত ব্যবসায়ীরা দিয়ে থাকেন, বাজারভেদে এই তারতম্যের কতটা সরবরাহের ঘাটতির ফল আর কতটা হাতবদলের প্রতিটি ধাপে জমা হওয়া খরচ ও মুনাফার-তা নিয়েই আজকের প্রতিবেদন।</p>
 
-        <h2 class="story__subhead" id="dam-poth">দাম কোন পথে বাড়ে</h2>
+        <h2 class="story__subhead" id="proshno-ki">প্রশ্নটা কোথায়?</h2>
 
-        <p>হিসাবের সুবিধার জন্য ধরা যাক, কৃষক কেজিপ্রতি ২০ টাকায় কপি বিক্রি করলেন। চট্টগ্রামের খুচরা বাজারে ক্রেতা সেটি কিনছেন ৪০ টাকায়। এই বিশ টাকার ব্যবধান কোনো একজনের পকেটে যায় না। এটি ছড়িয়ে থাকে ছয়টি ধাপে: কৃষকের নিজের দাম, বগুড়ার আড়তের খরচ, ট্রাকভাড়া, পথের অন্যান্য খরচ, চট্টগ্রামের আড়তের মার্জিন এবং খুচরা বিক্রেতার মার্জিন ও অপচয়।</p>
+        <p>সাম্প্রতি নগরীর কাজীর দেউড়ি, পাহাড়তলী ও নয়াবাজারে ফুলকপি ও শিমের দাম কেজিতে একশ টাকার বেশি পরিলক্ষিত হয়েছে। কয়েক সপ্তাহ আগের ভারী বৃষ্টিতে অনেক এলাকায় সবজির চারা নষ্ট হয়ে যাওয়া এবং কৃষকদের নতুন করে বীজ বুনার পাশাপাশি বিভিন্ন স্থানে রাজনৈতিক অস্থিরতার কারণে পণ্যবাহী ট্রাক চলাচলে বিঘ্ন ঘটায় সরবরাহের তুলনায় চাহিদা বেশি হওয়াকে দুষছেন ব্যবসায়ীরা। প্রশ্নটা থাকে ওখানেই। সরবরাহ কমলে সব বাজারেই দাম বাড়ার কথা। তাই বাজারভেদে তারতম্য কেবল সৃষ্টি হওয়া সমস্যাগুলোতেই সীমাবদ্ধ নয়, অন্য কিছুও সেখানে কাজ করে।</p>
 
         <blockquote class="pullquote">
-          <p class="pullquote__text">বিশ টাকার ব্যবধান কোনো একজনের পকেটে যায় না। এটি ছড়িয়ে থাকে ছয়টি ধাপে।</p>
+        <p class="pullquote__text">একই দিনের আড়তের দাম আর খুচরার দাম পাশাপাশি রাখলেই বোঝা যায় পার্থক্যটা মূলত কোথায়।</p>
         </blockquote>
 
-        <h2 class="story__subhead" id="trak-bhara">ট্রাকের ভাড়া ও পথের খরচ</h2>
+        <h2 class="story__subhead" id="jogan">সবজি আসে কোথা থেকে</h2>
 
-        <p>বগুড়া থেকে চট্টগ্রামের সড়কপথ চারশো কিলোমিটারের বেশি। ট্রাক ভরা হয় সন্ধ্যা থেকে রাতে, পৌঁছায় পরদিন ভোরে। ভাড়া ঠিক হয় ট্রাকপ্রতি, কেজিপ্রতি নয়। ট্রাক অর্ধেক ভরলেও পুরো ভাড়া দিতে হয়, ফলে কেজিপ্রতি খরচ বেড়ে যায়।</p>
+        <p>চট্টগ্রামের সবজির জোগান আসে দুই দিক থেকে। একদিকে উত্তরবঙ্গের বগুড়া, পাবনা ও ঈশ্বরদীর মতো এলাকা। অন্যদিকে সীতাকুণ্ড, চন্দনাইশ, বাঁশখালী, সাতকানিয়া এবং পার্বত্য জেলাসমূহ। এই সবজি প্রথমে পৌঁছায় নগরের পাইকারি জায়গায় যেমন: রিয়াজউদ্দিন বাজার বা পাহাড়তলীর আড়তে। দূরের জেলার সবজির পথ লম্বা বিধায় ট্রাকভাড়া ও পথের ক্ষতি সেখানে বেশি যোগ হয়। কাছের উপজেলার সবজি তুলনামূলক তাজা পৌঁছায় কিন্তু আবহাওয়া খারাপ হলে সেই জোগান আগে কমে।</p>
 
-        <p>ছোট চাষির জন্য এখানেই সমস্যা। একা ট্রাক ভরার মতো মাল তাঁর থাকে না। তাই তাঁকে আড়তদারের মাধ্যমে মাল পাঠাতে হয়, আর সেই সুবিধার দাম কাটা হয় বিক্রির টাকা থেকে। পথে মহাসড়কের ঝামেলা বা যানজটে দেরি হলে সবজি নষ্ট হয়, সেই ঝুঁকিও দামের হিসাবে ঢুকে পড়ে।</p>
+        <h2 class="story__subhead" id="arot">আড়ত থেকে ভ্যানগাড়ি</h2>
 
-        <h2 class="story__subhead" id="aratar-bhitor">আড়তের ভেতরে</h2>
+        <p>আড়ত থেকে সবজি যায় বেপারী ও স্থানীয় পাইকারের হাত ঘুরে খুচরা বিক্রেতার কাছে। সেখান থেকে চকবাজার, বহদ্দারহাট, কাজীর দেউড়ি কিংবা পাড়ার ভ্যানগাড়ি পর্যন্ত। প্রতিটি হাতবদলে পরিবহন, মজুরি আর নষ্ট হওয়া মালের ঝুঁকি যোগ হয়। সাথে যোগ হয় মুনাফা। এর সবটা অন্যায্য নয়। ভোরের ভিড়ে বস্তা নামানো, বাছাই করা, পচে যাওয়া সবজির ক্ষতি পোষানো, সবই খরচ।</p>
 
-        <p>খেত থেকে মাল প্রথমে ওঠে স্থানীয় আড়তে। ওজন, বস্তা, তোলার মজুরি আর কমিশন মিলিয়ে একটি খরচ কাটা হয়। চট্টগ্রামে পৌঁছে আবার আরেকটি আড়ত। সেখানে পাইকারি দরে মাল হাতবদল হয়, তারপর যায় খুচরা বিক্রেতার কাছে। কাঁচাবাজারের দোকানি সেই মালের একটি অংশ ফেলে দেন, কারণ সবটা বিক্রির উপযোগী থাকে না।</p>
+        <p>কিন্তু কোন ধাপে কতটা যোগ হচ্ছে, তা যাচাই করা কঠিন। আড়তে ক্রয়-বিক্রয়ের লিখিত রসিদ বা প্রকাশ্য মূল্যতালিকা না থাকলে ক্রেতা তো দূরের কথা, তদারক সংস্থার পক্ষেও হিসাব মেলানো সহজ হয় না।</p>
 
-        <p>এই অপচয়ের দামও ক্রেতাকেই দিতে হয়। যে কপি বিক্রি হয়, তার দামের ভেতরেই নষ্ট হওয়া কপির দাম ঢুকে থাকে। তাই খুচরা বিক্রেতার মার্জিন দেখতে বড় লাগলেও তার একটি বড় অংশ আসলে ক্ষতিপূরণ।</p>
+        <h2 class="story__subhead" id="dui-pokkho">দুই পক্ষের কথা</h2>
 
-        <h2 class="story__subhead" id="hisab">একনজরে হিসাব</h2>
+        <p>সাধারণ ক্রেতাদের মতে, বাজারদরের এই অস্থিরতা কোনোভাবেই প্রাকৃতিক নয়; বরং এটি সিন্ডিকেটের তৈরি করা কৃত্রিম সংকট। মূলত মধ্যস্বত্বভোগীদের ‘হাতবদল মাইলস’ এবং এলাকাভিত্তিক মূল্যবৈষম্যই বাজারে এই অস্থিরতা তৈরি করছে। অথচ এ নিয়ে প্রশ্ন তুললেই বাজারের দুই পক্ষ পরস্পরের দিকে আঙুল তুলছেন। খুচরা বিক্রেতারা নিজেদের অসহায়ত্ব প্রকাশ করে বলছেন, “পাইকারি বাজারে দাম না কমলে আমাদের পক্ষে কম দামে বিক্রি করা সম্ভব নয়।” বিপরীতে পাইকারি ব্যবসায়ীদের দাবি, “বৈরী আবহাওয়ায় সরবরাহ ব্যবস্থা ব্যাহত হওয়ায় এবং রাজনৈতিক অস্থিরতায় পণ্য পরিবহনে অসুবিধার কারণে মোকাম থেকেই বেশি দামে সবজি কিনতে হচ্ছে।”</p>
 
-        <p>নিচের সারণিতে কেজিপ্রতি ৪০ টাকার ভাগ দেখানো হয়েছে। সংখ্যাগুলো নমুনা, বাস্তব দর নয়।</p>
+        <h2 class="story__subhead" id="hisab">ডাটা কী বলে? (চট্টগ্রামের সবজির বাজারের অদেখা অর্থনীতি)</h2>
+
+        <p>অর্থনীতিতে একটি তত্ত্ব আছে “যখন পণ্যের দাম বাড়ে তখন তা রকেটের গতিতে ওপরে ওঠে; কিন্তু কমার সময় পালকের মতো খুব ধীরে ধীরে নিচে নামে”। চট্টগ্রামের সবজির বাজারে এই প্রবণতাটি স্পষ্ট।</p>
 
         <figure class="data-figure">
           <table class="data-table">
             <caption class="data-table__caption">
-              ফুলকপির কেজিপ্রতি দামের ভাগ: খেত থেকে চট্টগ্রামের খুচরা বাজার
-              <span class="data-table__flag">নমুনা তথ্য</span>
+              সবজির (কেজি প্রতি বা পিস) দাম (টাকা): সরকারি জরিপ দর ও তিন বাজারের তুলনা
             </caption>
             <thead class="data-table__head">
               <tr>
-                <th class="data-table__th" scope="col">ধাপ</th>
-                <th class="data-table__th data-table__th--num" scope="col">টাকা (কেজিপ্রতি)</th>
-                <th class="data-table__th data-table__th--num" scope="col">মোট দামের অংশ</th>
+                <th class="data-table__th" scope="col">সবজি (প্রতি কেজি/পিস)</th>
+                <th class="data-table__th data-table__th--num" scope="col">সরকারি জরিপ দর (খুচরা)</th>
+                <th class="data-table__th data-table__th--num" scope="col">রিয়াজউদ্দিন বাজার (পাইকারি/বড় খুচরা)</th>
+                <th class="data-table__th data-table__th--num" scope="col">চকবাজার ও বহদ্দারহাট (সাধারণ খুচরা)</th>
+                <th class="data-table__th data-table__th--num" scope="col">কাজীর দেউড়ি (উচ্চবিত্ত এলাকা)</th>
               </tr>
             </thead>
             <tbody class="data-table__body">
-              <tr class="data-table__row">
-                <th class="data-table__th data-table__th--row" scope="row">কৃষকের বিক্রয়মূল্য</th>
-                <td class="data-table__td data-table__td--num">২০.০০</td>
-                <td class="data-table__td data-table__td--num">৫০%</td>
-              </tr>
-              <tr class="data-table__row">
-                <th class="data-table__th data-table__th--row" scope="row">বগুড়ার আড়তের খরচ (ওজন, বস্তা, মজুরি)</th>
-                <td class="data-table__td data-table__td--num">২.০০</td>
-                <td class="data-table__td data-table__td--num">৫%</td>
-              </tr>
-              <tr class="data-table__row">
-                <th class="data-table__th data-table__th--row" scope="row">ট্রাকভাড়া</th>
-                <td class="data-table__td data-table__td--num">৫.০০</td>
-                <td class="data-table__td data-table__td--num">১২.৫%</td>
-              </tr>
-              <tr class="data-table__row">
-                <th class="data-table__th data-table__th--row" scope="row">পথের অন্যান্য খরচ</th>
-                <td class="data-table__td data-table__td--num">২.০০</td>
-                <td class="data-table__td data-table__td--num">৫%</td>
-              </tr>
-              <tr class="data-table__row">
-                <th class="data-table__th data-table__th--row" scope="row">চট্টগ্রামের আড়তের মার্জিন</th>
-                <td class="data-table__td data-table__td--num">৪.০০</td>
-                <td class="data-table__td data-table__td--num">১০%</td>
-              </tr>
-              <tr class="data-table__row">
-                <th class="data-table__th data-table__th--row" scope="row">খুচরা মার্জিন ও অপচয়</th>
-                <td class="data-table__td data-table__td--num">৭.০০</td>
-                <td class="data-table__td data-table__td--num">১৭.৫%</td>
-              </tr>
+              <tr class="data-table__row"><th class="data-table__th data-table__th--row" scope="row">টমেটো (কেজি)</th><td class="data-table__td data-table__td--num">৳৮০ – ১০০</td><td class="data-table__td data-table__td--num">৳৭০ – ৯০</td><td class="data-table__td data-table__td--num">৳১২০ – ১৪০</td><td class="data-table__td data-table__td--num">৳১৪০ – ১৬০</td></tr>
+              <tr class="data-table__row"><th class="data-table__th data-table__th--row" scope="row">বেগুন (কেজি)</th><td class="data-table__td data-table__td--num">৳৭০ – ৮০</td><td class="data-table__td data-table__td--num">৳৬০ – ৭০</td><td class="data-table__td data-table__td--num">৳৯০ – ১০০</td><td class="data-table__td data-table__td--num">৳১০০ – ১২০</td></tr>
+              <tr class="data-table__row"><th class="data-table__th data-table__th--row" scope="row">শিম (কেজি)</th><td class="data-table__td data-table__td--num">৳৮০ – ১০০</td><td class="data-table__td data-table__td--num">৳৭০ – ৯০</td><td class="data-table__td data-table__td--num">৳১০০ – ১২০</td><td class="data-table__td data-table__td--num">৳১২০ – ১৪০</td></tr>
+              <tr class="data-table__row"><th class="data-table__th data-table__th--row" scope="row">ফুলকপি (পিস/কেজি)</th><td class="data-table__td data-table__td--num">৳৬০ – ৬৫</td><td class="data-table__td data-table__td--num">৳৫০ – ৫৫</td><td class="data-table__td data-table__td--num">৳৬৫ – ৮০</td><td class="data-table__td data-table__td--num">৳৮০ – ১২০</td></tr>
+              <tr class="data-table__row"><th class="data-table__th data-table__th--row" scope="row">বাঁধাকপি (পিস)</th><td class="data-table__td data-table__td--num">৳৩৫ – ৪০</td><td class="data-table__td data-table__td--num">৳২৮ – ৩২</td><td class="data-table__td data-table__td--num">৳৫০ – ৬০</td><td class="data-table__td data-table__td--num">৳৭০ – ৮০</td></tr>
+              <tr class="data-table__row"><th class="data-table__th data-table__th--row" scope="row">বরবটি (কেজি)</th><td class="data-table__td data-table__td--num">৳৭০ – ৭৫</td><td class="data-table__td data-table__td--num">৳৬০ – ৬৫</td><td class="data-table__td data-table__td--num">৳৮০ – ৯০</td><td class="data-table__td data-table__td--num">৳৯০ – ১০০</td></tr>
+              <tr class="data-table__row"><th class="data-table__th data-table__th--row" scope="row">আলু (কেজি)</th><td class="data-table__td data-table__td--num">৳২২ – ২৫</td><td class="data-table__td data-table__td--num">৳১৪ – ১৮</td><td class="data-table__td data-table__td--num">৳২০ – ২৫</td><td class="data-table__td data-table__td--num">৳২৫ – ৩০</td></tr>
+              <tr class="data-table__row"><th class="data-table__th data-table__th--row" scope="row">কাঁচা পেঁপে (কেজি)</th><td class="data-table__td data-table__td--num">৳৩০ – ৩৫</td><td class="data-table__td data-table__td--num">৳২২ – ২৮</td><td class="data-table__td data-table__td--num">৳৪০ – ৫০</td><td class="data-table__td data-table__td--num">৳৫০ – ৬০</td></tr>
+              <tr class="data-table__row"><th class="data-table__th data-table__th--row" scope="row">লাউ (প্রতিটি)</th><td class="data-table__td data-table__td--num">৳৩৫ – ৬০</td><td class="data-table__td data-table__td--num">৳২৭ – ৩০</td><td class="data-table__td data-table__td--num">৳৫০ – ৬০</td><td class="data-table__td data-table__td--num">৳৬০ – ৭০</td></tr>
+              <tr class="data-table__row"><th class="data-table__th data-table__th--row" scope="row">কাঁচা মরিচ (কেজি)</th><td class="data-table__td data-table__td--num">৳৬০ – ৭০</td><td class="data-table__td data-table__td--num">৳৪০ – ৫০</td><td class="data-table__td data-table__td--num">৳৭০ – ৮০</td><td class="data-table__td data-table__td--num">৳৮০ – ১০০</td></tr>
             </tbody>
-            <tfoot class="data-table__foot">
-              <tr class="data-table__row">
-                <th class="data-table__th data-table__th--row" scope="row">ক্রেতার দেওয়া দাম</th>
-                <td class="data-table__td data-table__td--num">৪০.০০</td>
-                <td class="data-table__td data-table__td--num">১০০%</td>
-              </tr>
-            </tfoot>
           </table>
-          <figcaption class="data-figure__caption">সূত্র: প্রতিবেদকের উদাহরণমূলক হিসাব। প্রকাশের আগে প্রকৃত তথ্যে বদলাতে হবে।</figcaption>
+          <figcaption class="data-figure__caption">সূত্র: সরকারি দর কৃষি বিপণন অধিদপ্তর, চট্টগ্রাম এর বাজার জরিপের গড়; তিন বাজারের দাম প্রতিবেদকের সরেজমিনে প্রাপ্ত তথ্য।</figcaption>
         </figure>
 
-        <p>সারণি বলছে, ক্রেতার দেওয়া প্রতি দুই টাকার এক টাকা পৌঁছায় কৃষকের হাতে। বাকি অর্ধেক পরিবহন, আড়ত আর খুচরা পর্যায়ে ভাগ হয়ে যায়। এর মধ্যে ট্রাকভাড়ার অংশ সবচেয়ে স্পষ্ট, আর খুচরা পর্যায়ের অংশ সবচেয়ে বিতর্কিত।</p>
+        <p>কৃষি বিপণন অধিদপ্তর প্রতিদিন চট্টগ্রামের ১১টি বাজার জরিপ করে একটি গড় খুচরা দর (যেমন: শিম ৮০–১০০ টাকা, বেগুন ৭০–৮০ টাকা) অনলাইনে প্রকাশ করছে। কিন্তু মাঠপর্যায়ের ডাটা বলছে, বাস্তবে বাজারগুলোতে এর চেয়ে কেজিতে ২০ থেকে ৫০ টাকা বেশি দামে পণ্য বিক্রি হচ্ছে। অর্থাৎ, সরকারি তথ্য কেবল ওয়েবসাইটের পাতায় বন্দী থাকায় এবং সাধারণ ক্রেতাদের হাতে তা না পৌঁছানোয় বাজার তদারকির মূল উদ্দেশ্যই ব্যর্থ হচ্ছে।</p>
 
-        <h2 class="story__subhead" id="proshno">যে প্রশ্নগুলো থেকে যায়</h2>
+        <p>রিয়াজউদ্দিন বাজার (পাইকারি) থেকে কাজীর দেউড়ি বাজারের (খুচরা) ভৌগোলিক দূরত্ব মাত্র ৩ কিলোমিটার। অথচ রিয়াজউদ্দিন বাজারে যে বাঁধাকপি ২৮–৩২ টাকায় বিক্রি হচ্ছে, কাজীর দেউড়িতে তা বিক্রি হচ্ছে ৭০–৮০ টাকায়। অর্থাৎ প্রতি কিলোমিটার দূরত্ব অতিক্রমের সাথে সাথে সবজির দাম বাড়ছে প্রায় ১৪ থেকে ১৬ টাকা!</p>
 
-        <p>প্রথম প্রশ্ন দর কষাকষির ক্ষমতা নিয়ে। যে কৃষক আড়তদারের কাছ থেকে আগাম টাকা নিয়ে চাষ করেছেন, তিনি মাল অন্য কোথাও বিক্রির স্বাধীনতা অনেকটাই হারান। দ্বিতীয় প্রশ্ন তথ্যের। খেতপর্যায়ের দর কতটা নিয়মিত ও প্রকাশ্যে পাওয়া যায়, তা খতিয়ে দেখা দরকার। তৃতীয় প্রশ্ন সংরক্ষণের। হিমাগার বা ঠান্ডা পরিবহন থাকলে অপচয় কমে, তাতে খুচরা দামের ওপর চাপও কমতে পারে।</p>
+        <p>আবার, নগরের চকবাজার বা বহদ্দারহাটে যে টমেটো ১২০–১৪০ টাকা কেজিতে বিক্রি হচ্ছে, অভিজাত এলাকা হিসেবে পরিচিত কাজীর দেউড়ি বাজারে সেই একই টমেটোর দাম ১৪০–১৬০ টাকা। দেখা যাচ্ছে, বিক্রেতারা ক্রেতাদের ক্রয়ক্ষমতা ও অবস্থান বুঝে পণ্যের দাম বাড়িয়ে দিচ্ছেন। এটি মূলত মধ্যস্বত্বভোগীদের আরোপিত এক অঘোষিত ‘হাতবদল কর’।</p>
 
-        <p>এই তিনটি দিক নিয়ে পরের কিস্তিতে মাঠপর্যায়ের তথ্য ও কৃষকদের বক্তব্যসহ বিস্তারিত থাকবে।</p>
+        <h2 class="story__subhead" id="prostab">বিশ্লেষকদের অভিমত</h2>
+
+        <p>পাইকারি ও খুচরা পর্যায়ের মধ্যে সমন্বয়হীনতা এবং ‘সুযোগসন্ধানী’ মুনাফাখোর প্রবণতাই এই সংকটের মূল কারণ। কৃষি বিপণন অধিদপ্তর প্রতিদিন চট্টগ্রামের ১১টি বাজার জরিপ করে গড় দর প্রকাশ করলেও সাধারণ ক্রেতাদের কাছে সেই তথ্য পৌঁছায় না। ফলে আড়ত থেকে কোনো পাকা রসিদ ছাড়াই সবজি কিনে খুচরা বিক্রেতারা নিজেদের মতো করে অঘোষিত সিন্ডিকেট গড়ে তুলছেন। ভোক্তা অধিকার সংরক্ষণ অধিদপ্তর ও জেলা প্রশাসনের ভ্রাম্যমাণ আদালতের অভিযান মাঝেমধ্যে পরিচালিত হলেও, তা কেবল খুচরা বিক্রেতাদের জরিমানার মধ্যেই সীমাবদ্ধ থাকে; আড়ত পর্যায়ের কারসাজি আড়ালেই থেকে যায়।</p>
+
+        <p><em>নিত্যপণ্যের বাজার স্থিতিশীল রাখতে হলে কেবল লোকদেখানো জরিমানা যথেষ্ট নয়।</em> প্রথমত, রিয়াজউদ্দিন বাজারসহ প্রধান পাইকারি আড়তগুলোতে ক্রয়-বিক্রয়ের পাকা রসিদ বাধ্যতামূলক করতে হবে, যাতে খুচরা বিক্রেতারা কত দামে পণ্য কিনছেন তা সহজেই যাচাই করা যায়। দ্বিতীয়ত, নগরের প্রতিটি কাঁচাবাজারে প্রতিদিন সকালে আড়তের দরের সঙ্গে সামঞ্জস্য রেখে একটি ডিজিটাল বা দৃশ্যমান মূল্যতালিকা টানানো এবং তা কঠোরভাবে তদারকি করা জরুরি। সর্বোপরি, প্রান্তিক কৃষক যাতে মধ্যস্বত্বভোগীদের এড়িয়ে সরাসরি নগরের নির্ধারিত কিছু পয়েন্টে (কৃষকের বাজার) তাদের উৎপাদিত সবজি বিক্রি করতে পারেন, সে ব্যবস্থা জোরদার করতে হবে। আড়ত থেকে পাড়ার দোকানের এই ‘হাতবদল মাইলস’ কমানো না গেলে, ভরা মৌসুমেও সাধারণ ক্রেতার ব্যাগ ভরার স্বস্তি অধরাই থেকে যাবে।</p>
 
       </div>
 
@@ -222,68 +164,48 @@
       </footer>
     </article>
 
-    <!-- ডান রেল (position: sticky) -->
     <aside class="rail rail--right" aria-label="সম্পর্কিত তথ্য">
       <section class="rail__block">
-        <h2 class="rail__heading">সংখ্যায় (নমুনা)</h2>
+        <h2 class="rail__heading">এক নজরে</h2>
         <ul class="fact-list">
-          <li class="fact-list__item">
-            <span class="fact-list__figure">৫০%</span>
-            <span class="fact-list__label">ক্রেতার দামের যে অংশ কৃষকের হাতে</span>
-          </li>
-          <li class="fact-list__item">
-            <span class="fact-list__figure">১২.৫%</span>
-            <span class="fact-list__label">ট্রাকভাড়ার অংশ</span>
-          </li>
-          <li class="fact-list__item">
-            <span class="fact-list__figure">৬টি</span>
-            <span class="fact-list__label">খেত থেকে থালা পর্যন্ত ধাপ</span>
-          </li>
+          <li class="fact-list__item"><span class="fact-list__figure">৪ ধাপ</span><span class="fact-list__label">আড়তদার, বেপারী, পাইকার, খুচরা বিক্রেতা</span></li>
+          <li class="fact-list__item"><span class="fact-list__figure">৩টি</span><span class="fact-list__label">তুলনার বাজার: রিয়াজউদ্দিন, চকবাজার-বহদ্দারহাট, কাজীর দেউড়ি</span></li>
+          <li class="fact-list__item"><span class="fact-list__figure">১০টি</span><span class="fact-list__label">সবজির বাজার দর সারণিতে</span></li>
         </ul>
       </section>
-
       <section class="rail__block">
         <h2 class="rail__heading">এরই সূত্রে</h2>
         <ul class="related-list">
-          <li class="related-list__item">
-            <a class="related-list__link" href="desks.html">খাতুনগঞ্জের গদি থেকে শহরের খুচরা বাজার: দুই কিলোমিটারের ব্যবধানে দাম বাড়ে কেন?</a>
-          </li>
-          <li class="related-list__item">
-            <a class="related-list__link" href="desks.html">সব বিভাগের আর্কাইভ দেখুন</a>
-          </li>
+          <li class="related-list__item"><a class="related-list__link" href="desks.html">খাতুনগঞ্জের গদি থেকে শহরের খুচরা বাজার: মাত্র দুই কিলোমিটারের ব্যবধানে পণ্যের দাম বাড়ে কেন?</a></li>
+          <li class="related-list__item"><a class="related-list__link" href="desks.html">সব বিভাগের আর্কাইভ দেখুন</a></li>
         </ul>
       </section>
     </aside>
 
   </main>
 
-  <!-- =========================================================
-       ফুটার (সব পেজে হুবহু একই থাকবে)
-       ========================================================= -->
   <footer class="site-footer">
     <div class="site-footer__inner">
       <section class="site-footer__col">
         <p class="site-footer__logo">হতা-বার্তা</p>
-        <p class="site-footer__text">চট্টগ্রামসহ সমগ্র বাংলাদেশের স্বাধীন অনলাইন সংবাদ ও সংস্কৃতি পত্রিকা।</p>
+        <p class="site-footer__text">চট্টগ্রামসহ সমগ্র বাংলাদেশের স্বাধীন অনলাইন সংবাদ পত্রিকা।</p>
       </section>
-
       <nav class="site-footer__col" aria-label="ফুটার নেভিগেশন">
         <h2 class="site-footer__heading">পাতাসমূহ</h2>
         <ul class="site-footer__list">
-          <li><a class="site-footer__link" href="index.html">প্রথম পাতা</a></li>
-          <li><a class="site-footer__link" href="desks.html">বিভাগসমূহ</a></li>
-          <li><a class="site-footer__link" href="story.html">প্রধান প্রতিবেদন</a></li>
-          <li><a class="site-footer__link" href="newsroom.html">নিউজরুম ও পাঠকের চিঠি</a></li>
+          <li><a class="site-footer__link" href="index.html">বাতায়ন</a></li>
+          <li><a class="site-footer__link" href="desks.html">সরেজমিন</a></li>
+          <li><a class="site-footer__link" href="story.html">তলিয়ে দেখা</a></li>
+          <li><a class="site-footer__link" href="newsroom.html">দপ্তর ও মুক্তমঞ্চ</a></li>
         </ul>
       </nav>
-
       <section class="site-footer__col">
         <h2 class="site-footer__heading">চারটি বিভাগ</h2>
         <ul class="site-footer__list">
-          <li>মাডি ও মানুষ</li>
+          <li>হালচাল</li>
           <li>ঘাডুত্তুন বাজার</li>
           <li>হেলার মাড</li>
-          <li>কৃষ্টি ও ঐতিহ্য</li>
+          <li>মেশিন ও মগজ</li>
         </ul>
       </section>
     </div>
